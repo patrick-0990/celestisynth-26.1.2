@@ -1,0 +1,30 @@
+# Gradle
+.gradle/
+.gradle-home/
+build/
+out/
+
+# Run directories
+run/
+runs/
+
+# Local toolchain (JDK installed inside the project folder)
+.tools/
+
+# Original jar kept locally only for behaviour comparison
+original/*.jar
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.classpath
+.project
+.settings/
+bin/
+
+# OS
+.DS_Store
+Thumbs.db
