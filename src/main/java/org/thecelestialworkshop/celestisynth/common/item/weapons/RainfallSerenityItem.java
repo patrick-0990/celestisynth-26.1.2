@@ -1,5 +1,8 @@
 package org.thecelestialworkshop.celestisynth.common.item.weapons;
 
+import org.thecelestialworkshop.celestisynth.api.item.CSTickingItem;
+import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.entity.EquipmentSlot;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMultimap.Builder;
 import java.lang.reflect.Field;
@@ -13,7 +16,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -30,7 +33,7 @@ import net.minecraft.world.entity.projectile.arrow.AbstractArrow.Pickup;
 import net.minecraft.world.item.ArrowItem;
 import net.minecraft.world.item.BowItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.UseAnim;
+import net.minecraft.world.item.ItemUseAnimation;
 import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
@@ -63,7 +66,7 @@ import org.thecelestialworkshop.celestisynth.util.StackTagUtil;
 import com.geckolib.animatable.GeoAnimatable;
 import com.geckolib.animatable.SingletonGeoAnimatable;
 
-public class RainfallSerenityItem extends BowItem implements CSWeapon, CSGeoItem {
+public class RainfallSerenityItem extends BowItem implements CSWeapon, CSGeoItem, CSTickingItem {
    public static CSVisualAnimation SPECIAL_RAINFALL = new CSVisualAnimation("animation.cs_effect.special_rainfall", 50);
    public static final String PULL = "cs.pull";
    public static final String PULLING = "cs.pulling";
@@ -120,10 +123,10 @@ public class RainfallSerenityItem extends BowItem implements CSWeapon, CSGeoItem
       return null;
    }
 
-   public InteractionResultHolder<ItemStack> use(Level pLevel, Player pPlayer, InteractionHand pHand) {
+   public InteractionResult use(Level pLevel, Player pPlayer, InteractionHand pHand) {
       ItemStack heldStack = pPlayer.getItemInHand(pHand);
       CompoundTag elementData = StackTagUtil.element(heldStack, "csController");
-      InteractionResultHolder<ItemStack> ret = EventHooks.onArrowNock(heldStack, pLevel, pPlayer, pHand, true);
+      InteractionResult ret = EventHooks.onArrowNock(heldStack, pLevel, pPlayer, pHand, true);
       if (ret != null) {
          return ret;
       }
@@ -137,18 +140,18 @@ public class RainfallSerenityItem extends BowItem implements CSWeapon, CSGeoItem
             AnimationManager.playAnimation(pLevel, (PlayerAnimationContainer)CSPlayerAnimations.ANIM_RAINFALL_AIM_LEFT.get());
          }
 
-         return InteractionResultHolder.consume(heldStack);
+         return InteractionResult.CONSUME;
       } else if (!pPlayer.getCooldowns().isOnCooldown(this)) {
          this.shiftSkill(pLevel, pPlayer);
          pPlayer.getCooldowns().addCooldown(this, 200);
-         return InteractionResultHolder.success(heldStack);
+         return InteractionResult.SUCCESS;
       } else {
-         return InteractionResultHolder.fail(heldStack);
+         return InteractionResult.FAIL;
       }
    }
 
-   public void inventoryTick(ItemStack pStack, Level pLevel, Entity pEntity, int pSlotId, boolean pIsSelected) {
-      super.inventoryTick(pStack, pLevel, pEntity, pSlotId, pIsSelected);
+   @Override
+   public void csInventoryTick(ItemStack pStack, Level pLevel, Entity pEntity, @Nullable EquipmentSlot slot) {
       if (pEntity instanceof LivingEntity living) {
          if (living.getUseItem() != pStack) {
             this.attackExtras(pStack).putFloat("cs.pull", 0.0F);
@@ -362,7 +365,7 @@ public class RainfallSerenityItem extends BowItem implements CSWeapon, CSGeoItem
       return 72000;
    }
 
-   public UseAnim getUseAnimation(ItemStack pStack) {
-      return UseAnim.NONE;
+   public ItemUseAnimation getUseAnimation(ItemStack pStack) {
+      return ItemUseAnimation.NONE;
    }
 }

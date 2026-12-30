@@ -6,7 +6,7 @@ import java.util.function.DoubleSupplier;
 import java.util.function.IntSupplier;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.LivingEntity;
@@ -16,7 +16,10 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.ToolMaterial;
+import net.minecraft.world.entity.EquipmentSlot;
+import org.jetbrains.annotations.Nullable;
+import org.thecelestialworkshop.celestisynth.api.item.CSTickingItem;
 import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.component.ItemAttributeModifiers.Builder;
@@ -29,7 +32,7 @@ import org.thecelestialworkshop.celestisynth.api.item.CSWeapon;
 import org.thecelestialworkshop.celestisynth.common.attack.base.WeaponAttackInstance;
 import org.thecelestialworkshop.celestisynth.util.StackTagUtil;
 
-public abstract class SkilledAxeItem extends AxeItem implements CSWeapon, CSDataPackableStatItem {
+public abstract class SkilledAxeItem extends AxeItem implements CSWeapon, CSDataPackableStatItem, CSTickingItem {
    public static final String ATTACK_INDEX_KEY = "cs.AttackIndex";
    private Lazy<ItemAttributeModifiers> attributeModMapLazy = Lazy.of(
       () -> {
@@ -69,24 +72,20 @@ public abstract class SkilledAxeItem extends AxeItem implements CSWeapon, CSData
       }
    );
 
-   public SkilledAxeItem(Tier pTier, int pAttackDamageModifier, float pAttackSpeedModifier, Properties pProperties) {
-      super(pTier, pProperties.attributes(AxeItem.createAttributes(pTier, pAttackDamageModifier, pAttackSpeedModifier)));
+   public SkilledAxeItem(ToolMaterial material, int attackDamageModifier, float attackSpeedModifier, Properties properties) {
+      super(material, attackDamageModifier, attackSpeedModifier, properties);
    }
 
    @Override
    public abstract ImmutableList<WeaponAttackInstance> getPossibleAttacks(Player var1, ItemStack var2, int var3);
 
-   public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand interactionHand) {
+   public InteractionResult use(Level level, Player player, InteractionHand interactionHand) {
       ItemStack heldStack = player.getItemInHand(interactionHand);
       CompoundTag data = StackTagUtil.element(heldStack, "csController");
-      if (!player.getCooldowns().isOnCooldown(heldStack.getItem()) && !data.getBooleanOr("cs.hasAnimationBegun", false)) {
+      if (!player.getCooldowns().isOnCooldown(heldStack) && !data.getBooleanOr("cs.hasAnimationBegun", false)) {
          if (this.getUseDuration(heldStack, player) > 0) {
-            if (!player.getCooldowns().isOnCooldown(heldStack.getItem()) && !data.getBooleanOr("cs.hasAnimationBegun", false)) {
-               player.startUsingItem(interactionHand);
-               return InteractionResultHolder.consume(heldStack);
-            }
-
-            return InteractionResultHolder.fail(heldStack);
+            player.startUsingItem(interactionHand);
+            return InteractionResult.CONSUME;
          }
 
          int index = 0;
@@ -98,16 +97,17 @@ public abstract class SkilledAxeItem extends AxeItem implements CSWeapon, CSData
                this.executeAnimation(level, attack.getAnimation(), attack, interactionHand);
                this.setAttackIndex(heldStack, index);
                attack.baseStart();
-               player.getCooldowns().addCooldown(heldStack.getItem(), attack.getCooldown());
+               player.getCooldowns().addCooldown(heldStack, attack.getCooldown());
                break;
             }
          }
       }
 
-      return InteractionResultHolder.success(heldStack);
+      return InteractionResult.SUCCESS;
    }
 
-   public void releaseUsing(ItemStack itemstack, @NotNull Level level, @NotNull LivingEntity entity, int i) {
+   @Override
+   public boolean releaseUsing(ItemStack itemstack, @NotNull Level level, @NotNull LivingEntity entity, int i) {
       CompoundTag data = StackTagUtil.element(itemstack, "csController");
       int dur = this.getUseDuration(itemstack, entity) - i;
       if (entity instanceof Player player) {
@@ -122,15 +122,17 @@ public abstract class SkilledAxeItem extends AxeItem implements CSWeapon, CSData
                );
                this.setAttackIndex(itemstack, index);
                attack.baseStart();
-               player.getCooldowns().addCooldown(itemstack.getItem(), attack.getCooldown());
+               player.getCooldowns().addCooldown(itemstack, attack.getCooldown());
                break;
             }
          }
       }
+
+      return false;
    }
 
-   public void inventoryTick(ItemStack itemStack, Level level, Entity entity, int itemSlot, boolean isSelected) {
-      super.inventoryTick(itemStack, level, entity, itemSlot, isSelected);
+   @Override
+   public void csInventoryTick(ItemStack itemStack, Level level, Entity entity, @Nullable EquipmentSlot slot) {
       CompoundTag data = StackTagUtil.element(itemStack, "csController");
       if (entity instanceof Player player && data.getBooleanOr("cs.hasAnimationBegun", false)) {
          int animationTimer = data.getIntOr("cs.animationTimer", 0);

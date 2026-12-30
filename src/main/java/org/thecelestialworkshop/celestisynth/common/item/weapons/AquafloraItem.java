@@ -5,7 +5,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.Item.Properties;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import org.thecelestialworkshop.celestisynth.api.item.CSGeoItem;
@@ -23,7 +23,7 @@ import com.geckolib.animatable.GeoAnimatable;
 import com.geckolib.animatable.SingletonGeoAnimatable;
 
 public class AquafloraItem extends SkilledSwordItem implements CSGeoItem {
-   public AquafloraItem(Tier pTier, int pAttackDamageModifier, float pAttackSpeedModifier, Properties pProperties) {
+   public AquafloraItem(ToolMaterial pTier, int pAttackDamageModifier, float pAttackSpeedModifier, Properties pProperties) {
       super(pTier, pAttackDamageModifier, pAttackSpeedModifier, pProperties);
       SingletonGeoAnimatable.registerSyncedAnimatable(this);
    }
@@ -69,7 +69,7 @@ public class AquafloraItem extends SkilledSwordItem implements CSGeoItem {
       return 4;
    }
 
-   public boolean hurtEnemy(ItemStack pStack, LivingEntity pTarget, LivingEntity pAttacker) {
+   public void hurtEnemy(ItemStack pStack, LivingEntity pTarget, LivingEntity pAttacker) {
       if (pAttacker instanceof Player player && player.getMainHandItem().is(this) && player.getOffhandItem().is(this)) {
          if (player.getMainHandItem() == pStack) {
             CSEffectEntity.createInstance(player, null, (CSVisualType)CSVisualTypes.AQUAFLORA_SLICE.get(), 0.0, 1.75, 0.0);
@@ -80,7 +80,7 @@ public class AquafloraItem extends SkilledSwordItem implements CSGeoItem {
          }
       }
 
-      return super.hurtEnemy(pStack, pTarget, pAttacker);
+      super.hurtEnemy(pStack, pTarget, pAttacker);
    }
 
    @Override

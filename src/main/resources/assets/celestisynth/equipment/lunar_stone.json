@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "celestisynth:lunar_stone"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "celestisynth:lunar_stone"
+      }
+    ]
+  }
+}

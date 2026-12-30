@@ -69,6 +69,9 @@ public class CSTags {
    public static class Items {
       public static final TagKey<Item> CELESTIAL_CORE_BASES = tag("celestial_core_bases");
       public static final TagKey<Item> BLOOD_RUNE_ACTIVATOR = tag("blood_rune_activator");
+      public static final TagKey<Item> CELESTIAL_TOOL_MATERIALS = tag("celestial_tool_materials");
+      public static final TagKey<Item> REPAIRS_SOLAR_CRYSTAL_ARMOR = tag("repairs_solar_crystal_armor");
+      public static final TagKey<Item> REPAIRS_LUNAR_STONE_ARMOR = tag("repairs_lunar_stone_armor");
 
       private static void init() {
       }

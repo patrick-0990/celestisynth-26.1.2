@@ -1,5 +1,6 @@
 package org.thecelestialworkshop.celestisynth.common.item.weapons;
 
+import net.minecraft.world.entity.EquipmentSlot;
 import com.google.common.collect.ImmutableList;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleType;
@@ -17,7 +18,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ThrowableProjectile;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -45,7 +46,7 @@ import com.geckolib.animatable.SingletonGeoAnimatable;
 public class KeresItem extends SkilledSwordItem implements CSGeoItem {
    public static final String PASSIVE_STACK = "cs.keresStack";
 
-   public KeresItem(Tier pTier, int pAttackDamageModifier, float pAttackSpeedModifier, Properties pProperties) {
+   public KeresItem(ToolMaterial pTier, int pAttackDamageModifier, float pAttackSpeedModifier, Properties pProperties) {
       super(pTier, pAttackDamageModifier, pAttackSpeedModifier, pProperties);
       SingletonGeoAnimatable.registerSyncedAnimatable(this);
    }
@@ -164,9 +165,9 @@ public class KeresItem extends SkilledSwordItem implements CSGeoItem {
    }
 
    @Override
-   public void inventoryTick(ItemStack itemStack, Level level, Entity entity, int itemSlot, boolean isSelected) {
-      super.inventoryTick(itemStack, level, entity, itemSlot, isSelected);
-      if (isSelected) {
+   public void csInventoryTick(ItemStack itemStack, Level level, Entity entity, @Nullable EquipmentSlot slot) {
+      super.csInventoryTick(itemStack, level, entity, slot);
+      if (slot == EquipmentSlot.MAINHAND) {
          if (entity instanceof LivingEntity source && source.hasEffect(CSMobEffects.HELLBANE)) {
             double xSin = Mth.sin((float)(0.2 * source.tickCount)) * 3.0F;
             double zCos = Mth.cos((float)(0.2 * source.tickCount)) * 3.0F;
@@ -201,8 +202,8 @@ public class KeresItem extends SkilledSwordItem implements CSGeoItem {
       }
    }
 
-   public boolean hurtEnemy(ItemStack itemStack, LivingEntity entity, LivingEntity source) {
-      boolean flag = super.hurtEnemy(itemStack, entity, source);
+   public void hurtEnemy(ItemStack itemStack, LivingEntity entity, LivingEntity source) {
+      super.hurtEnemy(itemStack, entity, source);
       if (flag) {
          double lifesteal = 0.35;
          if (source.hasEffect(CSMobEffects.HELLBANE)) {
@@ -221,7 +222,6 @@ public class KeresItem extends SkilledSwordItem implements CSGeoItem {
          }
       }
 
-      return flag;
    }
 
    public int getUseDuration(@NotNull ItemStack stack, LivingEntity entity) {

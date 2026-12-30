@@ -1,5 +1,7 @@
 package org.thecelestialworkshop.celestisynth.common.item.weapons;
 
+import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.entity.EquipmentSlot;
 import com.google.common.collect.ImmutableList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.effect.MobEffects;
@@ -7,7 +9,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.level.Level;
 import org.thecelestialworkshop.celestisynth.api.item.CSGeoItem;
@@ -21,7 +23,7 @@ import com.geckolib.animatable.GeoAnimatable;
 import com.geckolib.animatable.SingletonGeoAnimatable;
 
 public class PoltergeistItem extends SkilledAxeItem implements CSGeoItem {
-   public PoltergeistItem(Tier tier, int attackDamage, float attackSpeed, Properties properties) {
+   public PoltergeistItem(ToolMaterial tier, int attackDamage, float attackSpeed, Properties properties) {
       super(tier, attackDamage, attackSpeed, properties);
       SingletonGeoAnimatable.registerSyncedAnimatable(this);
    }
@@ -57,14 +59,14 @@ public class PoltergeistItem extends SkilledAxeItem implements CSGeoItem {
       return ImmutableList.of(new PoltergeistCosmicSteelAttack(player, stack), new PoltergeistBarrierCallAttack(player, stack));
    }
 
-   public boolean hurtEnemy(ItemStack itemStack, LivingEntity entity, LivingEntity source) {
+   public void hurtEnemy(ItemStack itemStack, LivingEntity entity, LivingEntity source) {
       entity.addEffect(CSWeaponUtil.nonVisiblePotionEffect(MobEffects.DARKNESS, 60, 0));
-      return super.hurtEnemy(itemStack, entity, source);
+      super.hurtEnemy(itemStack, entity, source);
    }
 
    @Override
-   public void inventoryTick(ItemStack itemStack, Level level, Entity entity, int itemSlot, boolean isSelected) {
-      super.inventoryTick(itemStack, level, entity, itemSlot, isSelected);
+   public void csInventoryTick(ItemStack itemStack, Level level, Entity entity, @Nullable EquipmentSlot slot) {
+      super.csInventoryTick(itemStack, level, entity, slot);
       CompoundTag data = StackTagUtil.element(itemStack, "csController");
       if (data.getBooleanOr("cs.hasAnimationBegun", false) && entity instanceof Player player) {
          player.addEffect(CSWeaponUtil.nonVisiblePotionEffect(MobEffects.DAMAGE_RESISTANCE, 2, 2));

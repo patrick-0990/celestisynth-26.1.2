@@ -1,5 +1,6 @@
 package org.thecelestialworkshop.celestisynth.common.item.weapons;
 
+import net.minecraft.world.entity.EquipmentSlot;
 import com.google.common.collect.ImmutableList;
 import java.util.List;
 import net.minecraft.core.particles.ParticleType;
@@ -16,8 +17,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ThrowableProjectile;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Tier;
-import net.minecraft.world.item.UseAnim;
+import net.minecraft.world.item.ToolMaterial;
+import net.minecraft.world.item.ItemUseAnimation;
 import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
@@ -39,7 +40,7 @@ import com.geckolib.animatable.GeoAnimatable;
 import com.geckolib.animatable.SingletonGeoAnimatable;
 
 public class SolarisItem extends SkilledSwordItem implements CSGeoItem {
-   public SolarisItem(Tier pTier, int pAttackDamageModifier, float pAttackSpeedModifier, Properties pProperties) {
+   public SolarisItem(ToolMaterial pTier, int pAttackDamageModifier, float pAttackSpeedModifier, Properties pProperties) {
       super(pTier, pAttackDamageModifier, pAttackSpeedModifier, pProperties);
       SingletonGeoAnimatable.registerSyncedAnimatable(this);
    }
@@ -117,21 +118,21 @@ public class SolarisItem extends SkilledSwordItem implements CSGeoItem {
    }
 
    @NotNull
-   public UseAnim getUseAnimation(@NotNull ItemStack stack) {
-      return UseAnim.TOOT_HORN;
+   public ItemUseAnimation getUseAnimation(@NotNull ItemStack stack) {
+      return ItemUseAnimation.TOOT_HORN;
    }
 
-   public boolean hurtEnemy(ItemStack itemStack, LivingEntity entity, LivingEntity source) {
+   public void hurtEnemy(ItemStack itemStack, LivingEntity entity, LivingEntity source) {
       entity.igniteForSeconds(5.0F);
-      return super.hurtEnemy(itemStack, entity, source);
+      super.hurtEnemy(itemStack, entity, source);
    }
 
    @Override
-   public void inventoryTick(ItemStack itemStack, Level level, Entity entity, int itemSlot, boolean isSelected) {
-      if (entity instanceof Player player && (isSelected || player.getOffhandItem().getItem() instanceof SolarisItem)) {
+   public void csInventoryTick(ItemStack itemStack, Level level, Entity entity, @Nullable EquipmentSlot slot) {
+      if (entity instanceof Player player && (slot == EquipmentSlot.MAINHAND || player.getOffhandItem().getItem() instanceof SolarisItem)) {
          player.addEffect(CSWeaponUtil.nonVisiblePotionEffect(MobEffects.FIRE_RESISTANCE, 2, 0));
       }
 
-      super.inventoryTick(itemStack, level, entity, itemSlot, isSelected);
+      super.csInventoryTick(itemStack, level, entity, slot);
    }
 }

@@ -9,6 +9,7 @@
     "EntityMixin",
     "InventoryMixin",
     "ItemMixin",
+    "ItemStackMixin",
     "LivingEntityInvoker",
     "LivingEntityMixin",
     "PlayerMixin",

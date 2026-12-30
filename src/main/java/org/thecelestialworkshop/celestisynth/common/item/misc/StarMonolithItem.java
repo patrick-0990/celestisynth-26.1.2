@@ -2,6 +2,7 @@ package org.thecelestialworkshop.celestisynth.common.item.misc;
 
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.item.context.UseOnContext;
@@ -19,7 +20,7 @@ public class StarMonolithItem extends Item {
 
    public InteractionResult useOn(UseOnContext pContext) {
       if (!pContext.getLevel().isClientSide()) {
-         StarMonolith monolith = (StarMonolith)((EntityType)CSEntityTypes.STAR_MONOLITH.get()).create(pContext.getLevel());
+         StarMonolith monolith = CSEntityTypes.STAR_MONOLITH.get().create(pContext.getLevel(), EntitySpawnReason.SPAWN_ITEM_USE);
          monolith.setRune(this.rune);
          monolith.snapTo(pContext.getClickedPos().above(), 0.0F, 0.0F);
          pContext.getLevel().addFreshEntity(monolith);

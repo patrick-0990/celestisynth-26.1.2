@@ -1,8 +1,6 @@
 package org.thecelestialworkshop.celestisynth.api.item;
 
-import java.util.List;
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.network.chat.Component;
@@ -14,11 +12,14 @@ import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation;
-import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.ArmorItem.Type;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.item.component.TooltipDisplay;
+import net.minecraft.world.entity.EquipmentSlot;
+import java.util.function.Consumer;
 import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.item.Item.TooltipContext;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
@@ -37,24 +38,34 @@ import org.thecelestialworkshop.celestisynth.common.registry.CSVisualTypes;
 import org.thecelestialworkshop.celestisynth.manager.CSIntegrationManager;
 import org.thecelestialworkshop.celestisynth.util.ParticleUtil;
 
-public class CSArmorItem extends ArmorItem implements CSWeaponUtil {
-   private ItemAttributeModifiers modified;
+/**
+ * Armor piece with Celestisynth set bonuses. {@code ArmorItem} was removed in 1.21.5: armor is a plain
+ * item configured through {@link Item.Properties#humanoidArmor}.
+ */
+public class CSArmorItem extends Item implements CSWeaponUtil {
+   private final ArmorMaterial material;
+   private final ArmorType type;
 
-   public CSArmorItem(Holder<ArmorMaterial> pMaterial, Type pType, Properties pProperties) {
-      super(pMaterial, pType, pProperties);
+   public CSArmorItem(ArmorMaterial material, ArmorType type, Properties properties) {
+      super(withExtraAttributes(properties.humanoidArmor(material, type), material, type));
+      this.material = material;
+      this.type = type;
    }
 
-   @NotNull
-   public ItemAttributeModifiers getDefaultAttributeModifiers() {
-      if (this.modified == null) {
-         this.modified = this.modifiedAttributes(super.getDefaultAttributeModifiers());
-      }
-
-      return this.modified;
+   public ArmorMaterial getMaterial() {
+      return this.material;
    }
 
-   public void createExtraAttributes(Builder additional, EquipmentSlotGroup group) {
-      if (CSArmorMaterials.isMaterial(this.material, CSArmorMaterials.SOLAR_CRYSTAL)) {
+   public ArmorType getType() {
+      return this.type;
+   }
+
+   private static Properties withExtraAttributes(Properties properties, ArmorMaterial material, ArmorType type) {
+      return properties.attributes(modifiedAttributes(material.createAttributes(type), material, type));
+   }
+
+   public static void createExtraAttributes(Builder additional, EquipmentSlotGroup group, ArmorMaterial material) {
+      if (CSArmorMaterials.isMaterial(material, CSArmorMaterials.SOLAR_CRYSTAL)) {
          additional.add(
             CSAttributes.CELESTIAL_DAMAGE, new AttributeModifier(Celestisynth.prefix("armor_celestial_damage"), 0.05, Operation.ADD_MULTIPLIED_BASE), group
          );
@@ -65,7 +76,7 @@ public class CSArmorItem extends ArmorItem implements CSWeaponUtil {
          );
       }
 
-      if (CSArmorMaterials.isMaterial(this.material, CSArmorMaterials.LUNAR_STONE)) {
+      if (CSArmorMaterials.isMaterial(material, CSArmorMaterials.LUNAR_STONE)) {
          additional.add(
             CSAttributes.CELESTIAL_DAMAGE, new AttributeModifier(Celestisynth.prefix("armor_celestial_damage"), 0.025, Operation.ADD_MULTIPLIED_BASE), group
          );
@@ -79,7 +90,7 @@ public class CSArmorItem extends ArmorItem implements CSWeaponUtil {
 
    public static void hurtWearer(LivingIncomingDamageEvent event) {
       LivingEntity entity = event.getEntity();
-      int solarCount = getSameArmorCount(entity, (ArmorMaterial)CSArmorMaterials.SOLAR_CRYSTAL.get());
+      int solarCount = getSameArmorCount(entity, CSArmorMaterials.SOLAR_CRYSTAL);
       if (solarCount > 0) {
          CSEffectEntity.createInstance(entity, entity, (CSVisualType)CSVisualTypes.SOLAR_EXPLOSION.get(), 0.0, 0.75, 0.0);
          entity.level().playSound(null, entity, (SoundEvent)CSSoundEvents.SWORD_SWING_FIRE.get(), SoundSource.PLAYERS, 0.2F, 1.0F);
@@ -99,7 +110,7 @@ public class CSArmorItem extends ArmorItem implements CSWeaponUtil {
          }
       }
 
-      int lunarCount = getSameArmorCount(entity, (ArmorMaterial)CSArmorMaterials.LUNAR_STONE.get());
+      int lunarCount = getSameArmorCount(entity, CSArmorMaterials.LUNAR_STONE);
       if (lunarCount > 0 && entity.getRandom().nextInt(6) == 0) {
          entity.level().playSound(null, entity, SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 0.5F, 1.0F);
 
@@ -112,16 +123,17 @@ public class CSArmorItem extends ArmorItem implements CSWeaponUtil {
       }
    }
 
-   public void appendHoverText(ItemStack pStack, TooltipContext pContext, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
-      super.appendHoverText(pStack, pContext, pTooltipComponents, pIsAdvanced);
+   @Override
+   public void appendHoverText(ItemStack pStack, TooltipContext pContext, TooltipDisplay display, Consumer<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
+      super.appendHoverText(pStack, pContext, display, pTooltipComponents, pIsAdvanced);
       if (CSArmorMaterials.isMaterial(this.material, CSArmorMaterials.SOLAR_CRYSTAL)) {
-         pTooltipComponents.add(
+         pTooltipComponents.accept(
             Component.translatable("item.celestisynth.solar_crystal_armor_bonus").withStyle(new ChatFormatting[]{ChatFormatting.ITALIC, ChatFormatting.GRAY})
          );
       }
 
       if (CSArmorMaterials.isMaterial(this.material, CSArmorMaterials.LUNAR_STONE)) {
-         pTooltipComponents.add(
+         pTooltipComponents.accept(
             Component.translatable("item.celestisynth.lunar_stone_armor_bonus").withStyle(new ChatFormatting[]{ChatFormatting.ITALIC, ChatFormatting.GRAY})
          );
       }
@@ -130,8 +142,10 @@ public class CSArmorItem extends ArmorItem implements CSWeaponUtil {
    public static int getSameArmorCount(LivingEntity wearer, ArmorMaterial armorMaterial) {
       int i = 0;
 
-      for (ItemStack slot : wearer.getArmorSlots()) {
-         if (slot.getItem() instanceof ArmorItem armor && armor.getMaterial().value() == armorMaterial) {
+      for (EquipmentSlot slot : EquipmentSlot.VALUES) {
+         if (slot.getType() == EquipmentSlot.Type.HUMANOID_ARMOR
+            && wearer.getItemBySlot(slot).getItem() instanceof CSArmorItem armor
+            && armor.getMaterial() == armorMaterial) {
             i++;
          }
       }
@@ -139,15 +153,15 @@ public class CSArmorItem extends ArmorItem implements CSWeaponUtil {
       return i;
    }
 
-   public ItemAttributeModifiers modifiedAttributes(ItemAttributeModifiers base) {
+   public static ItemAttributeModifiers modifiedAttributes(ItemAttributeModifiers base, ArmorMaterial material, ArmorType type) {
       Builder additional = ItemAttributeModifiers.builder();
-      EquipmentSlotGroup group = EquipmentSlotGroup.bySlot(this.type.getSlot());
+      EquipmentSlotGroup group = EquipmentSlotGroup.bySlot(type.getSlot());
 
       for (Entry entry : base.modifiers()) {
          additional.add(entry.attribute(), entry.modifier(), entry.slot());
       }
 
-      this.createExtraAttributes(additional, group);
+      createExtraAttributes(additional, group, material);
       // TODO(integration): Iron's Spells armor attributes (ISSArmorUtil).
 
       return additional.build();

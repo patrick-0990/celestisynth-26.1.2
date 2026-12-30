@@ -1,5 +1,7 @@
 package org.thecelestialworkshop.celestisynth.common.item.weapons;
 
+import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.entity.EquipmentSlot;
 import com.google.common.collect.ImmutableList;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.SimpleParticleType;
@@ -9,8 +11,8 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Tier;
-import net.minecraft.world.item.UseAnim;
+import net.minecraft.world.item.ToolMaterial;
+import net.minecraft.world.item.ItemUseAnimation;
 import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
@@ -35,7 +37,7 @@ public class BreezebreakerItem extends SkilledSwordItem implements CSGeoItem {
    public static final String AT_BUFF_STATE = "cs.bbBuffState";
    public static final String BUFF_STATE_LIMITER = "cs.bbBuffStateLimiter";
 
-   public BreezebreakerItem(Tier pTier, int pAttackDamageModifier, float pAttackSpeedModifier, Properties pProperties) {
+   public BreezebreakerItem(ToolMaterial pTier, int pAttackDamageModifier, float pAttackSpeedModifier, Properties pProperties) {
       super(pTier, pAttackDamageModifier, pAttackSpeedModifier, pProperties);
       SingletonGeoAnimatable.registerSyncedAnimatable(this);
    }
@@ -72,10 +74,10 @@ public class BreezebreakerItem extends SkilledSwordItem implements CSGeoItem {
    }
 
    @Override
-   public void inventoryTick(ItemStack itemStack, Level level, Entity owner, int itemSlot, boolean isSelected) {
-      super.inventoryTick(itemStack, level, owner, itemSlot, isSelected);
+   public void csInventoryTick(ItemStack itemStack, Level level, Entity owner, @Nullable EquipmentSlot slot) {
+      super.csInventoryTick(itemStack, level, owner, slot);
       CompoundTag extrasData = StackTagUtil.element(itemStack, "csExtras");
-      if (owner instanceof Player playerOwner && (isSelected || playerOwner.getOffhandItem().getItem() instanceof BreezebreakerItem)) {
+      if (owner instanceof Player playerOwner && (slot == EquipmentSlot.MAINHAND || playerOwner.getOffhandItem().getItem() instanceof BreezebreakerItem)) {
          this.sendExpandingParticles(level, ParticleTypes.END_ROD, owner.getX(), owner.getY(), owner.getZ(), 1, 0.1F);
       }
 
@@ -115,7 +117,7 @@ public class BreezebreakerItem extends SkilledSwordItem implements CSGeoItem {
    }
 
    @NotNull
-   public UseAnim getUseAnimation(@NotNull ItemStack stack) {
-      return UseAnim.BOW;
+   public ItemUseAnimation getUseAnimation(@NotNull ItemStack stack) {
+      return ItemUseAnimation.BOW;
    }
 }

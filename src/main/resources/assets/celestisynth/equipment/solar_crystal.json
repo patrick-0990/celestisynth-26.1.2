@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "celestisynth:solar_crystal"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "celestisynth:solar_crystal"
+      }
+    ]
+  }
+}

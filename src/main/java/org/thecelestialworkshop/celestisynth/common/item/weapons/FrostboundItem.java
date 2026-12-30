@@ -12,8 +12,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ThrowableProjectile;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ProjectileWeaponItem;
-import net.minecraft.world.item.Tier;
-import net.minecraft.world.item.UseAnim;
+import net.minecraft.world.item.ToolMaterial;
+import net.minecraft.world.item.ItemUseAnimation;
 import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
@@ -39,7 +39,7 @@ import com.geckolib.animatable.SingletonGeoAnimatable;
 public class FrostboundItem extends SkilledSwordItem implements CSGeoItem {
    public static CSVisualAnimation SPECIAL_ICE_CAST = new CSVisualAnimation("animation.cs_effect.special_ice_cast", 40);
 
-   public FrostboundItem(Tier pTier, int pAttackDamageModifier, float pAttackSpeedModifier, Properties pProperties) {
+   public FrostboundItem(ToolMaterial pTier, int pAttackDamageModifier, float pAttackSpeedModifier, Properties pProperties) {
       super(pTier, pAttackDamageModifier, pAttackSpeedModifier, pProperties);
       SingletonGeoAnimatable.registerSyncedAnimatable(this);
    }
@@ -75,10 +75,10 @@ public class FrostboundItem extends SkilledSwordItem implements CSGeoItem {
       return 1;
    }
 
-   public boolean hurtEnemy(ItemStack itemStack, LivingEntity entity, LivingEntity source) {
+   public void hurtEnemy(ItemStack itemStack, LivingEntity entity, LivingEntity source) {
       CSEntityCapabilityProvider.get(entity).ifPresent(data -> data.setFrostbound(100));
       entity.playSound(SoundEvents.PLAYER_HURT_FREEZE);
-      return super.hurtEnemy(itemStack, entity, source);
+      super.hurtEnemy(itemStack, entity, source);
    }
 
    public void onUseTick(Level pLevel, LivingEntity pLivingEntity, ItemStack pStack, int pRemainingUseDuration) {
@@ -101,8 +101,8 @@ public class FrostboundItem extends SkilledSwordItem implements CSGeoItem {
    }
 
    @NotNull
-   public UseAnim getUseAnimation(@NotNull ItemStack stack) {
-      return UseAnim.TOOT_HORN;
+   public ItemUseAnimation getUseAnimation(@NotNull ItemStack stack) {
+      return ItemUseAnimation.TOOT_HORN;
    }
 
    public void shootShard(Player player, ItemStack stack, double xx, double yy, double zz) {

@@ -1,76 +1,76 @@
 package org.thecelestialworkshop.celestisynth.common.item.base;
 
 import com.google.common.collect.ImmutableList;
-import com.google.common.collect.UnmodifiableIterator;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.SwordItem;
-import net.minecraft.world.item.Tier;
-import net.minecraft.world.item.Item.Properties;
+import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+import org.thecelestialworkshop.celestisynth.api.item.CSTickingItem;
 import org.thecelestialworkshop.celestisynth.api.item.CSWeapon;
 import org.thecelestialworkshop.celestisynth.common.attack.base.WeaponAttackInstance;
 import org.thecelestialworkshop.celestisynth.util.StackTagUtil;
 
-public abstract class SkilledSwordItem extends SwordItem implements CSWeapon {
+/**
+ * Base for the sword-like weapons. {@code SwordItem} was removed in 1.21.5: sword behaviour (attributes,
+ * tool rules, durability per hit) now comes from {@link Item.Properties#sword}.
+ */
+public abstract class SkilledSwordItem extends Item implements CSWeapon, CSTickingItem {
    public static final String ATTACK_INDEX_KEY = "cs.AttackIndex";
 
-   public SkilledSwordItem(Tier pTier, int pAttackDamageModifier, float pAttackSpeedModifier, Properties pProperties) {
-      super(pTier, pProperties.attributes(SwordItem.createAttributes(pTier, pAttackDamageModifier, pAttackSpeedModifier)));
+   public SkilledSwordItem(ToolMaterial material, int attackDamageModifier, float attackSpeedModifier, Item.Properties properties) {
+      super(properties.sword(material, attackDamageModifier, attackSpeedModifier));
    }
 
    @Override
-   public abstract ImmutableList<WeaponAttackInstance> getPossibleAttacks(Player var1, ItemStack var2, int var3);
+   public abstract ImmutableList<WeaponAttackInstance> getPossibleAttacks(Player player, ItemStack stack, int useDuration);
 
-   public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand interactionHand) {
+   @Override
+   public InteractionResult use(Level level, Player player, InteractionHand interactionHand) {
       ItemStack heldStack = player.getItemInHand(interactionHand);
       CompoundTag data = StackTagUtil.element(heldStack, "csController");
-      if (!player.getCooldowns().isOnCooldown(heldStack.getItem()) && !data.getBooleanOr("cs.hasAnimationBegun", false)) {
+      if (!player.getCooldowns().isOnCooldown(heldStack) && !data.getBooleanOr("cs.hasAnimationBegun", false)) {
          if (this.getUseDuration(heldStack, player) > 0) {
-            if (!player.getCooldowns().isOnCooldown(heldStack.getItem()) && !data.getBooleanOr("cs.hasAnimationBegun", false)) {
-               player.startUsingItem(interactionHand);
-               this.startUsing(level, player, interactionHand);
-               return InteractionResultHolder.consume(heldStack);
-            }
-
-            return InteractionResultHolder.fail(heldStack);
+            player.startUsingItem(interactionHand);
+            this.startUsing(level, player, interactionHand);
+            return InteractionResult.CONSUME;
          }
 
          int index = 0;
-
-         for (UnmodifiableIterator var7 = this.getPossibleAttacks(player, heldStack, 0).iterator(); var7.hasNext(); index++) {
-            WeaponAttackInstance attack = (WeaponAttackInstance)var7.next();
+         for (WeaponAttackInstance attack : this.getPossibleAttacks(player, heldStack, 0)) {
             if (attack.getCondition()) {
                data.putBoolean("cs.hasAnimationBegun", true);
                this.executeAnimation(level, attack.getAnimation(), attack, interactionHand);
                this.setAttackIndex(heldStack, index);
                attack.baseStart();
-               player.getCooldowns().addCooldown(heldStack.getItem(), attack.getCooldown());
+               player.getCooldowns().addCooldown(heldStack, attack.getCooldown());
                break;
             }
+            index++;
          }
       }
 
-      return InteractionResultHolder.success(heldStack);
+      return InteractionResult.SUCCESS;
    }
 
    public void startUsing(Level level, Player player, InteractionHand interactionHand) {
    }
 
-   public void releaseUsing(ItemStack itemstack, @NotNull Level level, @NotNull LivingEntity entity, int i) {
+   @Override
+   public boolean releaseUsing(ItemStack itemstack, @NotNull Level level, @NotNull LivingEntity entity, int timeLeft) {
       CompoundTag data = StackTagUtil.element(itemstack, "csController");
-      int dur = this.getUseDuration(itemstack, entity) - i;
+      int dur = this.getUseDuration(itemstack, entity) - timeLeft;
       if (entity instanceof Player player) {
          int index = 0;
-
-         for (UnmodifiableIterator var9 = this.getPossibleAttacks(player, itemstack, dur).iterator(); var9.hasNext(); index++) {
-            WeaponAttackInstance attack = (WeaponAttackInstance)var9.next();
+         for (WeaponAttackInstance attack : this.getPossibleAttacks(player, itemstack, dur)) {
             if (attack.getCondition()) {
                data.putBoolean("cs.hasAnimationBegun", true);
                this.executeAnimation(
@@ -78,22 +78,23 @@ public abstract class SkilledSwordItem extends SwordItem implements CSWeapon {
                );
                this.setAttackIndex(itemstack, index);
                attack.startUsing();
-               player.getCooldowns().addCooldown(itemstack.getItem(), attack.getCooldown());
+               player.getCooldowns().addCooldown(itemstack, attack.getCooldown());
                break;
             }
+            index++;
          }
       }
+
+      return false;
    }
 
-   public void inventoryTick(ItemStack itemStack, Level level, Entity entity, int itemSlot, boolean isSelected) {
-      super.inventoryTick(itemStack, level, entity, itemSlot, isSelected);
+   @Override
+   public void csInventoryTick(ItemStack itemStack, Level level, Entity entity, @Nullable EquipmentSlot slot) {
       CompoundTag data = StackTagUtil.element(itemStack, "csController");
       if (entity instanceof Player player && data.getBooleanOr("cs.hasAnimationBegun", false)) {
          boolean held = player.getMainHandItem() == itemStack || player.getOffhandItem() == itemStack;
          int index = 0;
-
-         for (UnmodifiableIterator var10 = this.getPossibleAttacks(player, itemStack, 0).iterator(); var10.hasNext(); index++) {
-            WeaponAttackInstance attack = (WeaponAttackInstance)var10.next();
+         for (WeaponAttackInstance attack : this.getPossibleAttacks(player, itemStack, 0)) {
             if (this.getAttackIndex(itemStack) == index) {
                if (held) {
                   int animationTimer = data.getIntOr("cs.animationTimer", 0);
@@ -103,6 +104,7 @@ public abstract class SkilledSwordItem extends SwordItem implements CSWeapon {
                   attack.baseStop();
                }
             }
+            index++;
          }
       }
    }

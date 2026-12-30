@@ -1,7 +1,6 @@
 package org.thecelestialworkshop.celestisynth.manager;
 
 import net.neoforged.bus.api.IEventBus;
-import org.thecelestialworkshop.celestisynth.api.item.CSArmorMaterials;
 import org.thecelestialworkshop.celestisynth.common.compat.CompatRegistryManager;
 import org.thecelestialworkshop.celestisynth.common.registry.CSAttributes;
 import org.thecelestialworkshop.celestisynth.common.registry.CSBlockEntityTypes;
@@ -27,7 +26,6 @@ public final class CSRegistryManager {
    protected static void registerRegistries(IEventBus modBus) {
       CSAttributes.ATTRIBUTES.register(modBus);
       CSEntityTypes.ENTITY_TYPES.register(modBus);
-      CSArmorMaterials.ARMOR_MATERIALS.register(modBus);
       CSItems.ITEMS.register(modBus);
       CSBlocks.BLOCKS.register(modBus);
       CSParticleTypes.PARTICLE_TYPES.register(modBus);
