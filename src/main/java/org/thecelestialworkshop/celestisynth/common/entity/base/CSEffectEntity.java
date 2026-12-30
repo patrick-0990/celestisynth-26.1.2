@@ -3,11 +3,18 @@ package org.thecelestialworkshop.celestisynth.common.entity.base;
 import java.util.Optional;
 import java.util.UUID;
 import javax.annotation.Nullable;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.network.syncher.SynchedEntityData.Builder;
+import net.minecraft.world.entity.EntityReference;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -26,7 +33,9 @@ import com.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
 import com.geckolib.util.GeckoLibUtil;
 
 public class CSEffectEntity extends Entity implements GeoEntity {
-   private static final EntityDataAccessor<Optional<UUID>> OWNER_UUID = SynchedEntityData.defineId(CSEffectEntity.class, EntityDataSerializers.OPTIONAL_UUID);
+   private static final EntityDataAccessor<Optional<EntityReference<LivingEntity>>> OWNER_UUID = SynchedEntityData.defineId(
+      CSEffectEntity.class, EntityDataSerializers.OPTIONAL_LIVING_ENTITY_REFERENCE
+   );
    private static final EntityDataAccessor<String> VISUAL_ID = SynchedEntityData.defineId(CSEffectEntity.class, EntityDataSerializers.STRING);
    private static final EntityDataAccessor<String> ANIMATION_ID = SynchedEntityData.defineId(CSEffectEntity.class, EntityDataSerializers.STRING);
    private static final EntityDataAccessor<Integer> FRAME_LEVEL = SynchedEntityData.defineId(CSEffectEntity.class, EntityDataSerializers.INT);
@@ -41,7 +50,7 @@ public class CSEffectEntity extends Entity implements GeoEntity {
 
    public CSEffectEntity(EntityType<? extends CSEffectEntity> type, Level level) {
       super(type, level);
-      this.noCulling = true;
+      // Frustum culling is disabled in the renderer (affectedByCulling), see 1.21.2 changes.
    }
 
    @Nullable
@@ -52,7 +61,7 @@ public class CSEffectEntity extends Entity implements GeoEntity {
          return null;
       }
 
-      CSEffectEntity slash = (CSEffectEntity)((EntityType)CSEntityTypes.CS_EFFECT.get()).create(owner.level());
+      CSEffectEntity slash = (CSEffectEntity)((EntityType)CSEntityTypes.CS_EFFECT.get()).create(owner.level(), EntitySpawnReason.TRIGGERED);
       slash.setVisualID(visual.getName());
       slash.setAnimationID(visual.getAnimation().getAnimName());
       if (toFollow != null) {
@@ -106,9 +115,7 @@ public class CSEffectEntity extends Entity implements GeoEntity {
 
    public void registerControllers(ControllerRegistrar controllers) {
       controllers.add(
-         new AnimationController(
-            this,
-            state -> this.getAnimationID() != null && this.getVisualType().getAnimation() != null
+         new AnimationController<>(state -> this.getAnimationID() != null && this.getVisualType().getAnimation() != null
                ? state.setAndContinue(RawAnimation.begin().thenLoop(this.getAnimationID()))
                : state.setAndContinue(DEFAULT_ANIMATION)
          )
@@ -184,12 +191,12 @@ public class CSEffectEntity extends Entity implements GeoEntity {
    }
 
    public void setOwnerUuid(@Nullable UUID ownerUuid) {
-      this.entityData.set(OWNER_UUID, Optional.ofNullable(ownerUuid));
+      this.entityData.set(OWNER_UUID, Optional.ofNullable(ownerUuid).map(EntityReference::of));
    }
 
    @Nullable
    public UUID getOwnerUuid() {
-      return (UUID)((Optional)this.entityData.get(OWNER_UUID)).orElse(null);
+      return this.entityData.get(OWNER_UUID).map(EntityReference::getUUID).orElse(null);
    }
 
    public Entity getToFollow() {
@@ -202,6 +209,13 @@ public class CSEffectEntity extends Entity implements GeoEntity {
 
    public void setLifespan(int value) {
       this.lifespan = value;
+   }
+
+   // Entity#hurt became final in 1.21.2; this keeps the old inherited behaviour (mark hurt, take no damage).
+   @Override
+   public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+      this.markHurt();
+      return false;
    }
 
    public void tick() {
@@ -251,11 +265,11 @@ public class CSEffectEntity extends Entity implements GeoEntity {
       builder.define(CUSTOMIZABLE_SIZE, 1.0F);
    }
 
-   public void readAdditionalSaveData(CompoundTag compoundNBT) {
+   public void readAdditionalSaveData(ValueInput compoundNBT) {
       this.remove(RemovalReason.DISCARDED);
    }
 
-   public void addAdditionalSaveData(CompoundTag compoundNBT) {
+   public void addAdditionalSaveData(ValueOutput compoundNBT) {
       this.remove(RemovalReason.DISCARDED);
    }
 

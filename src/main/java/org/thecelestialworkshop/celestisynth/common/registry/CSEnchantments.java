@@ -42,7 +42,7 @@ public class CSEnchantments {
                )
             )
             .withEffect(EnchantmentEffectComponents.POST_ATTACK, EnchantmentTarget.ATTACKER, EnchantmentTarget.VICTIM, new PulsationEffect())
-            .build(PULSATION.location())
+            .build(PULSATION.identifier())
       );
    }
 }

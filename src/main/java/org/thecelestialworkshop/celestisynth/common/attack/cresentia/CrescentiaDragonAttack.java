@@ -19,7 +19,7 @@ import org.thecelestialworkshop.celestisynth.common.registry.CSEntityTypes;
 import org.thecelestialworkshop.celestisynth.common.registry.CSPlayerAnimations;
 import org.thecelestialworkshop.celestisynth.common.registry.CSSoundEvents;
 import org.thecelestialworkshop.celestisynth.util.EnchantmentUtil;
-import com.geckolib.util.Color;
+import org.thecelestialworkshop.celestisynth.util.Color;
 
 public class CrescentiaDragonAttack extends WeaponAttackInstance {
    public CrescentiaDragonAttack(Player player, ItemStack stack) {

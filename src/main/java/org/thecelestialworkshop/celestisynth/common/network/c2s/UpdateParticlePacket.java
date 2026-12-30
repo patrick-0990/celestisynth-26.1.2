@@ -15,7 +15,7 @@ public record UpdateParticlePacket(ParticleType<?> particle, double x, double y,
    implements CustomPacketPayload {
    public static final Type<UpdateParticlePacket> TYPE = new Type(Celestisynth.prefix("update_particle"));
    public static final StreamCodec<RegistryFriendlyByteBuf, UpdateParticlePacket> STREAM_CODEC = StreamCodec.of((buf, packet) -> {
-      buf.writeResourceLocation(BuiltInRegistries.PARTICLE_TYPE.getKey(packet.particle));
+      buf.writeIdentifier(BuiltInRegistries.PARTICLE_TYPE.getKey(packet.particle));
       buf.writeDouble(packet.x);
       buf.writeDouble(packet.y);
       buf.writeDouble(packet.z);
@@ -23,7 +23,7 @@ public record UpdateParticlePacket(ParticleType<?> particle, double x, double y,
       buf.writeFloat(packet.ySpeed);
       buf.writeFloat(packet.zSpeed);
    }, buf -> {
-      ParticleType<?> type = (ParticleType<?>)BuiltInRegistries.PARTICLE_TYPE.get(buf.readResourceLocation());
+      ParticleType<?> type = BuiltInRegistries.PARTICLE_TYPE.getValue(buf.readIdentifier());
       return new UpdateParticlePacket(type, buf.readDouble(), buf.readDouble(), buf.readDouble(), buf.readFloat(), buf.readFloat(), buf.readFloat());
    });
 

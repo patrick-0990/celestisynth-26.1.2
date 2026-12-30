@@ -57,14 +57,14 @@ public class MoveToTargetGoal extends Goal {
       } else if (!this.followingTargetEvenIfNotSeen) {
          return !this.mob.getNavigation().isDone();
       } else {
-         return !this.mob.isWithinRestriction(livingentity.blockPosition())
+         return !this.mob.isWithinHome(livingentity.blockPosition())
             ? false
             : !(livingentity instanceof Player) || !livingentity.isSpectator() && !((Player)livingentity).isCreative();
       }
    }
 
    public void start() {
-      this.mob.getNavigation().snapTo(this.path, this.speedModifier);
+      this.mob.getNavigation().moveTo(this.path, this.speedModifier);
       this.mob.setAggressive(true);
       this.ticksUntilNextPathRecalculation = 0;
    }
@@ -100,7 +100,7 @@ public class MoveToTargetGoal extends Goal {
                this.ticksUntilNextPathRecalculation += 5;
             }
 
-            if (!this.mob.getNavigation().snapTo(livingentity, this.speedModifier)) {
+            if (!this.mob.getNavigation().moveTo(livingentity, this.speedModifier)) {
                this.ticksUntilNextPathRecalculation += 15;
             }
 

@@ -7,7 +7,7 @@ import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.Level;
 
 public class SkillCastAquafloraCamera extends Projectile {
-   public SkillCastAquafloraCamera(EntityType<?> pEntityType, Level pLevel) {
+   public SkillCastAquafloraCamera(EntityType<? extends SkillCastAquafloraCamera> pEntityType, Level pLevel) {
       super(pEntityType, pLevel);
       this.noPhysics = true;
    }

@@ -4,6 +4,7 @@ import it.unimi.dsi.fastutil.ints.IntArrayList;
 import it.unimi.dsi.fastutil.ints.IntList;
 import java.util.List;
 import java.util.function.Predicate;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -64,7 +65,7 @@ public class AquafloraSlashFrenzyAttack extends AquafloraAttack {
       this.getTagController().putBoolean("cs.atkOngoing", true);
       this.getTagController().putFloat("cs.initViewAngle", this.player.getXRot());
       if (!this.level.isClientSide()) {
-         SkillCastAquafloraCamera camera = (SkillCastAquafloraCamera)((EntityType)CSEntityTypes.AQUAFLORA_CAMERA.get()).create(this.level);
+         SkillCastAquafloraCamera camera = (SkillCastAquafloraCamera)((EntityType)CSEntityTypes.AQUAFLORA_CAMERA.get()).create(this.level, EntitySpawnReason.TRIGGERED);
          camera.setOwner(this.player);
          camera.setXRot(-180.0F);
          camera.snapTo(this.player.getEyePosition().add(0.0, 15.0, 0.0));
@@ -89,7 +90,7 @@ public class AquafloraSlashFrenzyAttack extends AquafloraAttack {
             .toList();
          LivingEntity target = !entities.isEmpty() ? (LivingEntity)entities.get(this.level.getRandom().nextInt(entities.size())) : null;
          if (target == this.player || target == null) {
-            this.player.displayClientMessage(Component.translatable("item.celestisynth.aquaflora.skill_3.notice"), true);
+            this.player.sendOverlayMessage(Component.translatable("item.celestisynth.aquaflora.skill_3.notice"));
             this.player.playSound((SoundEvent)CSSoundEvents.BLING.get(), 0.25F, 1.5F);
             CSEffectEntity.createInstance(this.player, null, (CSVisualType)CSVisualTypes.AQUAFLORA_DASH.get(), 0.0, 0.55, 0.0);
             this.baseStop();

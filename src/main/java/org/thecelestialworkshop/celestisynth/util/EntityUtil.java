@@ -1,5 +1,6 @@
 package org.thecelestialworkshop.celestisynth.util;
 
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.OwnableEntity;
@@ -36,10 +37,12 @@ public class EntityUtil {
    }
 
    public static <T extends LivingEntity & OwnableEntity> boolean isValidTargetForOwnable(T pet, LivingEntity potentialTarget) {
-      return isValidTargetForOwnableBase(pet, potentialTarget) && TargetingConditions.forCombat().test(pet, potentialTarget);
+      return isValidTargetForOwnableBase(pet, potentialTarget)
+         && pet.level() instanceof ServerLevel serverLevel
+         && TargetingConditions.forCombat().test(serverLevel, pet, potentialTarget);
    }
 
    public static <T extends LivingEntity & OwnableEntity> TargetingConditions isValidTargetForOwnableCondition(T pet) {
-      return TargetingConditions.forCombat().selector(target -> isValidTargetForOwnableBase(pet, target));
+      return TargetingConditions.forCombat().selector((target, level) -> isValidTargetForOwnableBase(pet, target));
    }
 }

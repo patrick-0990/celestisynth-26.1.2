@@ -1,6 +1,7 @@
 package org.thecelestialworkshop.celestisynth.common.registry;
 
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -36,33 +37,33 @@ public class CSEntityTypes {
    public static final DeferredRegister<EntityType<?>> ENTITY_TYPES = DeferredRegister.create(Registries.ENTITY_TYPE, "celestisynth");
    public static final DeferredHolder<EntityType<?>, EntityType<TempestBoss>> TEMPEST = ENTITY_TYPES.register(
       "tempest",
-      () -> Builder.of(TempestBoss::new, MobCategory.MONSTER).sized(0.7F, 1.95F).clientTrackingRange(8).build(Celestisynth.prefix("tempest").toString())
+      () -> Builder.<TempestBoss>of(TempestBoss::new, MobCategory.MONSTER).sized(0.7F, 1.95F).clientTrackingRange(8).build(key("tempest"))
    );
    public static final DeferredHolder<EntityType<?>, EntityType<Traverser>> TRAVERSER = ENTITY_TYPES.register(
       "traverser",
-      () -> Builder.of(Traverser::new, MobCategory.MONSTER).sized(1.0F, 2.0F).clientTrackingRange(64).build(Celestisynth.prefix("traverser").toString())
+      () -> Builder.<Traverser>of(Traverser::new, MobCategory.MONSTER).sized(1.0F, 2.0F).clientTrackingRange(64).build(key("traverser"))
    );
    public static final DeferredHolder<EntityType<?>, EntityType<Veilguard>> VEILGUARD = ENTITY_TYPES.register(
       "veilguard",
-      () -> Builder.of(Veilguard::new, MobCategory.MONSTER).sized(1.8F, 4.0F).clientTrackingRange(64).build(Celestisynth.prefix("veilguard").toString())
+      () -> Builder.<Veilguard>of(Veilguard::new, MobCategory.MONSTER).sized(1.8F, 4.0F).clientTrackingRange(64).build(key("veilguard"))
    );
    public static final DeferredHolder<EntityType<?>, EntityType<CSEffectEntity>> CS_EFFECT = ENTITY_TYPES.register(
       "cs_effect",
-      () -> Builder.of(CSEffectEntity::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(64).build(Celestisynth.prefix("cs_effect").toString())
+      () -> Builder.<CSEffectEntity>of(CSEffectEntity::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(64).build(key("cs_effect"))
    );
    public static final DeferredHolder<EntityType<?>, EntityType<SkillCastCrescentiaRanged>> CRESCENTIA_RANGED = ENTITY_TYPES.register(
       "crescentia_ranged",
-      () -> Builder.of(SkillCastCrescentiaRanged::new, MobCategory.MISC)
+      () -> Builder.<SkillCastCrescentiaRanged>of(SkillCastCrescentiaRanged::new, MobCategory.MISC)
          .sized(0.5F, 0.5F)
          .clientTrackingRange(16)
-         .build(Celestisynth.prefix("crescentia_ranged").toString())
+         .build(key("crescentia_ranged"))
    );
    public static final DeferredHolder<EntityType<?>, EntityType<SkillCastBreezebreakerTornado>> BREEZEBREAKER_TORNADO = ENTITY_TYPES.register(
       "breezebreaker_tornado",
-      () -> Builder.of(SkillCastBreezebreakerTornado::new, MobCategory.MISC)
+      () -> Builder.<SkillCastBreezebreakerTornado>of(SkillCastBreezebreakerTornado::new, MobCategory.MISC)
          .sized(0.5F, 0.5F)
          .clientTrackingRange(16)
-         .build(Celestisynth.prefix("breezebreaker_tornado").toString())
+         .build(key("breezebreaker_tornado"))
    );
    public static final DeferredHolder<EntityType<?>, EntityType<SkillCastPoltergeistWard>> POLTERGEIST_WARD = createBasicEntity(
       "poltergeist_ward", SkillCastPoltergeistWard::new
@@ -85,75 +86,79 @@ public class CSEntityTypes {
    );
    public static final DeferredHolder<EntityType<?>, EntityType<RainfallTurret>> RAINFALL_TURRET = ENTITY_TYPES.register(
       "rainfall_turret",
-      () -> Builder.of(RainfallTurret::new, MobCategory.MISC)
+      () -> Builder.<RainfallTurret>of(RainfallTurret::new, MobCategory.MISC)
          .sized(0.8F, 1.2F)
          .clientTrackingRange(64)
-         .build(Celestisynth.prefix("rainfall_turret").toString())
+         .build(key("rainfall_turret"))
    );
    public static final DeferredHolder<EntityType<?>, EntityType<StarMonolith>> STAR_MONOLITH = ENTITY_TYPES.register(
       "star_monolith",
-      () -> Builder.of(StarMonolith::new, MobCategory.MONSTER).sized(1.0F, 2.8F).clientTrackingRange(64).build(Celestisynth.prefix("star_monolith").toString())
+      () -> Builder.<StarMonolith>of(StarMonolith::new, MobCategory.MONSTER).sized(1.0F, 2.8F).clientTrackingRange(64).build(key("star_monolith"))
    );
    public static final DeferredHolder<EntityType<?>, EntityType<RainfallArrow>> RAINFALL_ARROW = ENTITY_TYPES.register(
       "rainfall_arrow",
-      () -> Builder.of(RainfallArrow::new, MobCategory.MISC)
+      () -> Builder.<RainfallArrow>of(RainfallArrow::new, MobCategory.MISC)
          .sized(1.0F, 1.0F)
          .clientTrackingRange(32)
          .updateInterval(20)
-         .build(Celestisynth.prefix("rainfall_arrow").toString())
+         .build(key("rainfall_arrow"))
    );
    public static final DeferredHolder<EntityType<?>, EntityType<FrostboundShard>> FROSTBOUND_SHARD = ENTITY_TYPES.register(
       "frostbound_shard",
-      () -> Builder.of(FrostboundShard::new, MobCategory.MISC)
+      () -> Builder.<FrostboundShard>of(FrostboundShard::new, MobCategory.MISC)
          .sized(3.0F, 3.0F)
          .clientTrackingRange(32)
          .updateInterval(20)
-         .build(Celestisynth.prefix("frostbound_shard").toString())
+         .build(key("frostbound_shard"))
    );
    public static final DeferredHolder<EntityType<?>, EntityType<SolarisBomb>> SOLARIS_BOMB = ENTITY_TYPES.register(
       "solaris_bomb",
-      () -> Builder.of(SolarisBomb::new, MobCategory.MISC)
+      () -> Builder.<SolarisBomb>of(SolarisBomb::new, MobCategory.MISC)
          .sized(1.0F, 1.0F)
          .clientTrackingRange(32)
          .updateInterval(20)
-         .build(Celestisynth.prefix("solaris_bomb").toString())
+         .build(key("solaris_bomb"))
    );
    public static final DeferredHolder<EntityType<?>, EntityType<CrescentiaDragon>> CRESCENTIA_DRAGON = ENTITY_TYPES.register(
       "crescentia_dragon",
-      () -> Builder.of(CrescentiaDragon::new, MobCategory.MISC)
+      () -> Builder.<CrescentiaDragon>of(CrescentiaDragon::new, MobCategory.MISC)
          .sized(1.5F, 1.5F)
          .clientTrackingRange(64)
          .updateInterval(20)
-         .build(Celestisynth.prefix("crescentia_dragon").toString())
+         .build(key("crescentia_dragon"))
    );
    public static final DeferredHolder<EntityType<?>, EntityType<KeresShadow>> KERES_SHADOW = ENTITY_TYPES.register(
       "keres_shadow",
-      () -> Builder.of(KeresShadow::new, MobCategory.MISC)
+      () -> Builder.<KeresShadow>of(KeresShadow::new, MobCategory.MISC)
          .sized(1.5F, 1.5F)
          .clientTrackingRange(64)
          .updateInterval(20)
-         .build(Celestisynth.prefix("keres_shadow").toString())
+         .build(key("keres_shadow"))
    );
    public static final DeferredHolder<EntityType<?>, EntityType<KeresRend>> KERES_REND = ENTITY_TYPES.register(
       "keres_rend",
-      () -> Builder.of(KeresRend::new, MobCategory.MISC)
+      () -> Builder.<KeresRend>of(KeresRend::new, MobCategory.MISC)
          .sized(2.5F, 10.0F)
          .clientTrackingRange(64)
          .updateInterval(20)
-         .build(Celestisynth.prefix("keres_rend").toString())
+         .build(key("keres_rend"))
    );
    public static final DeferredHolder<EntityType<?>, EntityType<KeresSlash>> KERES_SLASH = ENTITY_TYPES.register(
       "keres_slash",
-      () -> Builder.of(KeresSlash::new, MobCategory.MISC)
+      () -> Builder.<KeresSlash>of(KeresSlash::new, MobCategory.MISC)
          .sized(2.5F, 2.5F)
          .clientTrackingRange(64)
          .updateInterval(20)
-         .build(Celestisynth.prefix("keres_slash").toString())
+         .build(key("keres_slash"))
    );
+
+   private static ResourceKey<EntityType<?>> key(String id) {
+      return ResourceKey.create(Registries.ENTITY_TYPE, Celestisynth.prefix(id));
+   }
 
    public static <T extends Entity> DeferredHolder<EntityType<?>, EntityType<T>> createBasicEntity(String id, EntityFactory<T> factory) {
       return ENTITY_TYPES.register(
-         id, () -> Builder.of(factory, MobCategory.MISC).sized(0.2F, 0.2F).clientTrackingRange(16).build(Celestisynth.prefix(id).toString())
+         id, () -> Builder.of(factory, MobCategory.MISC).sized(0.2F, 0.2F).clientTrackingRange(16).build(key(id))
       );
    }
 }

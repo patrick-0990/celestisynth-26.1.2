@@ -7,11 +7,14 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.neoforge.attachment.IAttachmentHolder;
-import net.neoforged.neoforge.common.util.INBTSerializable;
+import java.util.List;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.neoforged.neoforge.common.util.ValueIOSerializable;
 import org.thecelestialworkshop.celestisynth.common.network.s2c.SyncEntityCapabilityPacket;
 import org.thecelestialworkshop.celestisynth.manager.CSNetworkManager;
 
-public class CSEntityCapability implements INBTSerializable<CompoundTag>, CSCapabilityHelper {
+public class CSEntityCapability implements ValueIOSerializable, CSCapabilityHelper {
    public static final String ID = "celestisynthEntityCapabilities";
    public static final String FROSTBOUND_ID = "cs.frostBound";
    public static final String TRUE_INVISIBILITY_ID = "cs.trueInvisibility";
@@ -146,6 +149,32 @@ public class CSEntityCapability implements INBTSerializable<CompoundTag>, CSCapa
       }
    }
 
+   private static final List<String> KEYS = List.of(
+      "cs.frostBound", "cs.trueInvisibility", "cs.phantomTagSource", "cs.phantomTagTime", "cs.quasarImbueSource", "cs.quasarImbueTime"
+   );
+
+   /**
+    * Attachments save through ValueOutput since 1.21.5. The values are the same ints as the CompoundTag used by
+    * {@link SyncEntityCapabilityPacket}, so both paths share {@link #serializeNBT} and {@link #deserializeNBT}.
+    */
+   @Override
+   public void serialize(ValueOutput output) {
+      CompoundTag nbt = this.serializeNBT(null);
+      for (String key : KEYS) {
+         output.putInt(key, nbt.getIntOr(key, 0));
+      }
+   }
+
+   @Override
+   public void deserialize(ValueInput input) {
+      CompoundTag nbt = new CompoundTag();
+      for (String key : KEYS) {
+         input.getInt(key).ifPresent(value -> nbt.putInt(key, value));
+      }
+
+      this.deserializeNBT(input.lookup(), nbt);
+   }
+
    public CompoundTag serializeNBT(Provider registries) {
       CompoundTag nbt = new CompoundTag();
       nbt.putInt("cs.frostBound", this.frostBound);
@@ -158,11 +187,11 @@ public class CSEntityCapability implements INBTSerializable<CompoundTag>, CSCapa
    }
 
    public void deserializeNBT(Provider registries, CompoundTag nbt) {
-      if (nbt.contains("cs.frostBound", 3)) {
+      if (CSCapabilityHelper.hasTagOfType(nbt, "cs.frostBound", (byte)3)) {
          this.frostBound = nbt.getIntOr("cs.frostBound", 0);
       }
 
-      if (nbt.contains("cs.trueInvisibility", 3)) {
+      if (CSCapabilityHelper.hasTagOfType(nbt, "cs.trueInvisibility", (byte)3)) {
          this.trueInvisibility = nbt.getIntOr("cs.trueInvisibility", 0);
       }
 

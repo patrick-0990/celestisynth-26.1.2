@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.function.BiConsumer;
 import javax.annotation.Nullable;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.resources.Identifier;
@@ -92,7 +93,7 @@ public enum MonolithRunes {
    }
 
    public static void bloodRuneConsume(StarMonolith monolith, BlockPos summonPosition, ServerLevel level) {
-      Traverser traverser = (Traverser)((EntityType)CSEntityTypes.TRAVERSER.get()).create(level);
+      Traverser traverser = (Traverser)((EntityType)CSEntityTypes.TRAVERSER.get()).create(level, EntitySpawnReason.MOB_SUMMONED);
       traverser.snapTo(summonPosition, 0.0F, 0.0F);
       traverser.setMonolith(monolith);
       traverser.setAction(6);
@@ -112,7 +113,7 @@ public enum MonolithRunes {
       List<EntityType<? extends Mob>> hostilesList = List.of(
          EntityType.ZOMBIE, EntityType.RAVAGER, EntityType.VINDICATOR, EntityType.SKELETON, EntityType.WITHER_SKELETON
       );
-      Mob chosenMob = (Mob)((EntityType)hostilesList.get(level.getRandom().nextInt(hostilesList.size()))).create(level);
+      Mob chosenMob = (Mob)((EntityType)hostilesList.get(level.getRandom().nextInt(hostilesList.size()))).create(level, EntitySpawnReason.MOB_SUMMONED);
       chosenMob.snapTo(summonPosition, 0.0F, 0.0F);
       chosenMob.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1024.0);
       chosenMob.setHealth(chosenMob.getMaxHealth());

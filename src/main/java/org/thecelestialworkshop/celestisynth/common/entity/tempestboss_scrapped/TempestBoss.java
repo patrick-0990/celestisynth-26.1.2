@@ -1,5 +1,8 @@
 package org.thecelestialworkshop.celestisynth.common.entity.tempestboss_scrapped;
 
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.core.Holder;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -62,13 +65,13 @@ public class TempestBoss extends Monster implements GeoEntity {
       }
    }
 
-   public boolean hurt(DamageSource pSource, float pAmount) {
+   public boolean hurtServer(ServerLevel hurtLevel, DamageSource pSource, float pAmount) {
       this.cyclePhase();
       if (pSource.getDirectEntity() instanceof Player player && this.level().isClientSide()) {
-         player.displayClientMessage(Component.literal("New Phase: " + this.getPhase().ordinal() + " - " + this.getPhase().name()), false);
+         player.sendSystemMessage(Component.literal("New Phase: " + this.getPhase().ordinal() + " - " + this.getPhase().name()));
       }
 
-      return super.hurt(pSource, pAmount);
+      return super.hurtServer(hurtLevel, pSource, pAmount);
    }
 
    public void cyclePhase() {
@@ -124,7 +127,7 @@ public class TempestBoss extends Monster implements GeoEntity {
    }
 
    public void registerControllers(ControllerRegistrar controllers) {
-      controllers.add(new AnimationController(this, state -> {
+      controllers.add(new AnimationController<>(state -> {
          switch (this.getPhase()) {
             case PHASE_1:
                return state.setAndContinue(RawAnimation.begin().thenLoop("animation.tempest.run"));
@@ -138,11 +141,11 @@ public class TempestBoss extends Monster implements GeoEntity {
       return this.cache;
    }
 
-   public void readAdditionalSaveData(CompoundTag compoundNBT) {
+   public void readAdditionalSaveData(ValueInput compoundNBT) {
       this.setPhase(TempestPhases.values()[compoundNBT.getIntOr("battlePhase_tempest", 0)]);
    }
 
-   public void addAdditionalSaveData(CompoundTag compoundNBT) {
+   public void addAdditionalSaveData(ValueOutput compoundNBT) {
       compoundNBT.putInt("battlePhase_tempest", this.getPhase().ordinal());
    }
 }

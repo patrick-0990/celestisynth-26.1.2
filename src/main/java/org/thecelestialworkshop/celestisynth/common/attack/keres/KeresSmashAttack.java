@@ -1,5 +1,6 @@
 package org.thecelestialworkshop.celestisynth.common.attack.keres;
 
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EntityType;
@@ -83,7 +84,7 @@ public class KeresSmashAttack extends WeaponAttackInstance {
          this.player.setDeltaMovement(0.0, 0.0, 0.0);
          this.player.addEffect(new MobEffectInstance(CSMobEffects.HELLBANE, 60, 1));
          if (!this.level.isClientSide()) {
-            SkillCastKeresSmash smash = (SkillCastKeresSmash)((EntityType)CSEntityTypes.KERES_SMASH.get()).create(this.level);
+            SkillCastKeresSmash smash = (SkillCastKeresSmash)((EntityType)CSEntityTypes.KERES_SMASH.get()).create(this.level, EntitySpawnReason.TRIGGERED);
             smash.setOwnerUUID(this.player.getUUID());
             smash.snapTo(this.player.position());
             smash.damage = this.calculateAttributeDependentDamage(this.player, this.stack, 1.5F);

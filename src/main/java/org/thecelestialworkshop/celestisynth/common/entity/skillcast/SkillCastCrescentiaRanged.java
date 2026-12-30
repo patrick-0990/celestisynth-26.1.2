@@ -51,7 +51,7 @@ public class SkillCastCrescentiaRanged extends EffectControllerEntity {
       for (Entity entityBatch : entities) {
          if (entityBatch instanceof LivingEntity target && target != ownerPlayer && target.isAlive()) {
             this.initiateAbilityAttack(ownerPlayer, target, 0.45F, AttackHurtTypes.RAPID_NO_KB);
-            target.addEffect(CSWeaponUtil.nonVisiblePotionEffect(MobEffects.MOVEMENT_SLOWDOWN, 20, 2));
+            target.addEffect(CSWeaponUtil.nonVisiblePotionEffect(MobEffects.SLOWNESS, 20, 2));
          }
 
          if (entityBatch instanceof Projectile projectile) {

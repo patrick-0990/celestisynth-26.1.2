@@ -4,7 +4,8 @@ import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import java.util.List;
+import net.minecraft.util.random.Weighted;
+import net.minecraft.util.random.WeightedList;
 import java.util.function.Function;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
@@ -32,10 +33,10 @@ public class CSStructureModifiers {
       () -> RecordCodecBuilder.mapCodec(
          builder -> builder.group(
                LIST_CODEC.fieldOf("structure").forGetter(CSStructureModifiers.AddSpawnsStructureModifier::structures),
-               Codec.either(SpawnerData.CODEC.listOf(), SpawnerData.CODEC)
+               Codec.either(WeightedList.codec(SpawnerData.CODEC), Weighted.codec(SpawnerData.CODEC))
                   .xmap(
-                     either -> (List)either.map(Function.identity(), List::of),
-                     list -> list.size() == 1 ? Either.right((SpawnerData)list.get(0)) : Either.left(list)
+                     either -> either.map(Function.identity(), WeightedList::<SpawnerData>of),
+                     list -> list.unwrap().size() == 1 ? Either.right(list.unwrap().get(0)) : Either.left(list)
                   )
                   .fieldOf("spawners")
                   .forGetter(CSStructureModifiers.AddSpawnsStructureModifier::spawners)
@@ -48,10 +49,10 @@ public class CSStructureModifiers {
       () -> RecordCodecBuilder.mapCodec(
          builder -> builder.group(
                TagKey.codec(Registries.STRUCTURE).fieldOf("structure_tags").forGetter(CSStructureModifiers.AddSpawnsStructureTagModifier::structureTag),
-               Codec.either(SpawnerData.CODEC.listOf(), SpawnerData.CODEC)
+               Codec.either(WeightedList.codec(SpawnerData.CODEC), Weighted.codec(SpawnerData.CODEC))
                   .xmap(
-                     either -> (List)either.map(Function.identity(), List::of),
-                     list -> list.size() == 1 ? Either.right((SpawnerData)list.get(0)) : Either.left(list)
+                     either -> either.map(Function.identity(), WeightedList::<SpawnerData>of),
+                     list -> list.unwrap().size() == 1 ? Either.right(list.unwrap().get(0)) : Either.left(list)
                   )
                   .fieldOf("spawners")
                   .forGetter(CSStructureModifiers.AddSpawnsStructureTagModifier::spawners)
@@ -60,13 +61,13 @@ public class CSStructureModifiers {
       )
    );
 
-   public record AddSpawnsStructureModifier(HolderSet<Structure> structures, List<SpawnerData> spawners) implements StructureModifier {
+   public record AddSpawnsStructureModifier(HolderSet<Structure> structures, WeightedList<SpawnerData> spawners) implements StructureModifier {
       public void modify(Holder<Structure> structure, Phase phase, Builder builder) {
          if (phase == Phase.ADD && this.structures.contains(structure)) {
             StructureSettingsBuilder structureSettings = builder.getStructureSettings();
 
-            for (SpawnerData spawner : this.spawners) {
-               EntityType<?> type = spawner.type;
+            for (Weighted<SpawnerData> spawner : this.spawners.unwrap()) {
+               EntityType<?> type = spawner.value().type();
                structureSettings.getOrAddSpawnOverrides(type.getCategory()).addSpawn(spawner);
             }
          }
@@ -77,13 +78,13 @@ public class CSStructureModifiers {
       }
    }
 
-   public record AddSpawnsStructureTagModifier(TagKey<Structure> structureTag, List<SpawnerData> spawners) implements StructureModifier {
+   public record AddSpawnsStructureTagModifier(TagKey<Structure> structureTag, WeightedList<SpawnerData> spawners) implements StructureModifier {
       public void modify(Holder<Structure> structure, Phase phase, Builder builder) {
          if (phase == Phase.ADD && structure.is(this.structureTag)) {
             StructureSettingsBuilder structureSettings = builder.getStructureSettings();
 
-            for (SpawnerData spawner : this.spawners) {
-               EntityType<?> type = spawner.type;
+            for (Weighted<SpawnerData> spawner : this.spawners.unwrap()) {
+               EntityType<?> type = spawner.value().type();
                structureSettings.getOrAddSpawnOverrides(type.getCategory()).addSpawn(spawner);
             }
          }

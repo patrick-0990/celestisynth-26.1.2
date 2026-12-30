@@ -17,7 +17,7 @@ public final class CSEventManager {
    }
 
    private static void registerClientEvents(IEventBus modBus, IEventBus forgeBus) {
-      if (FMLEnvironment.dist.isClient()) {
+      if (FMLEnvironment.getDist().isClient()) {
          modBus.register(CSClientSetupEvents.class);
          forgeBus.register(CSClientMiscEvents.class);
          modBus.addListener(CSAnimator::registerAnimationLayer);
@@ -33,7 +33,7 @@ public final class CSEventManager {
    }
 
    private static void registerServerEvents(IEventBus modBus, IEventBus forgeBus) {
-      if (FMLEnvironment.dist.isDedicatedServer()) {
+      if (FMLEnvironment.getDist().isDedicatedServer()) {
       }
    }
 }

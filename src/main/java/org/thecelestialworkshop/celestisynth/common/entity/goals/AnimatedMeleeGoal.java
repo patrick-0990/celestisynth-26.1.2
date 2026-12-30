@@ -67,7 +67,7 @@ public class AnimatedMeleeGoal<T extends Mob & FixedMovesetEntity> extends Goal 
          if (this.mob.getAnimationTick() == this.attackTimestamp) {
             this.mob.setDeltaMovement(0.0, this.mob.getDeltaMovement().y(), 0.0);
             if (this.mob.distanceTo(this.mob.getTarget()) <= this.reachInBlocks + this.mob.getTarget().getBbWidth()) {
-               this.mob.doHurtTarget(this.mob.getTarget());
+               this.mob.doHurtTarget(getServerLevel(this.mob), this.mob.getTarget());
             }
          }
       }

@@ -1,5 +1,6 @@
 package org.thecelestialworkshop.celestisynth.common.attack.breezebreaker;
 
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
@@ -59,7 +60,7 @@ public class BreezebreakerWhirlwindAttack extends BreezebreakerAttack {
          this.player.playSound((SoundEvent)CSSoundEvents.WHIRLWIND.get());
          if (!this.level.isClientSide()) {
             SkillCastBreezebreakerTornado tornadoSkillCast = (SkillCastBreezebreakerTornado)((EntityType)CSEntityTypes.BREEZEBREAKER_TORNADO.get())
-               .create(this.level);
+               .create(this.level, EntitySpawnReason.TRIGGERED);
             tornadoSkillCast.setOwnerUUID(this.player.getUUID());
             tornadoSkillCast.setAngleX((float)this.calculateXLook(this.player));
             tornadoSkillCast.setAngleY((float)this.calculateYLook(this.player));

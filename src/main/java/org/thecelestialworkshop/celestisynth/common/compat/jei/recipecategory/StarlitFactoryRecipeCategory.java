@@ -13,7 +13,7 @@ import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
@@ -24,7 +24,7 @@ import org.thecelestialworkshop.celestisynth.common.compat.jei.CSCompatJEI;
 import org.thecelestialworkshop.celestisynth.common.compat.jei.drawable.StarlitFactoryDrawable;
 import org.thecelestialworkshop.celestisynth.common.recipe.StarlitFactoryRecipe;
 import org.thecelestialworkshop.celestisynth.common.registry.CSBlocks;
-import com.geckolib.util.Color;
+import org.thecelestialworkshop.celestisynth.util.Color;
 
 public class StarlitFactoryRecipeCategory implements IRecipeCategory<StarlitFactoryRecipe> {
    private final IDrawable background = new StarlitFactoryDrawable();
@@ -54,7 +54,7 @@ public class StarlitFactoryRecipeCategory implements IRecipeCategory<StarlitFact
       return this.icon;
    }
 
-   public void draw(StarlitFactoryRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics guiGraphics, double mouseX, double mouseY) {
+   public void draw(StarlitFactoryRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphicsExtractor guiGraphics, double mouseX, double mouseY) {
       this.animatedForge.draw(guiGraphics, 62, 3);
       Component experienceString = Component.literal(recipe.getForgeTime() / 20 + "s");
       Minecraft minecraft = Minecraft.getInstance();

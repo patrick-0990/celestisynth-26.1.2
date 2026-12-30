@@ -1,5 +1,6 @@
 package org.thecelestialworkshop.celestisynth.common.attack.keres;
 
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
@@ -52,7 +53,7 @@ public class KeresSlashAttack extends WeaponAttackInstance {
    public void startUsing() {
       this.player.playSound((SoundEvent)CSSoundEvents.SLASH_WATER.get(), 0.1F, (float)(1.5 + this.player.getRandom().nextDouble() * 0.5));
       if (!this.level.isClientSide()) {
-         SkillCastKeresSlashWave wave = (SkillCastKeresSlashWave)((EntityType)CSEntityTypes.KERES_SLASH_WAVE.get()).create(this.level);
+         SkillCastKeresSlashWave wave = (SkillCastKeresSlashWave)((EntityType)CSEntityTypes.KERES_SLASH_WAVE.get()).create(this.level, EntitySpawnReason.TRIGGERED);
          wave.setOwner(this.player);
          wave.snapTo(this.player.position());
          wave.damage = this.calculateAttributeDependentDamage(this.player, this.stack, 0.1F);

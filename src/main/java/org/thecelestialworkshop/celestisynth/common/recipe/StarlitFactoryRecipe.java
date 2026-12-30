@@ -1,18 +1,19 @@
 package org.thecelestialworkshop.celestisynth.common.recipe;
 
-import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.core.NonNullList;
 import net.minecraft.core.HolderLookup.Provider;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.NonNullList;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.PlacementInfo;
 import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeBookCategory;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
@@ -25,7 +26,9 @@ public class StarlitFactoryRecipe implements Recipe<StarlitFactoryInput> {
    protected final Ingredient supportingMaterial;
    protected final Ingredient supportingMaterial1;
    protected final Ingredient supportingMaterial2;
-   protected final ItemStack result;
+   // Recipes hold an ItemStackTemplate since 26.1; its codec reads the same JSON as the old result codec
+   // (a full stack object or a bare item id).
+   protected final ItemStackTemplate result;
    protected final int forgeTime;
 
    public StarlitFactoryRecipe(
@@ -35,7 +38,7 @@ public class StarlitFactoryRecipe implements Recipe<StarlitFactoryInput> {
       Ingredient supportingMaterial,
       Ingredient supportingMaterial1,
       Ingredient supportingMaterial2,
-      ItemStack result,
+      ItemStackTemplate result,
       int forgeTime
    ) {
       this.baseMaterial = baseMaterial;
@@ -48,10 +51,12 @@ public class StarlitFactoryRecipe implements Recipe<StarlitFactoryInput> {
       this.forgeTime = forgeTime;
    }
 
-   public RecipeSerializer<?> getSerializer() {
-      return (RecipeSerializer<?>)CSRecipeTypes.STARLIT_FACTORY.get();
+   @Override
+   public RecipeSerializer<StarlitFactoryRecipe> getSerializer() {
+      return CSRecipeTypes.STARLIT_FACTORY.get();
    }
 
+   @Override
    public boolean matches(StarlitFactoryInput pInv, Level pLevel) {
       return this.baseMaterial.test(pInv.getItem(0))
          && this.baseMaterial1.test(pInv.getItem(1))
@@ -61,8 +66,30 @@ public class StarlitFactoryRecipe implements Recipe<StarlitFactoryInput> {
          && this.supportingMaterial2.test(pInv.getItem(5));
    }
 
-   public ItemStack assemble(StarlitFactoryInput pInput, Provider pRegistries) {
-      return this.result.copy();
+   @Override
+   public ItemStack assemble(StarlitFactoryInput pInput) {
+      return this.result.create();
+   }
+
+   @Override
+   public boolean showNotification() {
+      return true;
+   }
+
+   @Override
+   public String group() {
+      return "";
+   }
+
+   // The factory has no recipe book, so nothing can be auto-placed.
+   @Override
+   public PlacementInfo placementInfo() {
+      return PlacementInfo.NOT_PLACEABLE;
+   }
+
+   @Override
+   public RecipeBookCategory recipeBookCategory() {
+      return CSRecipeTypes.STARLIT_FACTORY_CATEGORY.get();
    }
 
    public boolean canCraftInDimensions(int pWidth, int pHeight) {
@@ -81,24 +108,27 @@ public class StarlitFactoryRecipe implements Recipe<StarlitFactoryInput> {
    }
 
    public ItemStack getResult() {
-      return this.result;
+      return this.result.create();
    }
 
    public ItemStack getResultItem(Provider pRegistries) {
-      return this.result;
+      return this.result.create();
    }
 
    public int getForgeTime() {
       return this.forgeTime;
    }
 
-   public RecipeType<?> getType() {
-      return (RecipeType<?>)CSRecipeTypes.STARLIT_FACTORY_TYPE.get();
+   @Override
+   public RecipeType<StarlitFactoryRecipe> getType() {
+      return CSRecipeTypes.STARLIT_FACTORY_TYPE.get();
    }
 
-   public static class Serializer implements RecipeSerializer<StarlitFactoryRecipe> {
-      private static final Codec<ItemStack> RESULT_CODEC = Codec.either(ItemStack.CODEC, BuiltInRegistries.ITEM.byNameCodec())
-         .xmap(either -> (ItemStack)either.map(stack -> stack, ItemStack::new), Either::left);
+   /**
+    * RecipeSerializer became a record of (codec, streamCodec) in 26.1, so the serializer is a value built from
+    * these codecs instead of a subclass.
+    */
+   public static final class Serializer {
       private static final MapCodec<StarlitFactoryRecipe> CODEC = RecordCodecBuilder.mapCodec(
          inst -> inst.group(
                Ingredient.CODEC.fieldOf("core_material").forGetter(r -> r.baseMaterial),
@@ -107,7 +137,7 @@ public class StarlitFactoryRecipe implements Recipe<StarlitFactoryInput> {
                Ingredient.CODEC.fieldOf("supporting_material_top").forGetter(r -> r.supportingMaterial),
                Ingredient.CODEC.fieldOf("supporting_material_middle").forGetter(r -> r.supportingMaterial1),
                Ingredient.CODEC.fieldOf("supporting_material_bottom").forGetter(r -> r.supportingMaterial2),
-               RESULT_CODEC.fieldOf("result").forGetter(r -> r.result),
+               ItemStackTemplate.CODEC.fieldOf("result").forGetter(r -> r.result),
                Codec.INT.optionalFieldOf("forging_time", 200).forGetter(r -> r.forgeTime)
             )
             .apply(inst, StarlitFactoryRecipe::new)
@@ -120,27 +150,26 @@ public class StarlitFactoryRecipe implements Recipe<StarlitFactoryInput> {
             Ingredient.CONTENTS_STREAM_CODEC.encode(buf, recipe.supportingMaterial);
             Ingredient.CONTENTS_STREAM_CODEC.encode(buf, recipe.supportingMaterial1);
             Ingredient.CONTENTS_STREAM_CODEC.encode(buf, recipe.supportingMaterial2);
-            ItemStack.STREAM_CODEC.encode(buf, recipe.result);
+            ItemStackTemplate.STREAM_CODEC.encode(buf, recipe.result);
             ByteBufCodecs.VAR_INT.encode(buf, recipe.forgeTime);
          },
          buf -> new StarlitFactoryRecipe(
-            (Ingredient)Ingredient.CONTENTS_STREAM_CODEC.decode(buf),
-            (Ingredient)Ingredient.CONTENTS_STREAM_CODEC.decode(buf),
-            (Ingredient)Ingredient.CONTENTS_STREAM_CODEC.decode(buf),
-            (Ingredient)Ingredient.CONTENTS_STREAM_CODEC.decode(buf),
-            (Ingredient)Ingredient.CONTENTS_STREAM_CODEC.decode(buf),
-            (Ingredient)Ingredient.CONTENTS_STREAM_CODEC.decode(buf),
-            (ItemStack)ItemStack.STREAM_CODEC.decode(buf),
-            (Integer)ByteBufCodecs.VAR_INT.decode(buf)
+            Ingredient.CONTENTS_STREAM_CODEC.decode(buf),
+            Ingredient.CONTENTS_STREAM_CODEC.decode(buf),
+            Ingredient.CONTENTS_STREAM_CODEC.decode(buf),
+            Ingredient.CONTENTS_STREAM_CODEC.decode(buf),
+            Ingredient.CONTENTS_STREAM_CODEC.decode(buf),
+            Ingredient.CONTENTS_STREAM_CODEC.decode(buf),
+            ItemStackTemplate.STREAM_CODEC.decode(buf),
+            ByteBufCodecs.VAR_INT.decode(buf)
          )
       );
 
-      public MapCodec<StarlitFactoryRecipe> codec() {
-         return CODEC;
+      private Serializer() {
       }
 
-      public StreamCodec<RegistryFriendlyByteBuf, StarlitFactoryRecipe> streamCodec() {
-         return STREAM_CODEC;
+      public static RecipeSerializer<StarlitFactoryRecipe> create() {
+         return new RecipeSerializer<>(CODEC, STREAM_CODEC);
       }
    }
 }

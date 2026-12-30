@@ -21,7 +21,7 @@ public class CelestialCraftingTableBlockEntity extends BlockEntity implements Ge
    }
 
    public void registerControllers(ControllerRegistrar controllers) {
-      controllers.add(new AnimationController(this, state -> state.setAndContinue(IDLE_ANIMATION)));
+      controllers.add(new AnimationController<>(state -> state.setAndContinue(IDLE_ANIMATION)));
    }
 
    public AnimatableInstanceCache getAnimatableInstanceCache() {

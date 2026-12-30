@@ -18,7 +18,7 @@ import org.thecelestialworkshop.celestisynth.common.registry.CSPlayerAnimations;
 import org.thecelestialworkshop.celestisynth.common.registry.CSSoundEvents;
 import org.thecelestialworkshop.celestisynth.common.registry.CSVisualTypes;
 import org.thecelestialworkshop.celestisynth.util.ParticleUtil;
-import com.geckolib.util.Color;
+import org.thecelestialworkshop.celestisynth.util.Color;
 
 public class SolarisSoulDashAttack extends WeaponAttackInstance {
    public static final String STARTED = "cs.hasStartedSoulDash";

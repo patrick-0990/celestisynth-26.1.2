@@ -1,5 +1,6 @@
 package org.thecelestialworkshop.celestisynth.common.attack.poltergeist;
 
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos.MutableBlockPos;
@@ -89,7 +90,7 @@ public class PoltergeistCosmicSteelAttack extends WeaponAttackInstance {
          this.doImpact(isGiantImpact, xx, zz, range);
          if (isGiantImpact) {
             if (!this.level.isClientSide()) {
-               SkillCastPoltergeistWard projectile = (SkillCastPoltergeistWard)((EntityType)CSEntityTypes.POLTERGEIST_WARD.get()).create(this.level);
+               SkillCastPoltergeistWard projectile = (SkillCastPoltergeistWard)((EntityType)CSEntityTypes.POLTERGEIST_WARD.get()).create(this.level, EntitySpawnReason.TRIGGERED);
                projectile.setOwnerUUID(this.player.getUUID());
                projectile.snapTo(this.player.getX() + xx, this.player.getY(), this.player.getZ() + zz);
                this.level.addFreshEntity(projectile);
@@ -103,11 +104,11 @@ public class PoltergeistCosmicSteelAttack extends WeaponAttackInstance {
 
          this.addComboPoint(this.getStack(), this.player);
          if (this.getTagController().getIntOr("cs.poltergeistSmashHeight", 0) > 1) {
-            this.player.getCooldowns().removeCooldown(this.getStack().getItem());
+            this.player.getCooldowns().removeCooldown(this.player.getCooldowns().getCooldownGroup(this.getStack()));
          }
 
          if (this.getTagExtras().getBooleanOr("cs.queueComboLarge", false)) {
-            this.player.addEffect(CSWeaponUtil.nonVisiblePotionEffect(MobEffects.MOVEMENT_SPEED, 80, 1));
+            this.player.addEffect(CSWeaponUtil.nonVisiblePotionEffect(MobEffects.SPEED, 80, 1));
             this.getTagExtras().putBoolean("cs.isImpactLarge", true);
             this.getTagExtras().putBoolean("cs.queueComboLarge", false);
          }
@@ -121,8 +122,8 @@ public class PoltergeistCosmicSteelAttack extends WeaponAttackInstance {
             float attributedDmg = this.calculateAttributeDependentDamage(this.player, this.stack, dmgCalc);
             float smashHeightAdd = this.getTagController().getIntOr("cs.poltergeistSmashHeight", 0);
             this.initiateAbilityAttack(this.player, target, attributedDmg + smashHeightAdd, AttackHurtTypes.NO_KB);
-            target.addEffect(CSWeaponUtil.nonVisiblePotionEffect(MobEffects.MOVEMENT_SLOWDOWN, 20, 2));
-            target.addEffect(CSWeaponUtil.nonVisiblePotionEffect(MobEffects.CONFUSION, 100, 0));
+            target.addEffect(CSWeaponUtil.nonVisiblePotionEffect(MobEffects.SLOWNESS, 20, 2));
+            target.addEffect(CSWeaponUtil.nonVisiblePotionEffect(MobEffects.NAUSEA, 100, 0));
             target.hurtMarked = true;
             target.setDeltaMovement(
                (target.getX() - (this.player.getX() + kbX)) / 3.0,
@@ -135,7 +136,7 @@ public class PoltergeistCosmicSteelAttack extends WeaponAttackInstance {
             }
 
             if (target.isDeadOrDying()) {
-               this.player.getCooldowns().removeCooldown(this.getStack().getItem());
+               this.player.getCooldowns().removeCooldown(this.player.getCooldowns().getCooldownGroup(this.getStack()));
                this.getTagExtras().putBoolean("cs.queueComboLarge", true);
             }
          }
@@ -159,7 +160,7 @@ public class PoltergeistCosmicSteelAttack extends WeaponAttackInstance {
       do {
          mutablePos.move(Direction.DOWN);
          this.getTagController().putInt("cs.poltergeistSmashHeight", this.getTagController().getIntOr("cs.poltergeistSmashHeight", 0) + 1);
-      } while (mutablePos.getY() > level.getMinBuildHeight() && level.getBlockState(mutablePos).isPathfindable(PathComputationType.LAND));
+      } while (mutablePos.getY() > level.getMinY() && level.getBlockState(mutablePos).isPathfindable(PathComputationType.LAND));
 
       return new BlockPos(mutablePos.getX(), mutablePos.getY(), mutablePos.getZ());
    }

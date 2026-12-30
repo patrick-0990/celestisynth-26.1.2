@@ -41,7 +41,9 @@ public class SolarisBomb extends ThrowableProjectile implements CSWeaponUtil {
    }
 
    public SolarisBomb(EntityType<? extends ThrowableProjectile> pEntityType, LivingEntity pShooter, Level pLevel) {
-      super(pEntityType, pShooter, pLevel);
+      // 1.21.1 ThrowableProjectile(type, shooter, level): spawn at the shooter's eyes and set the owner.
+      super(pEntityType, pShooter.getX(), pShooter.getEyeY() - 0.1F, pShooter.getZ(), pLevel);
+      this.setOwner(pShooter);
    }
 
    public void tick() {
@@ -102,9 +104,9 @@ public class SolarisBomb extends ThrowableProjectile implements CSWeaponUtil {
       }
    }
 
-   public boolean hurt(DamageSource pSource, float pAmount) {
+   public boolean hurtServer(ServerLevel hurtLevel, DamageSource pSource, float pAmount) {
       this.explodeFire();
-      return super.hurt(pSource, pAmount);
+      return super.hurtServer(hurtLevel, pSource, pAmount);
    }
 
    protected void onHitEntity(EntityHitResult pResult) {

@@ -240,11 +240,11 @@ public interface CSWeaponUtil {
                CompoundTag data = StackTagUtil.elementOrNull(playerOwner.getItemBySlot(slot), "csController");
                CompoundTag dataAlt = StackTagUtil.elementOrNull(playerOwner.getItemBySlot(slot), "csExtras");
                if (data != null) {
-                  data.getAllKeys().clear();
+                  data.keySet().clear();
                }
 
                if (dataAlt != null) {
-                  dataAlt.getAllKeys().clear();
+                  dataAlt.keySet().clear();
                }
 
                cs.resetExtraValues(playerOwner.getItemBySlot(slot), playerOwner);
@@ -262,7 +262,7 @@ public interface CSWeaponUtil {
 
       do {
          mutablePos.move(Direction.DOWN);
-      } while (mutablePos.getY() > level.getMinBuildHeight() && level.getBlockState(mutablePos).isPathfindable(PathComputationType.LAND));
+      } while (mutablePos.getY() > level.getMinY() && level.getBlockState(mutablePos).isPathfindable(PathComputationType.LAND));
 
       return new BlockPos(mutablePos.getX(), mutablePos.getY(), mutablePos.getZ());
    }

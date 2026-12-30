@@ -28,7 +28,8 @@ import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.StateDefinition.Builder;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.phys.BlockHitResult;
@@ -41,7 +42,7 @@ import org.thecelestialworkshop.celestisynth.common.registry.CSBlockEntityTypes;
 
 public class StarlitFactoryBlock extends BaseEntityBlock {
    public static final MapCodec<StarlitFactoryBlock> CODEC = simpleCodec(StarlitFactoryBlock::new);
-   public static final DirectionProperty FACING = BlockStateProperties.FACING;
+   public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
    public static final EnumProperty<TriPart> TRI_PART = EnumProperty.create("tri_part", TriPart.class);
    public static final BooleanProperty FORGING = BooleanProperty.create("forging");
 
@@ -124,13 +125,14 @@ public class StarlitFactoryBlock extends BaseEntityBlock {
          pLevel.setBlock(left, (BlockState)pState.setValue(TRI_PART, TriPart.LEFT), 3);
          BlockPos right = pPos.relative(direction.getCounterClockWise());
          pLevel.setBlock(right, (BlockState)pState.setValue(TRI_PART, TriPart.RIGHT), 3);
-         pLevel.blockUpdated(pPos, Blocks.AIR);
+         pLevel.updateNeighborsAt(pPos, Blocks.AIR);
          pState.updateNeighbourShapes(pLevel, pPos, 3);
       }
    }
 
    public RenderShape getRenderShape(BlockState blockState) {
-      return ((TriPart)blockState.getValue(TRI_PART)).equals(TriPart.MIDDLE) ? RenderShape.ENTITYBLOCK_ANIMATED : RenderShape.INVISIBLE;
+      // ENTITYBLOCK_ANIMATED was removed in 1.21.4: the GeckoLib block entity renderer draws the middle part.
+      return RenderShape.INVISIBLE;
    }
 
    public void removeNeighboringBlock(Level pLevel, Player pPlayer, BlockState pState, BlockPos neighborPos) {
@@ -147,7 +149,7 @@ public class StarlitFactoryBlock extends BaseEntityBlock {
          ? null
          : createTickerHelper(
             pBlockEntityType,
-            (BlockEntityType)CSBlockEntityTypes.STARLIT_FACTORY_TILE.get(),
+            CSBlockEntityTypes.STARLIT_FACTORY_TILE.get(),
             (level, blockPos, blockState, blockEntity) -> blockEntity.serverTick(level, blockPos, blockState)
          );
    }
@@ -157,19 +159,13 @@ public class StarlitFactoryBlock extends BaseEntityBlock {
       return pState.getValue(TRI_PART) == TriPart.MIDDLE ? new StarlitFactoryBlockEntity(pPos, pState) : null;
    }
 
-   public void onRemove(BlockState pState, Level pLevel, BlockPos pPos, BlockState pNewState, boolean pIsMoving) {
-      if (!pState.is(pNewState.getBlock())) {
-         BlockEntity blockentity = pLevel.getBlockEntity(pPos);
-         if (blockentity instanceof StarlitFactoryBlockEntity) {
-            if (pLevel instanceof ServerLevel) {
-               Containers.dropContents(pLevel, pPos, (StarlitFactoryBlockEntity)blockentity);
-            }
-
-            pLevel.updateNeighbourForOutputSignal(pPos, this);
-         }
-
-         super.onRemove(pState, pLevel, pPos, pNewState, pIsMoving);
-      }
+   /**
+    * Since 1.21.5 the block entity drops its contents itself (BlockEntity#preRemoveSideEffects); only the comparator
+    * update is left here.
+    */
+   @Override
+   protected void affectNeighborsAfterRemoval(BlockState pState, ServerLevel pLevel, BlockPos pPos, boolean pMovedByPiston) {
+      Containers.updateNeighboursAfterDestroy(pState, pLevel, pPos);
    }
 
    protected void createBlockStateDefinition(Builder<Block, BlockState> pBuilder) {

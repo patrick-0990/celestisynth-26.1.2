@@ -2,6 +2,9 @@ package org.thecelestialworkshop.celestisynth.common.entity.projectile;
 
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.SimpleParticleType;
@@ -51,7 +54,9 @@ public class KeresRend extends ThrowableProjectile implements GeoEntity, CSWeapo
    }
 
    public KeresRend(EntityType<? extends ThrowableProjectile> pEntityType, LivingEntity pShooter, Level pLevel) {
-      super(pEntityType, pShooter, pLevel);
+      // 1.21.1 ThrowableProjectile(type, shooter, level): spawn at the shooter's eyes and set the owner.
+      super(pEntityType, pShooter.getX(), pShooter.getEyeY() - 0.1F, pShooter.getZ(), pLevel);
+      this.setOwner(pShooter);
    }
 
    public void tick() {
@@ -96,11 +101,13 @@ public class KeresRend extends ThrowableProjectile implements GeoEntity, CSWeapo
    }
 
    public void registerControllers(ControllerRegistrar controllers) {
-      controllers.add(new AnimationController(this, state -> state.setAndContinue(RawAnimation.begin().thenLoop("animation.keres_rend.idle"))));
+      controllers.add(new AnimationController<>(state -> state.setAndContinue(RawAnimation.begin().thenLoop("animation.keres_rend.idle"))));
    }
 
    private void checkWalls(AABB pArea) {
-      if (this.level().getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING) && (Boolean)CSConfigManager.COMMON.keresCarnageIncarnateGriefing.get()) {
+      if (this.level() instanceof ServerLevel serverLevel
+         && serverLevel.getGameRules().get(GameRules.MOB_GRIEFING)
+         && (Boolean)CSConfigManager.COMMON.keresCarnageIncarnateGriefing.get()) {
          double iter = 0.0;
          int minY = Mth.floor(pArea.minY);
          int maxY = Mth.floor(pArea.maxY);
@@ -165,7 +172,7 @@ public class KeresRend extends ThrowableProjectile implements GeoEntity, CSWeapo
       }
    }
 
-   protected void readAdditionalSaveData(CompoundTag pCompound) {
+   protected void readAdditionalSaveData(ValueInput pCompound) {
       super.readAdditionalSaveData(pCompound);
       this.remove(RemovalReason.DISCARDED);
    }

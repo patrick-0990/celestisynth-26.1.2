@@ -1,6 +1,7 @@
 package org.thecelestialworkshop.celestisynth.common.mobeffect;
 
 import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -15,7 +16,7 @@ public class CSMobEffect extends MobEffect {
       super(pCategory, pColor);
    }
 
-   public boolean applyEffectTick(LivingEntity pLivingEntity, int pAmplifier) {
+   public boolean applyEffectTick(ServerLevel pLevel, LivingEntity pLivingEntity, int pAmplifier) {
       if (CSMobEffects.CURSEBANE.value() == this) {
          for (int i = 0; i < 36; i++) {
             int j = i * 10;
@@ -24,6 +25,6 @@ public class CSMobEffect extends MobEffect {
          }
       }
 
-      return super.applyEffectTick(pLivingEntity, pAmplifier);
+      return super.applyEffectTick(pLevel, pLivingEntity, pAmplifier);
    }
 }

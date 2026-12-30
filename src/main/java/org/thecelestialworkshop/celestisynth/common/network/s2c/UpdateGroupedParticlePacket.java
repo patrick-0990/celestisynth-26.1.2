@@ -28,7 +28,7 @@ public record UpdateGroupedParticlePacket(
    public static final Type<UpdateGroupedParticlePacket> TYPE = new Type(Celestisynth.prefix("update_grouped_particle"));
    public static final StreamCodec<RegistryFriendlyByteBuf, UpdateGroupedParticlePacket> STREAM_CODEC = StreamCodec.of(
       (buf, packet) -> {
-         buf.writeResourceLocation(BuiltInRegistries.PARTICLE_TYPE.getKey(packet.particle));
+         buf.writeIdentifier(BuiltInRegistries.PARTICLE_TYPE.getKey(packet.particle));
          buf.writeBoolean(packet.overrideLimiter);
          buf.writeDouble(packet.x);
          buf.writeDouble(packet.y);
@@ -42,7 +42,7 @@ public record UpdateGroupedParticlePacket(
          buf.writeInt(packet.count);
       },
       buf -> {
-         ParticleType<?> type = (ParticleType<?>)BuiltInRegistries.PARTICLE_TYPE.get(buf.readResourceLocation());
+         ParticleType<?> type = BuiltInRegistries.PARTICLE_TYPE.getValue(buf.readIdentifier());
          return new UpdateGroupedParticlePacket(
             type,
             buf.readBoolean(),

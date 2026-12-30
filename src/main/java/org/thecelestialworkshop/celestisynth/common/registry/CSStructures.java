@@ -20,7 +20,7 @@ public class CSStructures {
       "wintereis_cluster_structure", () -> explicitStructureTypeTyping(WintereisClusterStructure.CODEC)
    );
    public static final DeferredHolder<StructurePieceType, StructurePieceType> WINTEREIS_CLUSTER_PIECE = STRUCTURE_PIECE.register(
-      "wintereis_cluster_piece", () -> WintereisClusterPiece::new
+      "wintereis_cluster_piece", () -> (StructurePieceType.ContextlessType)WintereisClusterPiece::new
    );
    public static final ResourceKey<Structure> WINTEREIS_CLUSTER = ResourceKey.create(Registries.STRUCTURE, Celestisynth.prefix("wintereis_cluster"));
    public static final ResourceKey<StructureSet> WINTEREIS_CLUSTER_SET = ResourceKey.create(Registries.STRUCTURE_SET, Celestisynth.prefix("wintereis_cluster"));

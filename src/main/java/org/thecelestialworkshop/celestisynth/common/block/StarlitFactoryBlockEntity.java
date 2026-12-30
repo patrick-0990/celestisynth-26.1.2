@@ -1,5 +1,13 @@
 package org.thecelestialworkshop.celestisynth.common.block;
 
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.entity.player.StackedItemContents;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.core.registries.Registries;
+import com.mojang.serialization.Codec;
 import com.google.common.collect.Maps;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import java.util.Map;
@@ -112,20 +120,22 @@ public class StarlitFactoryBlockEntity
          return 6;
       }
    };
-   private final Object2IntOpenHashMap<Identifier> recipesUsed = new Object2IntOpenHashMap();
+   // Same {recipe id: count} compound as before; recipe ids are ResourceKeys since 1.21.2.
+   private static final Codec<Map<ResourceKey<Recipe<?>>, Integer>> RECIPES_USED_CODEC = Codec.unboundedMap(Recipe.KEY_CODEC, Codec.INT);
+   private final Object2IntOpenHashMap<ResourceKey<Recipe<?>>> recipesUsed = new Object2IntOpenHashMap<>();
    private final CachedCheck<StarlitFactoryInput, StarlitFactoryRecipe> quickCheck;
    int tickCount;
    private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
    public StarlitFactoryBlockEntity(BlockPos pPos, BlockState pBlockState) {
-      super((BlockEntityType)CSBlockEntityTypes.STARLIT_FACTORY_TILE.get(), pPos, pBlockState);
-      this.recipeType = (RecipeType<StarlitFactoryRecipe>)CSRecipeTypes.STARLIT_FACTORY_TYPE.get();
+      super(CSBlockEntityTypes.STARLIT_FACTORY_TILE.get(), pPos, pBlockState);
+      this.recipeType = CSRecipeTypes.STARLIT_FACTORY_TYPE.get();
       this.quickCheck = RecipeManager.createCheck(this.recipeType);
    }
 
    public void registerControllers(ControllerRegistrar controllers) {
       controllers.add(
-         new AnimationController(this, "starlit_controller", 5, state -> PlayState.STOP)
+         new AnimationController<>("starlit_controller", 5, state -> PlayState.STOP)
             .triggerableAnim("forging", RawAnimation.begin().thenPlay("animation.starlit_factory.forging"))
       );
    }
@@ -182,8 +192,9 @@ public class StarlitFactoryBlockEntity
          }
       }
 
-      StarlitFactoryRecipe recipe = (StarlitFactoryRecipe)this.quickCheck
-         .getRecipeFor(new StarlitFactoryInput(this), pLevel)
+      // Only ticked on the server (see StarlitFactoryBlock#getTicker); recipe lookups need the ServerLevel since 1.21.2.
+      StarlitFactoryRecipe recipe = this.quickCheck
+         .getRecipeFor(new StarlitFactoryInput(this), (ServerLevel)pLevel)
          .map(RecipeHolder::value)
          .orElse(null);
       if (recipe == null) {
@@ -221,7 +232,7 @@ public class StarlitFactoryBlockEntity
                         );
                      }
 
-                     this.setRecipeUsed(new RecipeHolder(Celestisynth.prefix("starlit_factory"), recipe));
+                     this.setRecipeUsed(new RecipeHolder<>(ResourceKey.create(Registries.RECIPE, Celestisynth.prefix("starlit_factory")), recipe));
                   }
                }
             } else {
@@ -236,7 +247,7 @@ public class StarlitFactoryBlockEntity
 
    public boolean isRecipeAvailableToForge(Provider access, StarlitFactoryRecipe recipe) {
       if (recipe != null) {
-         ItemStack recipeStack = recipe.assemble(new StarlitFactoryInput(this), access);
+         ItemStack recipeStack = recipe.assemble(new StarlitFactoryInput(this));
          if (recipeStack.isEmpty()) {
             return false;
          } else {
@@ -261,7 +272,7 @@ public class StarlitFactoryBlockEntity
    public boolean finishForging(Provider access, StarlitFactoryRecipe recipe) {
       if (recipe != null && this.isRecipeAvailableToForge(access, recipe)) {
          ItemStack resultStack = (ItemStack)this.containedItems.get(7);
-         ItemStack formedResultItem = recipe.assemble(new StarlitFactoryInput(this), access);
+         ItemStack formedResultItem = recipe.assemble(new StarlitFactoryInput(this));
          if (resultStack.isEmpty()) {
             this.setItem(7, formedResultItem.copy());
          } else if (resultStack.is(formedResultItem.getItem())) {
@@ -288,31 +299,25 @@ public class StarlitFactoryBlockEntity
       return this.energyAmount > 0;
    }
 
-   protected void loadAdditional(CompoundTag pTag, Provider pRegistries) {
-      super.loadAdditional(pTag, pRegistries);
+   protected void loadAdditional(ValueInput pTag) {
+      super.loadAdditional(pTag);
       this.containedItems = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
-      ContainerHelper.loadAllItems(pTag, this.containedItems, pRegistries);
+      ContainerHelper.loadAllItems(pTag, this.containedItems);
       this.factoryForgeTime = pTag.getIntOr("factoryForgeTime", 0);
       this.energyAmount = pTag.getIntOr("energyAmount", 0);
       this.energyBurnTime = pTag.getIntOr("energyBurnTime", 0);
       this.maxFactoryForgeTime = pTag.getIntOr("maxFactoryForgeTime", 0);
-      CompoundTag compoundtag = pTag.getCompoundOrEmpty("RecipesUsed");
-
-      for (String s : compoundtag.getAllKeys()) {
-         this.recipesUsed.put(Identifier.parse(s), compoundtag.getIntOr(s, 0));
-      }
+      this.recipesUsed.putAll(pTag.read("RecipesUsed", RECIPES_USED_CODEC).orElse(Map.of()));
    }
 
-   protected void saveAdditional(CompoundTag pTag, Provider pRegistries) {
-      super.saveAdditional(pTag, pRegistries);
-      ContainerHelper.saveAllItems(pTag, this.containedItems, pRegistries);
+   protected void saveAdditional(ValueOutput pTag) {
+      super.saveAdditional(pTag);
+      ContainerHelper.saveAllItems(pTag, this.containedItems);
       pTag.putInt("factoryForgeTime", this.energyBurnTime);
       pTag.putInt("energyAmount", this.energyAmount);
       pTag.putInt("energyBurnTime", this.energyBurnTime);
       pTag.putInt("maxFactoryForgeTime", this.maxFactoryForgeTime);
-      CompoundTag compoundtag = new CompoundTag();
-      this.recipesUsed.forEach((resLoc, val) -> compoundtag.putInt(resLoc.toString(), val));
-      pTag.put("RecipesUsed", compoundtag);
+      pTag.store("RecipesUsed", RECIPES_USED_CODEC, this.recipesUsed);
    }
 
    public int getContainerSize() {
@@ -382,7 +387,7 @@ public class StarlitFactoryBlockEntity
       return null;
    }
 
-   public void fillStackedContents(StackedContents pContents) {
+   public void fillStackedContents(StackedItemContents pContents) {
       for (ItemStack itemstack : this.containedItems) {
          pContents.accountStack(itemstack);
       }
@@ -405,9 +410,7 @@ public class StarlitFactoryBlockEntity
    }
 
    public CompoundTag getUpdateTag(Provider pRegistries) {
-      CompoundTag tag = new CompoundTag();
-      this.saveAdditional(tag, pRegistries);
-      return tag;
+      return this.saveCustomOnly(pRegistries);
    }
 
    protected NonNullList<ItemStack> getItems() {

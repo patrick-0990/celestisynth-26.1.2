@@ -83,7 +83,7 @@ public class BreezebreakerItem extends SkilledSwordItem implements CSGeoItem {
 
       if (extrasData.getBooleanOr("cs.bbBuffState", false)) {
          if (owner instanceof Player player) {
-            player.addEffect(CSWeaponUtil.nonVisiblePotionEffect(MobEffects.MOVEMENT_SPEED, 2, 1));
+            player.addEffect(CSWeaponUtil.nonVisiblePotionEffect(MobEffects.SPEED, 2, 1));
             double radius = 1.5 + player.getBbWidth();
             double speed = 0.5;
             double offX = radius * Math.sin(speed * player.tickCount);

@@ -1,5 +1,8 @@
 package org.thecelestialworkshop.celestisynth.common.entity.projectile;
 
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -25,6 +28,8 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
+import org.joml.Vector3fc;
+import org.thecelestialworkshop.celestisynth.util.SerializationUtil;
 import org.thecelestialworkshop.celestisynth.api.item.CSWeaponUtil;
 import org.thecelestialworkshop.celestisynth.common.capabilities.CSEntityCapabilityProvider;
 import org.thecelestialworkshop.celestisynth.common.entity.mob.misc.RainfallTurret;
@@ -39,7 +44,7 @@ import org.thecelestialworkshop.celestisynth.util.ParticleUtil;
 public class RainfallArrow extends AbstractArrow implements CSWeaponUtil {
    private static final EntityDataAccessor<Boolean> IS_STRONG = SynchedEntityData.defineId(RainfallArrow.class, EntityDataSerializers.BOOLEAN);
    private static final EntityDataAccessor<Boolean> IS_FLAMING = SynchedEntityData.defineId(RainfallArrow.class, EntityDataSerializers.BOOLEAN);
-   private static final EntityDataAccessor<Vector3f> ORIGIN = SynchedEntityData.defineId(RainfallArrow.class, EntityDataSerializers.VECTOR3);
+   private static final EntityDataAccessor<Vector3fc> ORIGIN = SynchedEntityData.defineId(RainfallArrow.class, EntityDataSerializers.VECTOR3);
    private static final EntityDataAccessor<Boolean> SHOULD_IMBUE_QUASAR = SynchedEntityData.defineId(RainfallArrow.class, EntityDataSerializers.BOOLEAN);
    private final RainfallSerenityItem rawRainfallItem = (RainfallSerenityItem)CSItems.RAINFALL_SERENITY.get();
    public boolean isMultishot = false;
@@ -63,6 +68,18 @@ public class RainfallArrow extends AbstractArrow implements CSWeaponUtil {
 
    public RainfallArrow(AbstractArrow arrow) {
       this(arrow.level(), (LivingEntity)arrow.getOwner());
+   }
+
+   /**
+    * Reads the additional save data of another arrow (Multishot clones copy the original arrow). Entity save hooks
+    * are protected since 1.21.5, so the copy goes through this method.
+    */
+   public double getBaseDamage() {
+      return this.baseDamage;
+   }
+
+   public void readAdditionalSaveDataFrom(CompoundTag tag) {
+      this.readAdditionalSaveData(SerializationUtil.input(this.registryAccess(), tag));
    }
 
    public void tick() {
@@ -104,7 +121,7 @@ public class RainfallArrow extends AbstractArrow implements CSWeaponUtil {
 
             CSEntityCapabilityProvider.get(target).ifPresent(data -> {
                if (this.getOwner() instanceof LivingEntity player && data.getQuasarImbueSource() == player) {
-                  SkillCastRainfallRain projectile = (SkillCastRainfallRain)((EntityType)CSEntityTypes.RAINFALL_RAIN.get()).create(player.level());
+                  SkillCastRainfallRain projectile = (SkillCastRainfallRain)((EntityType)CSEntityTypes.RAINFALL_RAIN.get()).create(player.level(), EntitySpawnReason.TRIGGERED);
                   projectile.targetPos = new BlockPos(ehr.getEntity().blockPosition());
                   projectile.setOwnerUUID(player.getUUID());
                   projectile.snapTo(ehr.getEntity().getX(), ehr.getEntity().getY() + 15.0, ehr.getEntity().getZ());
@@ -209,7 +226,7 @@ public class RainfallArrow extends AbstractArrow implements CSWeaponUtil {
       pResult.getEntity().invulnerableTime = 0;
    }
 
-   public boolean hurt(DamageSource pSource, float pAmount) {
+   public boolean hurtServer(ServerLevel hurtLevel, DamageSource pSource, float pAmount) {
       return false;
    }
 
@@ -250,7 +267,7 @@ public class RainfallArrow extends AbstractArrow implements CSWeaponUtil {
    }
 
    public Vec3 getOrigin() {
-      return new Vec3((Vector3f)this.entityData.get(ORIGIN));
+      return new Vec3(this.entityData.get(ORIGIN));
    }
 
    public void setOrigin(Vec3 origin) {

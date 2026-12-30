@@ -1,5 +1,6 @@
 package org.thecelestialworkshop.celestisynth.common.attack.frostbound;
 
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -36,7 +37,7 @@ public class FrostboundCryogenesisAttack extends FrostboundAttack {
    @Override
    public void startUsing() {
       if (!this.level.isClientSide()) {
-         SkillCastFrostboundIceCast frostboundIceCast = (SkillCastFrostboundIceCast)((EntityType)CSEntityTypes.FROSTBOUND_ICE_CAST.get()).create(this.level);
+         SkillCastFrostboundIceCast frostboundIceCast = (SkillCastFrostboundIceCast)((EntityType)CSEntityTypes.FROSTBOUND_ICE_CAST.get()).create(this.level, EntitySpawnReason.TRIGGERED);
          double offX = this.calculateXLook(this.player) * 3.0;
          double offZ = this.calculateZLook(this.player) * 3.0;
          int floorPos = this.getFloorPositionUnderPlayerYLevel(this.level, this.player.blockPosition().offset((int)offX, 0, (int)offZ));

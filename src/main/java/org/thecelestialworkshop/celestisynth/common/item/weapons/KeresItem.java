@@ -106,10 +106,10 @@ public class KeresItem extends SkilledSwordItem implements CSGeoItem {
             this.sacrificeEffect(pLevel, pEntity, dur);
          } else if (!this.isCreativeOrSpectator(pEntity)) {
             if (pEntity instanceof Player player) {
-               player.getCooldowns().addCooldown(this, 20);
+               player.getCooldowns().addCooldown(pStack, 20);
                AnimationManager.playAnimation(pLevel, (PlayerAnimationContainer)CSPlayerAnimations.CLEAR.get());
                if (pLevel.isClientSide()) {
-                  player.displayClientMessage(Component.translatable("item.celestisynth.keres.notice").withStyle(ChatFormatting.RED), true);
+                  player.sendOverlayMessage(Component.translatable("item.celestisynth.keres.notice").withStyle(ChatFormatting.RED));
                }
             }
 
@@ -150,7 +150,7 @@ public class KeresItem extends SkilledSwordItem implements CSGeoItem {
       }
 
       if (pEntity instanceof Player player) {
-         player.displayClientMessage(Component.translatable("item.celestisynth.keres.notice1").withStyle(ChatFormatting.RED), true);
+         player.sendOverlayMessage(Component.translatable("item.celestisynth.keres.notice1").withStyle(ChatFormatting.RED));
       }
 
       for (int i = 0; i < 10; i++) {
@@ -204,7 +204,8 @@ public class KeresItem extends SkilledSwordItem implements CSGeoItem {
 
    public void hurtEnemy(ItemStack itemStack, LivingEntity entity, LivingEntity source) {
       super.hurtEnemy(itemStack, entity, source);
-      if (flag) {
+      // 26.1: hurtEnemy only runs after a successful hit (1.21.1 returned true here for swords).
+      {
          double lifesteal = 0.35;
          if (source.hasEffect(CSMobEffects.HELLBANE)) {
             lifesteal = 0.85;
@@ -214,14 +215,13 @@ public class KeresItem extends SkilledSwordItem implements CSGeoItem {
          this.attackController(itemStack).putInt("cs.keresStack", this.attackController(itemStack).getIntOr("cs.keresStack", 0) + 1);
          if (this.attackController(itemStack).getIntOr("cs.keresStack", 0) >= 5) {
             if (source instanceof Player player) {
-               player.getCooldowns().removeCooldown(this);
+               player.getCooldowns().removeCooldown(player.getCooldowns().getCooldownGroup(itemStack));
             }
 
             source.addEffect(new MobEffectInstance(CSMobEffects.HELLBANE, 100, 0));
             this.attackController(itemStack).putInt("cs.keresStack", 0);
          }
       }
-
    }
 
    public int getUseDuration(@NotNull ItemStack stack, LivingEntity entity) {

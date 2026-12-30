@@ -2,6 +2,7 @@ package org.thecelestialworkshop.celestisynth.common.entity.skillcast;
 
 import com.mojang.datafixers.util.Pair;
 import java.util.UUID;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -53,7 +54,7 @@ public class SkillCastFrostboundIceCast extends EffectControllerEntity {
       }
 
       if (this.tickCount == 5 && this.getCastLevel() > 0 && !this.level().isClientSide()) {
-         SkillCastFrostboundIceCast frostboundIceCast = (SkillCastFrostboundIceCast)((EntityType)CSEntityTypes.FROSTBOUND_ICE_CAST.get()).create(this.level());
+         SkillCastFrostboundIceCast frostboundIceCast = (SkillCastFrostboundIceCast)((EntityType)CSEntityTypes.FROSTBOUND_ICE_CAST.get()).create(this.level(), EntitySpawnReason.TRIGGERED);
          float aX = this.getAngleX();
          float aZ = this.getAngleZ();
          int floorPos = this.getFloorPositionUnderPlayerYLevel(this.level(), this.blockPosition().offset((int)aX, 0, (int)aZ));

@@ -3,12 +3,15 @@ package org.thecelestialworkshop.celestisynth.common.entity.base;
 import java.util.Optional;
 import java.util.UUID;
 import javax.annotation.Nullable;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.network.syncher.SynchedEntityData.Builder;
 import net.minecraft.server.players.OldUsersConverter;
+import net.minecraft.world.entity.EntityReference;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -18,7 +21,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
 public class SummonableEntity extends Mob implements OwnableEntity {
-   private static final EntityDataAccessor<Optional<UUID>> OWNER_UUID = SynchedEntityData.defineId(SummonableEntity.class, EntityDataSerializers.OPTIONAL_UUID);
+   private static final EntityDataAccessor<Optional<EntityReference<LivingEntity>>> OWNER_UUID = SynchedEntityData.defineId(
+      SummonableEntity.class, EntityDataSerializers.OPTIONAL_LIVING_ENTITY_REFERENCE
+   );
 
    protected SummonableEntity(EntityType<? extends Mob> pEntityType, Level pLevel) {
       super(pEntityType, pLevel);
@@ -37,33 +42,20 @@ public class SummonableEntity extends Mob implements OwnableEntity {
       builder.define(OWNER_UUID, Optional.empty());
    }
 
-   public void addAdditionalSaveData(CompoundTag pCompound) {
+   public void addAdditionalSaveData(ValueOutput pCompound) {
       super.addAdditionalSaveData(pCompound);
-      if (this.getOwnerUUID() != null) {
-         pCompound.putUUID("Owner", this.getOwnerUUID());
-      }
+      EntityReference.store(this.getOwnerReference(), pCompound, "Owner");
    }
 
-   public void readAdditionalSaveData(CompoundTag pCompound) {
+   public void readAdditionalSaveData(ValueInput pCompound) {
       super.readAdditionalSaveData(pCompound);
-      UUID uuid;
-      if (pCompound.hasUUID("Owner")) {
-         uuid = pCompound.getUUID("Owner");
-      } else {
-         String s = pCompound.getStringOr("Owner", "");
-         uuid = OldUsersConverter.convertMobOwnerIfNecessary(this.getServer(), s);
-      }
-
-      if (uuid != null) {
-         try {
-            this.setOwnerUUID(uuid);
-         } catch (Throwable throwable) {
-            this.setOwnerUUID(null);
-         }
-      }
+      EntityReference<LivingEntity> owner = EntityReference.readWithOldOwnerConversion(pCompound, "Owner", this.level());
+      this.entityData.set(OWNER_UUID, Optional.ofNullable(owner));
    }
 
-   public boolean isAlliedTo(Entity pEntity) {
+   // Entity#isAlliedTo(Entity) is final since 1.21.5; this hook is what it asks both entities.
+   @Override
+   protected boolean considersEntityAsAlly(Entity pEntity) {
       if (this.getOwner() != null) {
          LivingEntity livingentity = this.getOwner();
          if (pEntity == livingentity) {
@@ -75,15 +67,21 @@ public class SummonableEntity extends Mob implements OwnableEntity {
          }
       }
 
-      return super.isAlliedTo(pEntity);
+      return super.considersEntityAsAlly(pEntity);
+   }
+
+   @Override
+   public @Nullable EntityReference<LivingEntity> getOwnerReference() {
+      return this.entityData.get(OWNER_UUID).orElse(null);
    }
 
    @Nullable
    public UUID getOwnerUUID() {
-      return (UUID)((Optional)this.entityData.get(OWNER_UUID)).orElse(null);
+      EntityReference<LivingEntity> owner = this.getOwnerReference();
+      return owner != null ? owner.getUUID() : null;
    }
 
    public void setOwnerUUID(@Nullable UUID pUuid) {
-      this.entityData.set(OWNER_UUID, Optional.ofNullable(pUuid));
+      this.entityData.set(OWNER_UUID, Optional.ofNullable(pUuid).map(EntityReference::of));
    }
 }

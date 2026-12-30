@@ -37,7 +37,9 @@ public class KeresSlash extends ThrowableProjectile implements GeoEntity, CSWeap
    }
 
    public KeresSlash(EntityType<? extends ThrowableProjectile> pEntityType, LivingEntity pShooter, Level pLevel) {
-      super(pEntityType, pShooter, pLevel);
+      // 1.21.1 ThrowableProjectile(type, shooter, level): spawn at the shooter's eyes and set the owner.
+      super(pEntityType, pShooter.getX(), pShooter.getEyeY() - 0.1F, pShooter.getZ(), pLevel);
+      this.setOwner(pShooter);
    }
 
    public void tick() {
@@ -79,7 +81,7 @@ public class KeresSlash extends ThrowableProjectile implements GeoEntity, CSWeap
    }
 
    public void registerControllers(ControllerRegistrar controllers) {
-      controllers.add(new AnimationController(this, state -> state.setAndContinue(RawAnimation.begin().thenLoop("animation.keres_slash.idle"))));
+      controllers.add(new AnimationController<>(state -> state.setAndContinue(RawAnimation.begin().thenLoop("animation.keres_slash.idle"))));
    }
 
    public boolean isOnFire() {

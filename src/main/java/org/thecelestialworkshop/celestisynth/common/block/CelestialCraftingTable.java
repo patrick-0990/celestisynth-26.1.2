@@ -24,19 +24,20 @@ public class CelestialCraftingTable extends Block implements EntityBlock {
 
    public InteractionResult useWithoutItem(BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, BlockHitResult pHit) {
       if (pLevel.isClientSide()) {
-         pPlayer.displayClientMessage(Component.translatable("block.celestisynth.no_more_celestial_workbench").withStyle(ChatFormatting.RED), false);
-         return InteractionResult.sidedSuccess(true);
+         pPlayer.sendSystemMessage(Component.translatable("block.celestisynth.no_more_celestial_workbench").withStyle(ChatFormatting.RED));
+         return InteractionResult.SUCCESS;
       } else {
          return InteractionResult.PASS;
       }
    }
 
    public RenderShape getRenderShape(BlockState state) {
-      return RenderShape.ENTITYBLOCK_ANIMATED;
+      // ENTITYBLOCK_ANIMATED was removed in 1.21.4: the GeckoLib block entity renderer draws the block.
+      return RenderShape.INVISIBLE;
    }
 
    @Nullable
    public BlockEntity newBlockEntity(BlockPos pPos, BlockState pState) {
-      return ((BlockEntityType)CSBlockEntityTypes.CELESTIAL_CRAFTING_TABLE_TILE.get()).create(pPos, pState);
+      return CSBlockEntityTypes.CELESTIAL_CRAFTING_TABLE_TILE.get().create(pPos, pState);
    }
 }

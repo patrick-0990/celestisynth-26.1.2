@@ -15,7 +15,7 @@ public class CSDamageSources {
    private final Registry<DamageType> damageTypes;
 
    public CSDamageSources(RegistryAccess pRegistry) {
-      this.damageTypes = pRegistry.registryOrThrow(Registries.DAMAGE_TYPE);
+      this.damageTypes = pRegistry.lookupOrThrow(Registries.DAMAGE_TYPE);
    }
 
    public static CSDamageSources instance(Level level) {
@@ -23,15 +23,15 @@ public class CSDamageSources {
    }
 
    private DamageSource source(ResourceKey<DamageType> pDamageTypeKey) {
-      return new DamageSource(this.damageTypes.getHolderOrThrow(pDamageTypeKey));
+      return new DamageSource(this.damageTypes.getOrThrow(pDamageTypeKey));
    }
 
    private DamageSource source(ResourceKey<DamageType> pDamageTypeKey, @Nullable Entity pEntity) {
-      return new DamageSource(this.damageTypes.getHolderOrThrow(pDamageTypeKey), pEntity);
+      return new DamageSource(this.damageTypes.getOrThrow(pDamageTypeKey), pEntity);
    }
 
    private DamageSource source(ResourceKey<DamageType> pDamageTypeKey, @Nullable Entity pCausingEntity, @Nullable Entity pDirectEntity) {
-      return new DamageSource(this.damageTypes.getHolderOrThrow(pDamageTypeKey), pCausingEntity, pDirectEntity);
+      return new DamageSource(this.damageTypes.getOrThrow(pDamageTypeKey), pCausingEntity, pDirectEntity);
    }
 
    public DamageSource basicPlayerAttack(LivingEntity pPlayer) {

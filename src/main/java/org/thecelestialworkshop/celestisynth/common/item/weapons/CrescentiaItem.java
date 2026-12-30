@@ -59,14 +59,14 @@ public class CrescentiaItem extends SkilledSwordItem implements CSGeoItem {
    }
 
    public void hurtEnemy(ItemStack itemStack, LivingEntity entity, LivingEntity source) {
-      entity.addEffect(CSWeaponUtil.nonVisiblePotionEffect(MobEffects.MOVEMENT_SLOWDOWN, 40, 2));
+      entity.addEffect(CSWeaponUtil.nonVisiblePotionEffect(MobEffects.SLOWNESS, 40, 2));
       super.hurtEnemy(itemStack, entity, source);
    }
 
    @Override
    public void csInventoryTick(ItemStack itemStack, Level level, Entity entity, @Nullable EquipmentSlot slot) {
       if (entity instanceof Player player && (slot == EquipmentSlot.MAINHAND || player.getOffhandItem().getItem() instanceof CrescentiaItem)) {
-         player.addEffect(CSWeaponUtil.nonVisiblePotionEffect(MobEffects.DAMAGE_RESISTANCE, 2, 0));
+         player.addEffect(CSWeaponUtil.nonVisiblePotionEffect(MobEffects.RESISTANCE, 2, 0));
       }
 
       super.csInventoryTick(itemStack, level, entity, slot);

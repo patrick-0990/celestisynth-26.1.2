@@ -111,7 +111,7 @@ public class SkillCastRainfallRain extends EffectControllerEntity {
 
       do {
          mutablePos.move(Direction.DOWN);
-      } while (mutablePos.getY() > this.level().getMinBuildHeight() && this.level().getBlockState(mutablePos).isPathfindable(PathComputationType.LAND));
+      } while (mutablePos.getY() > this.level().getMinY() && this.level().getBlockState(mutablePos).isPathfindable(PathComputationType.LAND));
 
       return new BlockPos(mutablePos.getX(), mutablePos.getY(), mutablePos.getZ());
    }

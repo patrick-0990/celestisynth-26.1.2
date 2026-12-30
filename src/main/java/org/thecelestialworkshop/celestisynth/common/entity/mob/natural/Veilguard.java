@@ -84,7 +84,7 @@ public class Veilguard extends Monster implements GeoEntity, FixedMovesetEntity,
          );
       this.goalSelector.addGoal(2, new ActionStoppableMoveToTargetGoal(this, 1.0, true, this.getBbWidth() + 2.0F));
       this.targetSelector.addGoal(1, new HurtByTargetGoal(this, new Class[0]).setAlertOthers(new Class[]{Veilguard.class}));
-      this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, LivingEntity.class, false, entity -> !(entity instanceof Veilguard)));
+      this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, LivingEntity.class, false, (entity, level) -> !(entity instanceof Veilguard)));
    }
 
    public void loopAttack() {
@@ -136,7 +136,7 @@ public class Veilguard extends Monster implements GeoEntity, FixedMovesetEntity,
       }
 
       for (LivingEntity target : targets) {
-         if (this.doHurtTarget(target)) {
+         if (this.level() instanceof ServerLevel hurtLevel && this.doHurtTarget(hurtLevel, target)) {
             target.setDeltaMovement(this.position().subtract(target.position()).normalize().scale(-3.0));
          }
       }
@@ -168,7 +168,7 @@ public class Veilguard extends Monster implements GeoEntity, FixedMovesetEntity,
       }
 
       for (LivingEntity target : targets) {
-         if (this.doHurtTarget(target)) {
+         if (this.level() instanceof ServerLevel hurtLevel && this.doHurtTarget(hurtLevel, target)) {
             if (isRage) {
                target.setDeltaMovement(this.position().subtract(target.position()).normalize().scale(-1.5));
                target.invulnerableTime = 0;
@@ -189,7 +189,7 @@ public class Veilguard extends Monster implements GeoEntity, FixedMovesetEntity,
       return true;
    }
 
-   public boolean doHurtTarget(Entity pEntity) {
+   public boolean doHurtTarget(ServerLevel hurtLevel, Entity pEntity) {
       float f = (float)this.getAttributeValue(Attributes.ATTACK_DAMAGE);
       DamageSource source = this.damageSources().mobAttack(this);
       if (pEntity instanceof LivingEntity living && this.getAction() == 1) {
@@ -200,7 +200,7 @@ public class Veilguard extends Monster implements GeoEntity, FixedMovesetEntity,
          f = EnchantmentHelper.modifyDamage(server, this.getWeaponItem(), pEntity, source, f);
       }
 
-      boolean flag = pEntity.hurt(source, f);
+      boolean flag = pEntity.hurtServer(hurtLevel, source, f);
       if (flag) {
          if (this.level() instanceof ServerLevel server) {
             EnchantmentHelper.doPostAttackEffects(server, pEntity, source);
@@ -214,9 +214,7 @@ public class Veilguard extends Monster implements GeoEntity, FixedMovesetEntity,
 
    public void registerControllers(ControllerRegistrar controllers) {
       controllers.add(
-         new AnimationController(
-            this,
-            5,
+         new AnimationController<>("base_controller", 5,
             state -> {
                if (this.getAction() == 3) {
                   return state.setAndContinue(RawAnimation.begin().thenLoop("animation.veilguard.rage"));

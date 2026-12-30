@@ -44,7 +44,7 @@ public class TraverserMeleeGoal extends Goal {
          if (this.tickCount == 2 && this.mob.distanceTo(this.mob.getTarget()) <= this.mob.getAttackReachInBlocks()) {
             boolean flag = this.mob
                .getTarget()
-               .hurt(this.mob.damageSources().mobAttack(this.mob), (float)this.mob.getAttribute(Attributes.ATTACK_DAMAGE).getValue());
+               .hurtServer(getServerLevel(this.mob), this.mob.damageSources().mobAttack(this.mob), (float)this.mob.getAttribute(Attributes.ATTACK_DAMAGE).getValue());
             if (flag) {
                this.hasHit = true;
             }

@@ -8,10 +8,11 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
+import org.joml.Vector3fc;
 import org.thecelestialworkshop.celestisynth.common.entity.base.EffectControllerEntity;
 
 public class RainfallLaserMarker extends EffectControllerEntity {
-   private static final EntityDataAccessor<Vector3f> ORIGIN = SynchedEntityData.defineId(RainfallLaserMarker.class, EntityDataSerializers.VECTOR3);
+   private static final EntityDataAccessor<Vector3fc> ORIGIN = SynchedEntityData.defineId(RainfallLaserMarker.class, EntityDataSerializers.VECTOR3);
    private static final EntityDataAccessor<Boolean> IS_QUASAR = SynchedEntityData.defineId(RainfallLaserMarker.class, EntityDataSerializers.BOOLEAN);
 
    public RainfallLaserMarker(EntityType<?> pEntityType, Level pLevel) {
@@ -34,7 +35,7 @@ public class RainfallLaserMarker extends EffectControllerEntity {
    }
 
    public Vec3 getOrigin() {
-      Vector3f vec3f = (Vector3f)this.entityData.get(ORIGIN);
+      Vector3fc vec3f = this.entityData.get(ORIGIN);
       return new Vec3(vec3f);
    }
 

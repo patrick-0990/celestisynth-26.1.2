@@ -1,6 +1,9 @@
 package org.thecelestialworkshop.celestisynth.common.entity.projectile;
 
 import java.util.List;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -37,7 +40,9 @@ public class KeresShadow extends ThrowableProjectile implements CSWeaponUtil {
    }
 
    public KeresShadow(EntityType<? extends ThrowableProjectile> pEntityType, LivingEntity pShooter, Level pLevel) {
-      super(pEntityType, pShooter, pLevel);
+      // 1.21.1 ThrowableProjectile(type, shooter, level): spawn at the shooter's eyes and set the owner.
+      super(pEntityType, pShooter.getX(), pShooter.getEyeY() - 0.1F, pShooter.getZ(), pLevel);
+      this.setOwner(pShooter);
    }
 
    public void tick() {
@@ -63,13 +68,14 @@ public class KeresShadow extends ThrowableProjectile implements CSWeaponUtil {
          if (this.getBoundingBox().inflate(1.0).intersects(this.getHomingTarget().getBoundingBox())) {
             this.onHitEntity(new EntityHitResult(this.getHomingTarget()));
          }
-      } else {
+      } else if (this.level() instanceof ServerLevel serverLevel) {
+         // TargetingConditions need a ServerLevel since 1.21.2; the client follows the synced homing target.
          TargetingConditions selectFreshTarget = TargetingConditions.forCombat()
             .range(128.0)
             .ignoreLineOfSight()
-            .selector(living -> living != this.getOwner() && EntityUtil.isNotAPetOf(this.getOwner(), living));
+            .selector((living, level) -> living != this.getOwner() && EntityUtil.isNotAPetOf(this.getOwner(), living));
          List<LivingEntity> targetList = this.level()
-            .getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(32.0), entity -> selectFreshTarget.test(null, entity));
+            .getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(32.0), entity -> selectFreshTarget.test(serverLevel, null, entity));
          if (!targetList.isEmpty()) {
             this.setHomingTarget((LivingEntity)targetList.get(this.random.nextInt(targetList.size())));
          } else if (this.getOwner() instanceof LivingEntity owner) {
@@ -125,12 +131,12 @@ public class KeresShadow extends ThrowableProjectile implements CSWeaponUtil {
       return true;
    }
 
-   protected void addAdditionalSaveData(CompoundTag pCompound) {
+   protected void addAdditionalSaveData(ValueOutput pCompound) {
       super.addAdditionalSaveData(pCompound);
       this.remove(RemovalReason.DISCARDED);
    }
 
-   protected void readAdditionalSaveData(CompoundTag pCompound) {
+   protected void readAdditionalSaveData(ValueInput pCompound) {
       super.readAdditionalSaveData(pCompound);
       this.remove(RemovalReason.DISCARDED);
    }

@@ -1,5 +1,6 @@
 package org.thecelestialworkshop.celestisynth.common.entity.tempestboss_scrapped;
 
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
 
@@ -13,7 +14,7 @@ public class AITempestPhaseChangeGoal extends AITempestAbilityGoal {
    @Override
    public void tickAttack(Level level) {
       if (this.chargeTime == 40 && !level.isClientSide()) {
-         level.addFreshEntity(EntityType.LIGHTNING_BOLT.create(level));
+         level.addFreshEntity(EntityType.LIGHTNING_BOLT.create(level, EntitySpawnReason.TRIGGERED));
       }
 
       if (this.chargeTime >= 80) {

@@ -34,6 +34,7 @@ public final class CSRegistryManager {
       CSFeatures.FEATURES.register(modBus);
       CSRecipeTypes.RECIPE_TYPES.register(modBus);
       CSRecipeTypes.RECIPE_SERIALIZERS.register(modBus);
+      CSRecipeTypes.RECIPE_BOOK_CATEGORIES.register(modBus);
       CSMenuTypes.MENU_TYPES.register(modBus);
       CSVisualTypes.VISUALS.register(modBus);
       CSStructures.STRUCTURE_TYPE.register(modBus);

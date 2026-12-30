@@ -10,6 +10,8 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level.ExplosionInteraction;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -22,7 +24,8 @@ import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.StateDefinition.Builder;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
@@ -33,7 +36,7 @@ import org.jetbrains.annotations.Nullable;
 
 public class SolarCrystalBlock extends Block implements SimpleWaterloggedBlock {
    public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
-   public static final DirectionProperty FACING = BlockStateProperties.FACING;
+   public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
    protected final VoxelShape northAabb;
    protected final VoxelShape southAabb;
    protected final VoxelShape eastAabb;
@@ -73,14 +76,24 @@ public class SolarCrystalBlock extends Block implements SimpleWaterloggedBlock {
       return level.getBlockState(blockpos).isFaceSturdy(level, blockpos, direction);
    }
 
-   public BlockState updateShape(BlockState pState, Direction pDirection, BlockState pNeighborState, LevelAccessor pLevel, BlockPos pPos, BlockPos pNeighborPos) {
+   @Override
+   protected BlockState updateShape(
+      BlockState pState,
+      LevelReader pLevel,
+      ScheduledTickAccess pTicks,
+      BlockPos pPos,
+      Direction pDirection,
+      BlockPos pNeighborPos,
+      BlockState pNeighborState,
+      RandomSource pRandom
+   ) {
       if ((Boolean)pState.getValue(WATERLOGGED)) {
-         pLevel.scheduleTick(pPos, Fluids.WATER, Fluids.WATER.getTickDelay(pLevel));
+         pTicks.scheduleTick(pPos, Fluids.WATER, Fluids.WATER.getTickDelay(pLevel));
       }
 
       return pDirection == ((Direction)pState.getValue(FACING)).getOpposite() && !pState.canSurvive(pLevel, pPos)
          ? Blocks.AIR.defaultBlockState()
-         : super.updateShape(pState, pDirection, pNeighborState, pLevel, pPos, pNeighborPos);
+         : super.updateShape(pState, pLevel, pTicks, pPos, pDirection, pNeighborPos, pNeighborState, pRandom);
    }
 
    public void onProjectileHit(Level pLevel, BlockState pState, BlockHitResult pHit, Projectile pProjectile) {

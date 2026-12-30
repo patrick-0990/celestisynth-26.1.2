@@ -59,7 +59,7 @@ public class BreezebreakerWindRoarAttack extends BreezebreakerAttack {
                double targetDist = target.distanceTo(this.player);
                this.attributeDependentAttack(this.player, target, this.stack, 2.0F + (float)targetDist * 0.075F, AttackHurtTypes.NO_KB);
                target.addEffect(CSWeaponUtil.nonVisiblePotionEffect(MobEffects.WEAKNESS, 60, 2));
-               target.addEffect(CSWeaponUtil.nonVisiblePotionEffect(MobEffects.MOVEMENT_SLOWDOWN, 60, 2));
+               target.addEffect(CSWeaponUtil.nonVisiblePotionEffect(MobEffects.SLOWNESS, 60, 2));
                this.sendExpandingParticles(this.level, ParticleTypes.FIREWORK, this.player.blockPosition().above(), 45, 0.2F);
             }
          }

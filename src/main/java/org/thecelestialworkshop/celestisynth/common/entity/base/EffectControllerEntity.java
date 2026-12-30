@@ -3,12 +3,18 @@ package org.thecelestialworkshop.celestisynth.common.entity.base;
 import java.util.Optional;
 import java.util.UUID;
 import javax.annotation.Nullable;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.network.syncher.SynchedEntityData.Builder;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.entity.EntityReference;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.OwnableEntity;
@@ -21,8 +27,8 @@ import org.thecelestialworkshop.celestisynth.api.item.CSWeaponUtil;
 import org.thecelestialworkshop.celestisynth.common.registry.CSSoundEvents;
 
 public abstract class EffectControllerEntity extends Entity implements CSWeaponUtil, OwnableEntity {
-   private static final EntityDataAccessor<Optional<UUID>> OWNER_UUID = SynchedEntityData.defineId(
-      EffectControllerEntity.class, EntityDataSerializers.OPTIONAL_UUID
+   private static final EntityDataAccessor<Optional<EntityReference<LivingEntity>>> OWNER_UUID = SynchedEntityData.defineId(
+      EffectControllerEntity.class, EntityDataSerializers.OPTIONAL_LIVING_ENTITY_REFERENCE
    );
    private static final EntityDataAccessor<ItemStack> ORIGIN_ITEM = SynchedEntityData.defineId(EffectControllerEntity.class, EntityDataSerializers.ITEM_STACK);
    private static final EntityDataAccessor<Float> ANGLE_X = SynchedEntityData.defineId(EffectControllerEntity.class, EntityDataSerializers.FLOAT);
@@ -45,6 +51,13 @@ public abstract class EffectControllerEntity extends Entity implements CSWeaponU
       super(pEntityType, pLevel);
    }
 
+   // Entity#hurt became final in 1.21.2; this keeps the old inherited behaviour (mark hurt, take no damage).
+   @Override
+   public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+      this.markHurt();
+      return false;
+   }
+
    public void tick() {
       super.tick();
       UUID ownerUuid = this.getOwnerUUID();
@@ -65,11 +78,11 @@ public abstract class EffectControllerEntity extends Entity implements CSWeaponU
       builder.define(ANGLE_ADD_Z, 0.0F);
    }
 
-   public void readAdditionalSaveData(CompoundTag compoundNBT) {
+   public void readAdditionalSaveData(ValueInput compoundNBT) {
       this.remove(RemovalReason.DISCARDED);
    }
 
-   public void addAdditionalSaveData(CompoundTag compoundNBT) {
+   public void addAdditionalSaveData(ValueOutput compoundNBT) {
       this.remove(RemovalReason.DISCARDED);
    }
 
@@ -98,12 +111,17 @@ public abstract class EffectControllerEntity extends Entity implements CSWeaponU
    }
 
    public void setOwnerUUID(@Nullable UUID ownerUuid) {
-      this.entityData.set(OWNER_UUID, Optional.ofNullable(ownerUuid));
+      this.entityData.set(OWNER_UUID, Optional.ofNullable(ownerUuid).map(EntityReference::of));
+   }
+
+   @Override
+   public @Nullable EntityReference<LivingEntity> getOwnerReference() {
+      return this.entityData.get(OWNER_UUID).orElse(null);
    }
 
    @Nullable
    public UUID getOwnerUUID() {
-      return (UUID)((Optional)this.entityData.get(OWNER_UUID)).orElse(null);
+      return this.entityData.get(OWNER_UUID).map(EntityReference::getUUID).orElse(null);
    }
 
    public void setOriginItem(ItemStack stack) {

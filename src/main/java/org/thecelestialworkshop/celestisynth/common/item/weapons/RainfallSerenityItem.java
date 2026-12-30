@@ -1,5 +1,7 @@
 package org.thecelestialworkshop.celestisynth.common.item.weapons;
 
+import net.minecraft.world.entity.EntitySpawnReason;
+import org.thecelestialworkshop.celestisynth.util.SerializationUtil;
 import org.thecelestialworkshop.celestisynth.api.item.CSTickingItem;
 import org.jetbrains.annotations.Nullable;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -141,9 +143,9 @@ public class RainfallSerenityItem extends BowItem implements CSWeapon, CSGeoItem
          }
 
          return InteractionResult.CONSUME;
-      } else if (!pPlayer.getCooldowns().isOnCooldown(this)) {
+      } else if (!pPlayer.getCooldowns().isOnCooldown(pPlayer.getItemInHand(pHand))) {
          this.shiftSkill(pLevel, pPlayer);
-         pPlayer.getCooldowns().addCooldown(this, 200);
+         pPlayer.getCooldowns().addCooldown(pPlayer.getItemInHand(pHand), 200);
          return InteractionResult.SUCCESS;
       } else {
          return InteractionResult.FAIL;
@@ -178,7 +180,7 @@ public class RainfallSerenityItem extends BowItem implements CSWeapon, CSGeoItem
       );
       CSEffectEntity.createInstance(player, null, (CSVisualType)CSVisualTypes.RAINFALL_VANISH_CIRCLE.get(), 0.0, -1.5, 0.0);
       player.playSound((SoundEvent)CSSoundEvents.VANISH.get());
-      player.addEffect(CSWeaponUtil.nonVisiblePotionEffect(MobEffects.MOVEMENT_SPEED, 100, 3));
+      player.addEffect(CSWeaponUtil.nonVisiblePotionEffect(MobEffects.SPEED, 100, 3));
       player.addEffect(CSWeaponUtil.nonVisiblePotionEffect(MobEffects.INVISIBILITY, 100, 0));
       CSEntityCapabilityProvider.get(player).ifPresent(data -> data.setTrueInvisibility(100));
       if (level instanceof ServerLevel server) {
@@ -241,9 +243,9 @@ public class RainfallSerenityItem extends BowItem implements CSWeapon, CSGeoItem
          }
       }
 
-      CompoundTag compoundTag = new CompoundTag();
-      existingArrow.addAdditionalSaveData(compoundTag);
-      clone.readAdditionalSaveData(compoundTag);
+      if (clone instanceof RainfallArrow rainfallClone) {
+         rainfallClone.readAdditionalSaveDataFrom(SerializationUtil.saveEntity(existingArrow));
+      }
    }
 
    public void releaseUsingEffect(ItemStack pStack, Level pLevel, LivingEntity player, int pTimeLeft) {
@@ -292,9 +294,10 @@ public class RainfallSerenityItem extends BowItem implements CSWeapon, CSGeoItem
       );
    }
 
-   public void releaseUsing(ItemStack pStack, Level pLevel, LivingEntity pEntityLiving, int pTimeLeft) {
+   @Override
+   public boolean releaseUsing(ItemStack pStack, Level pLevel, LivingEntity pEntityLiving, int pTimeLeft) {
       this.releaseUsingEffect(pStack, pLevel, pEntityLiving, pTimeLeft);
-      super.releaseUsing(pStack, pLevel, pEntityLiving, pTimeLeft);
+      return super.releaseUsing(pStack, pLevel, pEntityLiving, pTimeLeft);
    }
 
    public AbstractArrow customArrow(AbstractArrow arrow, ItemStack projectileStack, ItemStack weaponStack) {
@@ -314,14 +317,14 @@ public class RainfallSerenityItem extends BowItem implements CSWeapon, CSGeoItem
       if (entity.onGround() && owner != null && stack.getDamageValue() < stack.getMaxDamage() - 1) {
          entity.playSound(SoundEvents.ENDER_EYE_DEATH);
          if (!entity.level().isClientSide() && owner instanceof Player player) {
-            RainfallTurret turret = (RainfallTurret)((EntityType)CSEntityTypes.RAINFALL_TURRET.get()).create(entity.level());
+            RainfallTurret turret = CSEntityTypes.RAINFALL_TURRET.get().create(entity.level(), EntitySpawnReason.TRIGGERED);
             turret.snapTo(entity.position());
             turret.setOwner(player);
             double healthAdd = turret.getMaxHealth() + EnchantmentUtil.level(stack, Enchantments.UNBREAKING) * 50;
             turret.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(healthAdd);
             turret.setHealth(turret.getMaxHealth());
             entity.level().addFreshEntity(turret);
-            turret.setItemData((CompoundTag)stack.save(entity.level().registryAccess(), new CompoundTag()));
+            turret.setItemData(stack);
 
             for (int i = 0; i < 16; i++) {
                ParticleUtil.sendParticle(

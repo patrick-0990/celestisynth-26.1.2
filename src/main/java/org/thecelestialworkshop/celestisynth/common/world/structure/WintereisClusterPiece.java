@@ -171,7 +171,7 @@ public class WintereisClusterPiece extends BlockPlacerPiece {
                if (Math.abs(sx) + Math.abs(sz) + Math.abs(sy * heightMod) <= radius && Math.pow(sx, 2.0) + Math.pow(sz, 2.0) <= radius) {
                   MutableBlockPos offset = pos.mutable().move(sx, sy, sz);
                   if (generateBelow) {
-                     for (int ty = offset.getY(); ty > level.getMinBuildHeight(); ty--) {
+                     for (int ty = offset.getY(); ty > level.getMinY(); ty--) {
                         this.putBlock(level, blockState, offset, box);
                         offset.move(Direction.DOWN);
                      }

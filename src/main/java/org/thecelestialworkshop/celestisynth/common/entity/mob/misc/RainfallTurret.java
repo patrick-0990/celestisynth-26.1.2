@@ -3,6 +3,8 @@ package org.thecelestialworkshop.celestisynth.common.entity.mob.misc;
 import it.unimi.dsi.fastutil.floats.FloatArrayList;
 import it.unimi.dsi.fastutil.floats.FloatListIterator;
 import java.util.function.Predicate;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -64,7 +66,7 @@ import com.geckolib.util.GeckoLibUtil;
 public class RainfallTurret extends SummonableEntity implements GeoEntity {
    private static final EntityDataAccessor<Boolean> SHOOTING = SynchedEntityData.defineId(RainfallTurret.class, EntityDataSerializers.BOOLEAN);
    private static final EntityDataAccessor<Float> X_SYNC_ROT = SynchedEntityData.defineId(RainfallTurret.class, EntityDataSerializers.FLOAT);
-   private static final EntityDataAccessor<CompoundTag> ITEM_DATA = SynchedEntityData.defineId(RainfallTurret.class, EntityDataSerializers.COMPOUND_TAG);
+   private static final EntityDataAccessor<ItemStack> ITEM_DATA = SynchedEntityData.defineId(RainfallTurret.class, EntityDataSerializers.ITEM_STACK);
    private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
    public int shootTime;
 
@@ -90,7 +92,7 @@ public class RainfallTurret extends SummonableEntity implements GeoEntity {
       this.targetSelector.addGoal(4, new CSOwnerAttackGoal<RainfallTurret>(this));
       this.targetSelector
          .addGoal(
-            5, new NearestAttackableTargetGoal<Monster>(this, Monster.class, 10, true, false, target -> EntityUtil.isValidTargetForOwnable(this, target)) {
+            5, new NearestAttackableTargetGoal<Monster>(this, Monster.class, 10, true, false, (target, level) -> EntityUtil.isValidTargetForOwnable(this, target)) {
                protected AABB getTargetSearchArea(double pTargetDistance) {
                   return this.mob.getBoundingBox().inflate(pTargetDistance, pTargetDistance / 2.0, pTargetDistance);
                }
@@ -157,7 +159,7 @@ public class RainfallTurret extends SummonableEntity implements GeoEntity {
       super.defineSynchedData(builder);
       builder.define(SHOOTING, false);
       builder.define(X_SYNC_ROT, 0.0F);
-      builder.define(ITEM_DATA, new CompoundTag());
+      builder.define(ITEM_DATA, ItemStack.EMPTY);
    }
 
    public void setXSyncedRot(float value) {
@@ -168,24 +170,27 @@ public class RainfallTurret extends SummonableEntity implements GeoEntity {
       return (Float)this.entityData.get(X_SYNC_ROT);
    }
 
-   public void setItemData(CompoundTag tag) {
-      this.entityData.set(ITEM_DATA, tag);
+   /**
+    * The bow this turret was placed from. Synced as an item stack: the COMPOUND_TAG serializer is gone.
+    */
+   public void setItemData(ItemStack bow) {
+      this.entityData.set(ITEM_DATA, bow.copy());
    }
 
-   public CompoundTag getItemData() {
-      return (CompoundTag)this.entityData.get(ITEM_DATA);
+   public ItemStack getItemData() {
+      return this.entityData.get(ITEM_DATA);
    }
 
    @Override
-   public void addAdditionalSaveData(CompoundTag pCompound) {
+   public void addAdditionalSaveData(ValueOutput pCompound) {
       super.addAdditionalSaveData(pCompound);
-      pCompound.put("itemDataRF", this.getItemData());
+      pCompound.store("itemDataRF", ItemStack.OPTIONAL_CODEC, this.getItemData());
    }
 
    @Override
-   public void readAdditionalSaveData(CompoundTag pCompound) {
+   public void readAdditionalSaveData(ValueInput pCompound) {
       super.readAdditionalSaveData(pCompound);
-      this.setItemData(pCompound.getCompoundOrEmpty("itemDataRF"));
+      this.setItemData(pCompound.read("itemDataRF", ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY));
    }
 
    protected InteractionResult mobInteract(Player pPlayer, InteractionHand pHand) {
@@ -210,7 +215,7 @@ public class RainfallTurret extends SummonableEntity implements GeoEntity {
    }
 
    public ItemStack createBowFromData() {
-      return ItemStack.parseOptional(this.registryAccess(), this.getItemData());
+      return this.getItemData().copy();
    }
 
    protected void tickDeath() {
@@ -241,7 +246,7 @@ public class RainfallTurret extends SummonableEntity implements GeoEntity {
       }
    }
 
-   public boolean hurt(DamageSource pSource, float pAmount) {
+   public boolean hurtServer(ServerLevel hurtLevel, DamageSource pSource, float pAmount) {
       if (!this.level().isClientSide()) {
          ((ServerLevel)this.level())
             .sendParticles(
@@ -264,12 +269,12 @@ public class RainfallTurret extends SummonableEntity implements GeoEntity {
             this.setOwner(entity);
          }
 
-         return super.hurt(pSource, pAmount);
+         return super.hurtServer(hurtLevel, pSource, pAmount);
       }
    }
 
    public void registerControllers(ControllerRegistrar controllers) {
-      controllers.add(new AnimationController(this, state -> state.setAndContinue(RawAnimation.begin().thenLoop("animation.rainfall_turret.idle"))));
+      controllers.add(new AnimationController<>(state -> state.setAndContinue(RawAnimation.begin().thenLoop("animation.rainfall_turret.idle"))));
    }
 
    public boolean isControlledByLocalInstance() {
@@ -290,11 +295,11 @@ public class RainfallTurret extends SummonableEntity implements GeoEntity {
       return this.cache;
    }
 
-   public boolean isInvulnerableTo(DamageSource source) {
-      return super.isInvulnerableTo(source) || source == this.damageSources().drown() || source == this.damageSources().inWall();
+   public boolean isInvulnerableTo(ServerLevel level, DamageSource source) {
+      return super.isInvulnerableTo(level, source) || source == this.damageSources().drown() || source == this.damageSources().inWall();
    }
 
-   protected Vec3 getLeashOffset() {
+   public Vec3 getLeashOffset() {
       return new Vec3(0.0, this.getEyeHeight() - 1.0F, 0.0);
    }
 

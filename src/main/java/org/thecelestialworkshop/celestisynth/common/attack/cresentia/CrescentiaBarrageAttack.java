@@ -21,7 +21,7 @@ import org.thecelestialworkshop.celestisynth.common.item.weapons.CrescentiaItem;
 import org.thecelestialworkshop.celestisynth.common.registry.CSPlayerAnimations;
 import org.thecelestialworkshop.celestisynth.common.registry.CSSoundEvents;
 import org.thecelestialworkshop.celestisynth.common.registry.CSVisualTypes;
-import com.geckolib.util.Color;
+import org.thecelestialworkshop.celestisynth.util.Color;
 
 public class CrescentiaBarrageAttack extends WeaponAttackInstance {
    public CrescentiaBarrageAttack(Player player, ItemStack stack) {
@@ -84,7 +84,7 @@ public class CrescentiaBarrageAttack extends WeaponAttackInstance {
                && !this.player.isAlliedTo(target)
                && target.distanceToSqr(this.player) <= range * range) {
                this.attributeDependentAttack(this.player, target, this.stack, 0.07F, AttackHurtTypes.RAPID);
-               target.addEffect(CSWeaponUtil.nonVisiblePotionEffect(MobEffects.MOVEMENT_SLOWDOWN, 20, 2));
+               target.addEffect(CSWeaponUtil.nonVisiblePotionEffect(MobEffects.SLOWNESS, 20, 2));
             }
 
             if (entityBatch instanceof Projectile projectile) {

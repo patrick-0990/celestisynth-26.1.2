@@ -1,10 +1,8 @@
 package org.thecelestialworkshop.celestisynth.common.events;
 
-import com.google.common.collect.Streams;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import it.unimi.dsi.fastutil.objects.ObjectListIterator;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.sounds.SoundEvent;
@@ -90,16 +88,16 @@ public class CSCommonMiscEvents {
                         entity.setTicksFrozen(10);
                      }
 
-                     entity.addEffect(CSWeaponUtil.nonVisiblePotionEffect(MobEffects.MOVEMENT_SLOWDOWN, 2, 4));
+                     entity.addEffect(CSWeaponUtil.nonVisiblePotionEffect(MobEffects.SLOWNESS, 2, 4));
                      entity.addEffect(CSWeaponUtil.nonVisiblePotionEffect(MobEffects.WEAKNESS, 2, 1));
-                     entity.addEffect(CSWeaponUtil.nonVisiblePotionEffect(MobEffects.DIG_SLOWDOWN, 2, 4));
+                     entity.addEffect(CSWeaponUtil.nonVisiblePotionEffect(MobEffects.MINING_FATIGUE, 2, 4));
                      double radius = 0.8 + entity.getBbWidth();
                      double speed = 0.2;
                      double offX = radius * Math.sin(speed * entity.tickCount);
                      double offY = 1.0;
                      double offZ = radius * Math.cos(speed * entity.tickCount);
                      ParticleUtil.sendParticle(entity.level(), ParticleTypes.SNOWFLAKE, entity.getX() + offX, entity.getY() + offY, entity.getZ() + offZ);
-                     if (entity.getType().is(EntityTypes.FROSTBOUND_SENSITIVE) && entity.tickCount % 5 == 0) {
+                     if (entity.is(EntityTypes.FROSTBOUND_SENSITIVE) && entity.tickCount % 5 == 0) {
                         entity.hurt(entity.damageSources().freeze(), 2.0F);
                      }
 
@@ -175,7 +173,7 @@ public class CSCommonMiscEvents {
             data -> {
                if (data.getPhantomTagSource() instanceof Player playerx) {
                   SkillCastPoltergeistWard poltergeistProjectile = (SkillCastPoltergeistWard)((EntityType)CSEntityTypes.POLTERGEIST_WARD.get())
-                     .create(event.getEntity().level());
+                     .create(event.getEntity().level(), EntitySpawnReason.TRIGGERED);
                   poltergeistProjectile.setOwnerUUID(playerx.getUUID());
                   poltergeistProjectile.snapTo(event.getEntity().getX(), event.getEntity().getY(), event.getEntity().getZ());
                   event.getEntity().level().addFreshEntity(poltergeistProjectile);
@@ -230,10 +228,11 @@ public class CSCommonMiscEvents {
    @SubscribeEvent
    public static void onPlayerLoggedInEvent(PlayerLoggedInEvent event) {
       Inventory inv = event.getEntity().getInventory();
-      ObjectArrayList<ItemStack> invCompartments = (ObjectArrayList<ItemStack>)Streams.concat(
-            new Stream[]{inv.items.stream(), inv.armor.stream(), inv.offhand.stream()}
-         )
-         .collect(Collectors.toCollection(ObjectArrayList::new));
+      // Armor and offhand live in the player's equipment since 1.21.5; the container view covers every slot.
+      ObjectArrayList<ItemStack> invCompartments = new ObjectArrayList<>();
+      for (int slot = 0; slot < inv.getContainerSize(); slot++) {
+         invCompartments.add(inv.getItem(slot));
+      }
       ObjectListIterator var3 = invCompartments.iterator();
 
       while (var3.hasNext()) {

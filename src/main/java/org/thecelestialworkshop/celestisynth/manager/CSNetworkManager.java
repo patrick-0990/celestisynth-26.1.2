@@ -4,6 +4,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
@@ -33,7 +34,7 @@ public class CSNetworkManager {
    }
 
    public static void sendToServer(CustomPacketPayload message) {
-      PacketDistributor.sendToServer(message, new CustomPacketPayload[0]);
+      ClientPacketDistributor.sendToServer(message);
    }
 
    public static void sendToPlayer(CustomPacketPayload message, ServerPlayer player) {

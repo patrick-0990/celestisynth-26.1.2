@@ -8,7 +8,7 @@ import net.minecraft.core.HolderLookup.RegistryLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.EnchantedBookItem;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.CreativeModeTab.Output;
@@ -56,9 +56,9 @@ public class CSCreativeTabs {
       RegistryLookup<Enchantment> enchantments = lookup.lookupOrThrow(Registries.ENCHANTMENT);
 
       for (Reference<Enchantment> enchantment : enchantments.listElements().toList()) {
-         if (enchantment.key().location().getNamespace().equals("celestisynth")) {
+         if (enchantment.key().identifier().getNamespace().equals("celestisynth")) {
             for (int i = ((Enchantment)enchantment.value()).getMinLevel(); i <= ((Enchantment)enchantment.value()).getMaxLevel(); i++) {
-               output.accept(EnchantedBookItem.createForEnchantment(new EnchantmentInstance(enchantment, i)));
+               output.accept(EnchantmentHelper.createBook(new EnchantmentInstance(enchantment, i)));
             }
          }
       }

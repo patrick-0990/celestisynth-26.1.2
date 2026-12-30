@@ -1,5 +1,7 @@
 package org.thecelestialworkshop.celestisynth.common.entity.mob.natural;
 
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -70,21 +72,21 @@ public class Traverser extends Monster implements GeoEntity, FixedMovesetEntity,
       this.goalSelector
          .addGoal(
             2,
-            new AnimatedMeleeGoal(
+            new AnimatedMeleeGoal<>(
                this, 2, 20.0, 10.0, this.getBbWidth() + 2.5, mob -> this.nextAttack == 2 && mob.getAction() != 5, mob -> mob.getAction() != 5
             )
          );
       this.goalSelector
          .addGoal(
             2,
-            new AnimatedMeleeGoal(
+            new AnimatedMeleeGoal<>(
                this, 1, 20.0, 3.0, this.getBbWidth() + 1.0F, mob -> this.nextAttack == 1 && mob.getAction() != 5, mob -> mob.getAction() != 5
             )
          );
       this.goalSelector
          .addGoal(
             2,
-            new AnimatedMeleeGoal(
+            new AnimatedMeleeGoal<>(
                this, 3, 20.0, 13.0, this.getBbWidth() + 2.0F, mob -> this.nextAttack == 3 && mob.getAction() != 5, mob -> mob.getAction() != 5
             )
          );
@@ -93,7 +95,7 @@ public class Traverser extends Monster implements GeoEntity, FixedMovesetEntity,
       this.targetSelector.addGoal(1, new NearestAttackableTargetGoal(this, Player.class, true));
       this.targetSelector
          .addGoal(
-            1, new NearestAttackableTargetGoal(this, LivingEntity.class, false, entity -> !(entity instanceof Traverser) && !(entity instanceof StarMonolith))
+            1, new NearestAttackableTargetGoal<>(this, LivingEntity.class, false, (entity, level) -> !(entity instanceof Traverser) && !(entity instanceof StarMonolith))
          );
       this.targetSelector.addGoal(2, new HurtByTargetGoal(this, new Class[0]).setAlertOthers(new Class[]{Traverser.class}));
    }
@@ -145,8 +147,8 @@ public class Traverser extends Monster implements GeoEntity, FixedMovesetEntity,
       }
    }
 
-   public boolean doHurtTarget(Entity pEntity) {
-      boolean flag = super.doHurtTarget(pEntity);
+   public boolean doHurtTarget(ServerLevel hurtLevel, Entity pEntity) {
+      boolean flag = super.doHurtTarget(hurtLevel, pEntity);
       this.playSound((SoundEvent)CSSoundEvents.SLASH_WATER.get(), 0.2F, 1.2F);
       this.loopAttack();
       if (this.getAction() == 1) {
@@ -174,7 +176,7 @@ public class Traverser extends Monster implements GeoEntity, FixedMovesetEntity,
       return flag;
    }
 
-   public boolean hurt(DamageSource pSource, float pAmount) {
+   public boolean hurtServer(ServerLevel hurtLevel, DamageSource pSource, float pAmount) {
       if (this.getAction() == 6 && !pSource.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
          return false;
       }
@@ -207,7 +209,7 @@ public class Traverser extends Monster implements GeoEntity, FixedMovesetEntity,
          this.resetAction();
       }
 
-      boolean flag = super.hurt(pSource, pAmount);
+      boolean flag = super.hurtServer(hurtLevel, pSource, pAmount);
       if (pSource.is(DamageTypeTags.IS_FALL) || pSource.is(DamageTypeTags.IS_FIRE)) {
          flag = false;
       }
@@ -271,7 +273,7 @@ public class Traverser extends Monster implements GeoEntity, FixedMovesetEntity,
    }
 
    public void registerControllers(ControllerRegistrar controllers) {
-      controllers.add(new AnimationController(this, 2, state -> {
+      controllers.add(new AnimationController<>("base_controller", 2, state -> {
          if (this.getAction() == 6) {
             state.setControllerSpeed(1.0F);
             return state.setAndContinue(RawAnimation.begin().thenLoop("animation.traverser.spawn"));
@@ -322,14 +324,14 @@ public class Traverser extends Monster implements GeoEntity, FixedMovesetEntity,
       this.resetAction();
    }
 
-   public void readAdditionalSaveData(CompoundTag pCompound) {
+   public void readAdditionalSaveData(ValueInput pCompound) {
       super.readAdditionalSaveData(pCompound);
-      if (pCompound.contains("monolith")) {
+      if (pCompound.getInt("monolith").isPresent()) {
          this.setMonolith(this.level().getEntity(pCompound.getIntOr("monolith", 0)) instanceof StarMonolith starMonolith ? starMonolith : null);
       }
    }
 
-   public void addAdditionalSaveData(CompoundTag pCompound) {
+   public void addAdditionalSaveData(ValueOutput pCompound) {
       super.addAdditionalSaveData(pCompound);
       pCompound.putInt("monolith", this.getMonolith() != null ? this.getMonolith().getId() : 0);
    }

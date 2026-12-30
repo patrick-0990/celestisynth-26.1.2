@@ -69,7 +69,7 @@ public class PoltergeistItem extends SkilledAxeItem implements CSGeoItem {
       super.csInventoryTick(itemStack, level, entity, slot);
       CompoundTag data = StackTagUtil.element(itemStack, "csController");
       if (data.getBooleanOr("cs.hasAnimationBegun", false) && entity instanceof Player player) {
-         player.addEffect(CSWeaponUtil.nonVisiblePotionEffect(MobEffects.DAMAGE_RESISTANCE, 2, 2));
+         player.addEffect(CSWeaponUtil.nonVisiblePotionEffect(MobEffects.RESISTANCE, 2, 2));
       }
    }
 }

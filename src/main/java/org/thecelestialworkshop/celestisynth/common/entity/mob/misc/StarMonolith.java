@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map.Entry;
 import java.util.stream.StreamSupport;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -25,7 +27,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.Entity.RemovalReason;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -71,7 +73,7 @@ public class StarMonolith extends Mob implements GeoEntity, FixedMovesetEntity, 
 
    public StarMonolith(EntityType<? extends Mob> pEntityType, Level pLevel) {
       super(pEntityType, pLevel);
-      this.noCulling = true;
+      // Frustum culling is disabled in the renderer (affectedByCulling), see 1.21.2 changes.
    }
 
    public static Builder createAttributes() {
@@ -161,9 +163,7 @@ public class StarMonolith extends Mob implements GeoEntity, FixedMovesetEntity, 
 
    public void registerControllers(ControllerRegistrar controllers) {
       controllers.add(
-         new AnimationController(
-            this,
-            state -> {
+         new AnimationController<>(state -> {
                if (this.getAction() == 1) {
                   return state.setAndContinue(RawAnimation.begin().thenLoop("animation.star_monolith.spike"));
                } else if (this.isDeadOrDying()) {
@@ -179,7 +179,7 @@ public class StarMonolith extends Mob implements GeoEntity, FixedMovesetEntity, 
    }
 
    public static boolean canSpawn(
-      EntityType<StarMonolith> pEntityType, ServerLevelAccessor pServerLevel, MobSpawnType pSpawnType, BlockPos pPos, RandomSource pRandom
+      EntityType<StarMonolith> pEntityType, ServerLevelAccessor pServerLevel, EntitySpawnReason pSpawnType, BlockPos pPos, RandomSource pRandom
    ) {
       return checkMobSpawnRules(pEntityType, pServerLevel, pSpawnType, pPos, pRandom);
    }
@@ -222,8 +222,8 @@ public class StarMonolith extends Mob implements GeoEntity, FixedMovesetEntity, 
    }
 
    @Nullable
-   public SpawnGroupData finalizeSpawn(ServerLevelAccessor pLevel, DifficultyInstance pDifficulty, MobSpawnType pReason, @Nullable SpawnGroupData pSpawnData) {
-      if (pReason == MobSpawnType.NATURAL || pReason == MobSpawnType.STRUCTURE || pReason == MobSpawnType.CHUNK_GENERATION) {
+   public SpawnGroupData finalizeSpawn(ServerLevelAccessor pLevel, DifficultyInstance pDifficulty, EntitySpawnReason pReason, @Nullable SpawnGroupData pSpawnData) {
+      if (pReason == EntitySpawnReason.NATURAL || pReason == EntitySpawnReason.STRUCTURE || pReason == EntitySpawnReason.CHUNK_GENERATION) {
          if (this.level().dimension().equals(Level.OVERWORLD)) {
             this.setVariant(0);
             if (pLevel.getBiome(this.blockPosition()).is(BiomeTags.IS_OCEAN) || pLevel.getBiome(this.blockPosition()).is(BiomeTags.IS_DEEP_OCEAN)) {
@@ -277,13 +277,13 @@ public class StarMonolith extends Mob implements GeoEntity, FixedMovesetEntity, 
       return this.cache;
    }
 
-   public void readAdditionalSaveData(CompoundTag pCompound) {
+   public void readAdditionalSaveData(ValueInput pCompound) {
       super.readAdditionalSaveData(pCompound);
       this.setVariant(pCompound.getIntOr("variant", 0));
       this.setRune(MonolithRunes.values()[pCompound.getIntOr("rune", 0)]);
    }
 
-   public void addAdditionalSaveData(CompoundTag pCompound) {
+   public void addAdditionalSaveData(ValueOutput pCompound) {
       super.addAdditionalSaveData(pCompound);
       pCompound.putInt("variant", this.getVariant());
       pCompound.putInt("rune", this.getRune().ordinal());

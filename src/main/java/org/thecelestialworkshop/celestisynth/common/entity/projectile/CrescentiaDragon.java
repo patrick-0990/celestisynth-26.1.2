@@ -50,8 +50,10 @@ public class CrescentiaDragon extends ThrowableProjectile implements GeoEntity, 
    }
 
    public CrescentiaDragon(EntityType<? extends ThrowableProjectile> pEntityType, LivingEntity pShooter, Level pLevel) {
-      super(pEntityType, pShooter, pLevel);
-      this.noCulling = true;
+      // 1.21.1 ThrowableProjectile(type, shooter, level): spawn at the shooter's eyes and set the owner.
+      super(pEntityType, pShooter.getX(), pShooter.getEyeY() - 0.1F, pShooter.getZ(), pLevel);
+      this.setOwner(pShooter);
+      // Frustum culling is disabled in the renderer (affectedByCulling), see 1.21.2 changes.
    }
 
    public void tick() {
@@ -89,7 +91,7 @@ public class CrescentiaDragon extends ThrowableProjectile implements GeoEntity, 
          for (Entity entityBatch : entities) {
             if (entityBatch instanceof LivingEntity target && target != this.getOwner() && target.isAlive()) {
                this.initiateAbilityAttack(playerOwner, target, this.damage, AttackHurtTypes.RAPID_NO_KB);
-               target.addEffect(CSWeaponUtil.nonVisiblePotionEffect(MobEffects.MOVEMENT_SLOWDOWN, 20, 2));
+               target.addEffect(CSWeaponUtil.nonVisiblePotionEffect(MobEffects.SLOWNESS, 20, 2));
             }
 
             if (entityBatch instanceof Projectile projectile && projectile.getOwner() != this.getOwner()) {
@@ -153,7 +155,7 @@ public class CrescentiaDragon extends ThrowableProjectile implements GeoEntity, 
    }
 
    public void registerControllers(ControllerRegistrar controllers) {
-      controllers.add(new AnimationController(this, state -> state.setAndContinue(RawAnimation.begin().thenLoop("animation.crescentia_dragon.idle"))));
+      controllers.add(new AnimationController<>(state -> state.setAndContinue(RawAnimation.begin().thenLoop("animation.crescentia_dragon.idle"))));
    }
 
    public AnimatableInstanceCache getAnimatableInstanceCache() {

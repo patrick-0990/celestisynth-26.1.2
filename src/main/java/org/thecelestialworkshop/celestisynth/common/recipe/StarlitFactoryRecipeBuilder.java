@@ -1,5 +1,9 @@
 package org.thecelestialworkshop.celestisynth.common.recipe;
 
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.advancements.Criterion;
 import net.minecraft.data.recipes.RecipeBuilder;
 import net.minecraft.data.recipes.RecipeOutput;
@@ -55,7 +59,18 @@ public class StarlitFactoryRecipeBuilder implements RecipeBuilder {
       );
    }
 
+   // Recipe ids are ResourceKeys since 1.21.2; this overload keeps the Identifier-based callers.
    public void save(RecipeOutput output, Identifier pRecipeId) {
+      this.save(output, ResourceKey.create(Registries.RECIPE, pRecipeId));
+   }
+
+   @Override
+   public ResourceKey<Recipe<?>> defaultId() {
+      return RecipeBuilder.getDefaultRecipeId(new ItemStackTemplate(this.result));
+   }
+
+   @Override
+   public void save(RecipeOutput output, ResourceKey<Recipe<?>> pRecipeId) {
       output.accept(
          pRecipeId,
          new StarlitFactoryRecipe(
@@ -65,7 +80,7 @@ public class StarlitFactoryRecipeBuilder implements RecipeBuilder {
             this.supportingMaterial,
             this.supportingMaterial1,
             this.supportingMaterial2,
-            new ItemStack(this.result),
+            new ItemStackTemplate(this.result),
             this.forgeTime
          ),
          null
