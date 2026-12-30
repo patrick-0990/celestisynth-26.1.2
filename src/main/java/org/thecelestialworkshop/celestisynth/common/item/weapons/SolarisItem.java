@@ -52,7 +52,7 @@ public class SolarisItem extends SkilledSwordItem implements CSGeoItem {
    @Override
    public String texture(ItemStack stack) {
       CompoundTag data = StackTagUtil.elementOrNull(stack, "csController");
-      return data != null && data.getBoolean("cs.hasStartedSoulDash") ? "solaris_soul" : "solaris";
+      return data != null && data.getBooleanOr("cs.hasStartedSoulDash", false) ? "solaris_soul" : "solaris";
    }
 
    @Override
@@ -90,7 +90,7 @@ public class SolarisItem extends SkilledSwordItem implements CSGeoItem {
          pLevel, ParticleTypes.POOF, pLivingEntity.getX() + xV, pLivingEntity.getY() + 1.5, pLivingEntity.getZ() + zV, xV * 0.05, 0.0, zV * 0.05
       );
       if (dur % 40 == 0) {
-         pLivingEntity.playSound((SoundEvent)CSSoundEvents.WHIRLWIND.get(), 0.2F, (float)(1.0 + pLevel.random.nextGaussian() * 0.25));
+         pLivingEntity.playSound((SoundEvent)CSSoundEvents.WHIRLWIND.get(), 0.2F, (float)(1.0 + pLevel.getRandom().nextGaussian() * 0.25));
       }
 
       if (dur % 30 == 0 && pLevel instanceof ServerLevel server) {

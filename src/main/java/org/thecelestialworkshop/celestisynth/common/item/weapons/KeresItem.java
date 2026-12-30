@@ -143,9 +143,9 @@ public class KeresItem extends SkilledSwordItem implements CSGeoItem {
    }
 
    public void sacrificeEffect(Level pLevel, LivingEntity pEntity, int dur) {
-      pEntity.playSound((SoundEvent)CSSoundEvents.HEARTBEAT.get(), 1.0F, (float)(1.0 + pLevel.random.nextGaussian() * 0.2));
+      pEntity.playSound((SoundEvent)CSSoundEvents.HEARTBEAT.get(), 1.0F, (float)(1.0 + pLevel.getRandom().nextGaussian() * 0.2));
       if (dur > 0) {
-         this.pulseImageOnUI(pEntity, "keres_carnage_" + pLevel.random.nextInt(3), 0);
+         this.pulseImageOnUI(pEntity, "keres_carnage_" + pLevel.getRandom().nextInt(3), 0);
       }
 
       if (pEntity instanceof Player player) {
@@ -153,9 +153,9 @@ public class KeresItem extends SkilledSwordItem implements CSGeoItem {
       }
 
       for (int i = 0; i < 10; i++) {
-         float xr = pLevel.random.nextFloat();
-         float zr = pLevel.random.nextFloat();
-         ParticleUtil.sendParticle(pLevel, ParticleTypes.SMOKE, pEntity.position().add(xr, 0.0, zr), Vec3.ZERO.add(0.0, 0.5 * pLevel.random.nextFloat(), 0.0));
+         float xr = pLevel.getRandom().nextFloat();
+         float zr = pLevel.getRandom().nextFloat();
+         ParticleUtil.sendParticle(pLevel, ParticleTypes.SMOKE, pEntity.position().add(xr, 0.0, zr), Vec3.ZERO.add(0.0, 0.5 * pLevel.getRandom().nextFloat(), 0.0));
       }
    }
 
@@ -189,7 +189,7 @@ public class KeresItem extends SkilledSwordItem implements CSGeoItem {
                   shadow.shootFromRotation(
                      source, (float)(source.getRandom().nextGaussian() * 180.0), -15.0F - (float)(source.getRandom().nextDouble() * 75.0), 0.0F, 1.0F, 0.0F
                   );
-                  shadow.setDeltaMovement(level.random.nextGaussian() * 0.25, 0.4, level.random.nextGaussian() * 0.25);
+                  shadow.setDeltaMovement(level.getRandom().nextGaussian() * 0.25, 0.4, level.getRandom().nextGaussian() * 0.25);
                   level.addFreshEntity(shadow);
                }
 
@@ -210,8 +210,8 @@ public class KeresItem extends SkilledSwordItem implements CSGeoItem {
          }
 
          source.heal((float)lifesteal);
-         this.attackController(itemStack).putInt("cs.keresStack", this.attackController(itemStack).getInt("cs.keresStack") + 1);
-         if (this.attackController(itemStack).getInt("cs.keresStack") >= 5) {
+         this.attackController(itemStack).putInt("cs.keresStack", this.attackController(itemStack).getIntOr("cs.keresStack", 0) + 1);
+         if (this.attackController(itemStack).getIntOr("cs.keresStack", 0) >= 5) {
             if (source instanceof Player player) {
                player.getCooldowns().removeCooldown(this);
             }

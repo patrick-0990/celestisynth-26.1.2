@@ -79,7 +79,7 @@ public class BreezebreakerItem extends SkilledSwordItem implements CSGeoItem {
          this.sendExpandingParticles(level, ParticleTypes.END_ROD, owner.getX(), owner.getY(), owner.getZ(), 1, 0.1F);
       }
 
-      if (extrasData.getBoolean("cs.bbBuffState")) {
+      if (extrasData.getBooleanOr("cs.bbBuffState", false)) {
          if (owner instanceof Player player) {
             player.addEffect(CSWeaponUtil.nonVisiblePotionEffect(MobEffects.MOVEMENT_SPEED, 2, 1));
             double radius = 1.5 + player.getBbWidth();
@@ -92,8 +92,8 @@ public class BreezebreakerItem extends SkilledSwordItem implements CSGeoItem {
             );
          }
 
-         extrasData.putInt("cs.bbBuffStateLimiter", extrasData.getInt("cs.bbBuffStateLimiter") + 1);
-         if (extrasData.getInt("cs.bbBuffStateLimiter") >= 200) {
+         extrasData.putInt("cs.bbBuffStateLimiter", extrasData.getIntOr("cs.bbBuffStateLimiter", 0) + 1);
+         if (extrasData.getIntOr("cs.bbBuffStateLimiter", 0) >= 200) {
             extrasData.putBoolean("cs.bbBuffState", false);
             extrasData.putInt("cs.bbCombo", 0);
             extrasData.putInt("cs.bbBuffStateLimiter", 0);

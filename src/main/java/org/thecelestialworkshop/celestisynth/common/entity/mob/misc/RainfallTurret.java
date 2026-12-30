@@ -185,7 +185,7 @@ public class RainfallTurret extends SummonableEntity implements GeoEntity {
    @Override
    public void readAdditionalSaveData(CompoundTag pCompound) {
       super.readAdditionalSaveData(pCompound);
-      this.setItemData(pCompound.getCompound("itemDataRF"));
+      this.setItemData(pCompound.getCompoundOrEmpty("itemDataRF"));
    }
 
    protected InteractionResult mobInteract(Player pPlayer, InteractionHand pHand) {
@@ -197,8 +197,8 @@ public class RainfallTurret extends SummonableEntity implements GeoEntity {
             ParticleUtil.sendParticle(
                this.level(),
                (SimpleParticleType)CSParticleTypes.RAINFALL_ENERGY_SMALL.get(),
-               this.position().add(this.level().random.nextGaussian() * 0.4, 0.0, this.level().random.nextGaussian() * 0.4),
-               Vec3.ZERO.add(0.0, this.level().random.nextDouble() * 0.65, 0.0)
+               this.position().add(this.level().getRandom().nextGaussian() * 0.4, 0.0, this.level().getRandom().nextGaussian() * 0.4),
+               Vec3.ZERO.add(0.0, this.level().getRandom().nextDouble() * 0.65, 0.0)
             );
          }
 

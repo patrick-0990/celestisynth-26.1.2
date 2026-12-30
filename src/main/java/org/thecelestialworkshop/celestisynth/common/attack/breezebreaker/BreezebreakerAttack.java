@@ -11,12 +11,12 @@ public abstract class BreezebreakerAttack extends WeaponAttackInstance {
    }
 
    public void addComboPoint() {
-      if (this.getTagExtras().getInt("cs.bbCombo") < 15) {
+      if (this.getTagExtras().getIntOr("cs.bbCombo", 0) < 15) {
          this.player.playSound(SoundEvents.EXPERIENCE_ORB_PICKUP);
-         this.getTagExtras().putInt("cs.bbCombo", this.getTagExtras().getInt("cs.bbCombo") + 1);
+         this.getTagExtras().putInt("cs.bbCombo", this.getTagExtras().getIntOr("cs.bbCombo", 0) + 1);
       } else {
          this.player.playSound(SoundEvents.BEACON_ACTIVATE);
-         this.getTagExtras().putBoolean("cs.bbBuffState", !this.getTagExtras().getBoolean("cs.bbBuffState"));
+         this.getTagExtras().putBoolean("cs.bbBuffState", !this.getTagExtras().getBooleanOr("cs.bbBuffState", false));
          this.getTagExtras().putInt("cs.bbCombo", 0);
       }
    }
@@ -27,6 +27,6 @@ public abstract class BreezebreakerAttack extends WeaponAttackInstance {
    }
 
    public int buffStateModified(int originalValue) {
-      return this.getTagExtras().getBoolean("cs.bbBuffState") ? originalValue / 2 : originalValue;
+      return this.getTagExtras().getBooleanOr("cs.bbBuffState", false) ? originalValue / 2 : originalValue;
    }
 }

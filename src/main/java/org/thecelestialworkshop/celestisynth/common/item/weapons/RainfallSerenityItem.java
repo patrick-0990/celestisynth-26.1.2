@@ -84,8 +84,8 @@ public class RainfallSerenityItem extends BowItem implements CSWeapon, CSGeoItem
       if (data == null) {
          return "rainfall_serenity";
       } else {
-         float pull = data.getFloat("cs.pull");
-         float pulling = data.getFloat("cs.pulling");
+         float pull = data.getFloatOr("cs.pull", 0.0F);
+         float pulling = data.getFloatOr("cs.pulling", 0.0F);
          if (pulling == 1.0F && pull >= 1.0F) {
             return "rainfall_serenity_pulling_2";
          } else if (pulling == 1.0F && pull >= 0.5) {
@@ -307,7 +307,7 @@ public class RainfallSerenityItem extends BowItem implements CSWeapon, CSGeoItem
    }
 
    public boolean onEntityItemUpdate(ItemStack stack, ItemEntity entity) {
-      Entity owner = entity.level().getEntity(this.attackExtras(stack).getInt("ownerRF"));
+      Entity owner = entity.level().getEntity(this.attackExtras(stack).getIntOr("ownerRF", 0));
       if (entity.onGround() && owner != null && stack.getDamageValue() < stack.getMaxDamage() - 1) {
          entity.playSound(SoundEvents.ENDER_EYE_DEATH);
          if (!entity.level().isClientSide() && owner instanceof Player player) {
@@ -324,8 +324,8 @@ public class RainfallSerenityItem extends BowItem implements CSWeapon, CSGeoItem
                ParticleUtil.sendParticle(
                   entity.level(),
                   (SimpleParticleType)CSParticleTypes.RAINFALL_ENERGY_SMALL.get(),
-                  entity.position().add(entity.level().random.nextGaussian() * 0.4, 0.0, entity.level().random.nextGaussian() * 0.4),
-                  Vec3.ZERO.add(0.0, entity.level().random.nextDouble() * 0.65, 0.0)
+                  entity.position().add(entity.level().getRandom().nextGaussian() * 0.4, 0.0, entity.level().getRandom().nextGaussian() * 0.4),
+                  Vec3.ZERO.add(0.0, entity.level().getRandom().nextDouble() * 0.65, 0.0)
                );
             }
 

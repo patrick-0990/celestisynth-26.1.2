@@ -36,7 +36,7 @@ public class AquafloraBlastOffAttack extends AquafloraAttack {
 
    @Override
    public boolean getCondition() {
-      return !this.getTagController().getBoolean("cs.checkPassiveIfBlooming") && this.player.isCrouching();
+      return !this.getTagController().getBooleanOr("cs.checkPassiveIfBlooming", false) && this.player.isCrouching();
    }
 
    @Override

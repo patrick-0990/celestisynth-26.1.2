@@ -41,7 +41,7 @@ public class AquafloraPetalPiercesAttack extends AquafloraAttack {
 
    @Override
    public boolean getCondition() {
-      return !this.getTagController().getBoolean("cs.checkPassiveIfBlooming") && !this.player.isCrouching();
+      return !this.getTagController().getBooleanOr("cs.checkPassiveIfBlooming", false) && !this.player.isCrouching();
    }
 
    @Override
@@ -63,14 +63,14 @@ public class AquafloraPetalPiercesAttack extends AquafloraAttack {
    @Override
    public void tickAttack() {
       if (this.getTimerProgress() >= 0 && this.getTimerProgress() <= 15) {
-         this.player.playSound((SoundEvent)CSSoundEvents.AIR_SWING.get(), 0.25F, 1.3F + this.level.random.nextFloat());
+         this.player.playSound((SoundEvent)CSSoundEvents.AIR_SWING.get(), 0.25F, 1.3F + this.level.getRandom().nextFloat());
          CSEffectEntity.createInstance(
             this.player,
             null,
             (CSVisualType)CSVisualTypes.AQUAFLORA_STAB.get(),
-            -0.5 + this.level.random.nextDouble() + this.calculateXLook(this.player) * 3.0,
-            -0.5 + this.level.random.nextDouble() + (2.0 + this.calculateYLook(this.player) * 3.0),
-            -0.5 + this.level.random.nextDouble() + this.calculateZLook(this.player) * 3.0
+            -0.5 + this.level.getRandom().nextDouble() + this.calculateXLook(this.player) * 3.0,
+            -0.5 + this.level.getRandom().nextDouble() + (2.0 + this.calculateYLook(this.player) * 3.0),
+            -0.5 + this.level.getRandom().nextDouble() + this.calculateZLook(this.player) * 3.0
          );
          List<Entity> entities = this.iterateEntities(
             this.level,
@@ -116,7 +116,7 @@ public class AquafloraPetalPiercesAttack extends AquafloraAttack {
             )
          );
          if (!entities.isEmpty()) {
-            this.player.playSound((SoundEvent)CSSoundEvents.BLING.get(), 0.15F, 1.0F + this.level.random.nextFloat());
+            this.player.playSound((SoundEvent)CSSoundEvents.BLING.get(), 0.15F, 1.0F + this.level.getRandom().nextFloat());
          }
 
          for (Entity entityBatch : entities) {

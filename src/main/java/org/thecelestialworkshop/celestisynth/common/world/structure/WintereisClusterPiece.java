@@ -38,7 +38,7 @@ public class WintereisClusterPiece extends BlockPlacerPiece {
 
    public WintereisClusterPiece(CompoundTag pTag) {
       super((StructurePieceType)CSStructures.WINTEREIS_CLUSTER_PIECE.get(), pTag);
-      this.type = pTag.getInt("Type");
+      this.type = pTag.getIntOr("Type", 0);
    }
 
    protected void addAdditionalSaveData(StructurePieceSerializationContext pContext, CompoundTag pTag) {

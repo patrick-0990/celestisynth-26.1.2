@@ -79,9 +79,9 @@ public abstract class SkilledAxeItem extends AxeItem implements CSWeapon, CSData
    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand interactionHand) {
       ItemStack heldStack = player.getItemInHand(interactionHand);
       CompoundTag data = StackTagUtil.element(heldStack, "csController");
-      if (!player.getCooldowns().isOnCooldown(heldStack.getItem()) && !data.getBoolean("cs.hasAnimationBegun")) {
+      if (!player.getCooldowns().isOnCooldown(heldStack.getItem()) && !data.getBooleanOr("cs.hasAnimationBegun", false)) {
          if (this.getUseDuration(heldStack, player) > 0) {
-            if (!player.getCooldowns().isOnCooldown(heldStack.getItem()) && !data.getBoolean("cs.hasAnimationBegun")) {
+            if (!player.getCooldowns().isOnCooldown(heldStack.getItem()) && !data.getBooleanOr("cs.hasAnimationBegun", false)) {
                player.startUsingItem(interactionHand);
                return InteractionResultHolder.consume(heldStack);
             }
@@ -132,8 +132,8 @@ public abstract class SkilledAxeItem extends AxeItem implements CSWeapon, CSData
    public void inventoryTick(ItemStack itemStack, Level level, Entity entity, int itemSlot, boolean isSelected) {
       super.inventoryTick(itemStack, level, entity, itemSlot, isSelected);
       CompoundTag data = StackTagUtil.element(itemStack, "csController");
-      if (entity instanceof Player player && data.getBoolean("cs.hasAnimationBegun")) {
-         int animationTimer = data.getInt("cs.animationTimer");
+      if (entity instanceof Player player && data.getBooleanOr("cs.hasAnimationBegun", false)) {
+         int animationTimer = data.getIntOr("cs.animationTimer", 0);
          data.putInt("cs.animationTimer", animationTimer + 1);
          int index = 0;
 
@@ -147,7 +147,7 @@ public abstract class SkilledAxeItem extends AxeItem implements CSWeapon, CSData
    }
 
    public int getAttackIndex(ItemStack stack) {
-      return this.attackController(stack).getInt("cs.AttackIndex");
+      return this.attackController(stack).getIntOr("cs.AttackIndex", 0);
    }
 
    public void setAttackIndex(ItemStack stack, int value) {

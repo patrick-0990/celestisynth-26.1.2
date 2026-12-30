@@ -15,7 +15,7 @@ public class WaterDropParticle extends SlowFallParticle {
    public WaterDropParticle(ClientLevel pLevel, double pX, double pY, double pZ, double pXSpeed, double pYSpeed, double pZSpeed, SpriteSet pSprites) {
       super(pLevel, pX, pY, pZ, pXSpeed, pYSpeed, pZSpeed, pSprites);
       this.oRoll = this.roll;
-      this.roll = (float)(pLevel.random.nextGaussian() * 2.0);
+      this.roll = (float)(pLevel.getRandom().nextGaussian() * 2.0);
    }
 
    @Override

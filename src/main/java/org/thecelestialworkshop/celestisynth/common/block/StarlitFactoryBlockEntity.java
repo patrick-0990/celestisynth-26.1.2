@@ -199,7 +199,7 @@ public class StarlitFactoryBlockEntity
                   }
 
                   if (this.factoryForgeTime % 20 == 0) {
-                     this.playSound(pLevel, pPos, SoundEvents.LAVA_POP, 1.0F, (float)(0.8 + pLevel.random.nextGaussian()));
+                     this.playSound(pLevel, pPos, SoundEvents.LAVA_POP, 1.0F, (float)(0.8 + pLevel.getRandom().nextGaussian()));
                   }
 
                   ParticleUtil.sendParticle(
@@ -292,14 +292,14 @@ public class StarlitFactoryBlockEntity
       super.loadAdditional(pTag, pRegistries);
       this.containedItems = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
       ContainerHelper.loadAllItems(pTag, this.containedItems, pRegistries);
-      this.factoryForgeTime = pTag.getInt("factoryForgeTime");
-      this.energyAmount = pTag.getInt("energyAmount");
-      this.energyBurnTime = pTag.getInt("energyBurnTime");
-      this.maxFactoryForgeTime = pTag.getInt("maxFactoryForgeTime");
-      CompoundTag compoundtag = pTag.getCompound("RecipesUsed");
+      this.factoryForgeTime = pTag.getIntOr("factoryForgeTime", 0);
+      this.energyAmount = pTag.getIntOr("energyAmount", 0);
+      this.energyBurnTime = pTag.getIntOr("energyBurnTime", 0);
+      this.maxFactoryForgeTime = pTag.getIntOr("maxFactoryForgeTime", 0);
+      CompoundTag compoundtag = pTag.getCompoundOrEmpty("RecipesUsed");
 
       for (String s : compoundtag.getAllKeys()) {
-         this.recipesUsed.put(Identifier.parse(s), compoundtag.getInt(s));
+         this.recipesUsed.put(Identifier.parse(s), compoundtag.getIntOr(s, 0));
       }
    }
 

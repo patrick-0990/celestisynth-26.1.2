@@ -66,7 +66,7 @@ public class CrescentiaBarrageAttack extends WeaponAttackInstance {
       }
 
       if (this.getTimerProgress() == 15) {
-         this.player.playSound((SoundEvent)CSSoundEvents.WHIRLWIND.get(), 0.35F, 0.5F + this.level.random.nextFloat());
+         this.player.playSound((SoundEvent)CSSoundEvents.WHIRLWIND.get(), 0.35F, 0.5F + this.level.getRandom().nextFloat());
          this.chantMessage(this.player, "crescentia1", 20, Color.MAGENTA.argbInt());
       }
 
@@ -99,7 +99,7 @@ public class CrescentiaBarrageAttack extends WeaponAttackInstance {
          }
 
          if (this.getTimerProgress() % 5 == 0) {
-            if (this.level.random.nextBoolean()) {
+            if (this.level.getRandom().nextBoolean()) {
                CSEffectEntity.createInstance(
                   this.player,
                   null,
@@ -124,13 +124,13 @@ public class CrescentiaBarrageAttack extends WeaponAttackInstance {
 
          if (this.getTimerProgress() % 2 == 0) {
             CSEffectEntity.createInstance(this.player, null, (CSVisualType)CSVisualTypes.SOLARIS_AIR_LARGE.get(), 0.0, -1.0, 0.0);
-            float offX = this.level.random.nextFloat() * 16.0F - 8.0F;
-            float offY = this.level.random.nextFloat() * 16.0F - 8.0F;
-            float offZ = this.level.random.nextFloat() * 16.0F - 8.0F;
+            float offX = this.level.getRandom().nextFloat() * 16.0F - 8.0F;
+            float offY = this.level.getRandom().nextFloat() * 16.0F - 8.0F;
+            float offZ = this.level.getRandom().nextFloat() * 16.0F - 8.0F;
             CrescentiaItem.createCrescentiaFirework(
                this.getStack(), this.level, this.player, this.player.getX() + offX, this.player.getY() + offY, this.player.getZ() + offZ, false
             );
-            if (this.level.random.nextBoolean()) {
+            if (this.level.getRandom().nextBoolean()) {
                CrescentiaItem.createCrescentiaFirework(
                   this.getStack(), this.level, this.player, this.player.getX() + offZ, this.player.getY() + offX, this.player.getZ() + offY, false
                );

@@ -54,7 +54,7 @@ public abstract class InventoryMixin {
       ItemStack selected = this.getSelected();
       if (selected.getItem() instanceof CSWeapon) {
          CompoundTag controllerTag = StackTagUtil.elementOrNull(selected, "csController");
-         if (controllerTag != null && controllerTag.getBoolean("cs.hasAnimationBegun")) {
+         if (controllerTag != null && controllerTag.getBooleanOr("cs.hasAnimationBegun", false)) {
             ci.cancel();
          }
       }

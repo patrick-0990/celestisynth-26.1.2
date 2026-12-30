@@ -17,9 +17,9 @@ public abstract class FrostboundAttack extends WeaponAttackInstance {
 
    public void shootShard(int amount) {
       for (int i = 0; i < amount; i++) {
-         double xx = this.level.random.nextGaussian() * 1.5;
-         double yy = this.level.random.nextGaussian() * 1.5;
-         double zz = this.level.random.nextGaussian() * 1.5;
+         double xx = this.level.getRandom().nextGaussian() * 1.5;
+         double yy = this.level.getRandom().nextGaussian() * 1.5;
+         double zz = this.level.getRandom().nextGaussian() * 1.5;
          this.shootShard(xx, yy, zz);
       }
 

@@ -47,7 +47,7 @@ public class CSClientMiscEvents {
       }
 
       CompoundTag data = StackTagUtil.elementOrNull(stack, "csController");
-      return data != null && data.getBoolean("cs.hasAnimationBegun");
+      return data != null && data.getBooleanOr("cs.hasAnimationBegun", false);
    }
 
    @SubscribeEvent
@@ -114,7 +114,7 @@ public class CSClientMiscEvents {
    private static void checkAndSetAngle(ComputeCameraAngles event, ItemStack itemStack) {
       if (itemStack.getItem() instanceof AquafloraItem) {
          CompoundTag tagElement = StackTagUtil.elementOrNull(itemStack, "csController");
-         if (tagElement != null && tagElement.getBoolean("cs.hasAnimationBegun") && tagElement.getBoolean("cs.atkOngoing")) {
+         if (tagElement != null && tagElement.getBooleanOr("cs.hasAnimationBegun", false) && tagElement.getBooleanOr("cs.atkOngoing", false)) {
             event.setPitch(90.0F);
          }
       }

@@ -61,7 +61,7 @@ public class TraverserMeleeGoal extends Goal {
                   SoundSource.HOSTILE,
                   0.6F,
                   0.5F,
-                  server.random.nextLong()
+                  server.getRandom().nextLong()
                );
             }
          }

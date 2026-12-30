@@ -31,9 +31,9 @@ public abstract class SkilledSwordItem extends SwordItem implements CSWeapon {
    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand interactionHand) {
       ItemStack heldStack = player.getItemInHand(interactionHand);
       CompoundTag data = StackTagUtil.element(heldStack, "csController");
-      if (!player.getCooldowns().isOnCooldown(heldStack.getItem()) && !data.getBoolean("cs.hasAnimationBegun")) {
+      if (!player.getCooldowns().isOnCooldown(heldStack.getItem()) && !data.getBooleanOr("cs.hasAnimationBegun", false)) {
          if (this.getUseDuration(heldStack, player) > 0) {
-            if (!player.getCooldowns().isOnCooldown(heldStack.getItem()) && !data.getBoolean("cs.hasAnimationBegun")) {
+            if (!player.getCooldowns().isOnCooldown(heldStack.getItem()) && !data.getBooleanOr("cs.hasAnimationBegun", false)) {
                player.startUsingItem(interactionHand);
                this.startUsing(level, player, interactionHand);
                return InteractionResultHolder.consume(heldStack);
@@ -88,7 +88,7 @@ public abstract class SkilledSwordItem extends SwordItem implements CSWeapon {
    public void inventoryTick(ItemStack itemStack, Level level, Entity entity, int itemSlot, boolean isSelected) {
       super.inventoryTick(itemStack, level, entity, itemSlot, isSelected);
       CompoundTag data = StackTagUtil.element(itemStack, "csController");
-      if (entity instanceof Player player && data.getBoolean("cs.hasAnimationBegun")) {
+      if (entity instanceof Player player && data.getBooleanOr("cs.hasAnimationBegun", false)) {
          boolean held = player.getMainHandItem() == itemStack || player.getOffhandItem() == itemStack;
          int index = 0;
 
@@ -96,7 +96,7 @@ public abstract class SkilledSwordItem extends SwordItem implements CSWeapon {
             WeaponAttackInstance attack = (WeaponAttackInstance)var10.next();
             if (this.getAttackIndex(itemStack) == index) {
                if (held) {
-                  int animationTimer = data.getInt("cs.animationTimer");
+                  int animationTimer = data.getIntOr("cs.animationTimer", 0);
                   data.putInt("cs.animationTimer", animationTimer + 1);
                   attack.baseTickSkill();
                } else {
@@ -108,7 +108,7 @@ public abstract class SkilledSwordItem extends SwordItem implements CSWeapon {
    }
 
    public int getAttackIndex(ItemStack stack) {
-      return this.attackController(stack).getInt("cs.AttackIndex");
+      return this.attackController(stack).getIntOr("cs.AttackIndex", 0);
    }
 
    public void setAttackIndex(ItemStack stack, int value) {

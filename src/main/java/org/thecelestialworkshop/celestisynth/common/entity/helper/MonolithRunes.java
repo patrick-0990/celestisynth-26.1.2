@@ -112,7 +112,7 @@ public enum MonolithRunes {
       List<EntityType<? extends Mob>> hostilesList = List.of(
          EntityType.ZOMBIE, EntityType.RAVAGER, EntityType.VINDICATOR, EntityType.SKELETON, EntityType.WITHER_SKELETON
       );
-      Mob chosenMob = (Mob)((EntityType)hostilesList.get(level.random.nextInt(hostilesList.size()))).create(level);
+      Mob chosenMob = (Mob)((EntityType)hostilesList.get(level.getRandom().nextInt(hostilesList.size()))).create(level);
       chosenMob.snapTo(summonPosition, 0.0F, 0.0F);
       chosenMob.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1024.0);
       chosenMob.setHealth(chosenMob.getMaxHealth());

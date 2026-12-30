@@ -111,7 +111,7 @@ public class KeresShadow extends ThrowableProjectile implements CSWeaponUtil {
                   (SoundEvent)CSSoundEvents.SLASH_WATER.get(),
                   SoundSource.PLAYERS,
                   0.02F,
-                  (float)(1.5 + this.level().random.nextDouble() * 0.5)
+                  (float)(1.5 + this.level().getRandom().nextDouble() * 0.5)
                );
          }
 

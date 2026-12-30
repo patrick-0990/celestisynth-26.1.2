@@ -76,9 +76,9 @@ public record UpdateGroupedParticlePacket(
             }
          } else {
             for (int i = 0; i < packet.count; i++) {
-               double xOffset = minecraft.level.random.nextGaussian() * packet.xDist;
-               double yOffset = minecraft.level.random.nextGaussian() * packet.yDist;
-               double zOffset = minecraft.level.random.nextGaussian() * packet.zDist;
+               double xOffset = minecraft.level.getRandom().nextGaussian() * packet.xDist;
+               double yOffset = minecraft.level.getRandom().nextGaussian() * packet.yDist;
+               double zOffset = minecraft.level.getRandom().nextGaussian() * packet.zDist;
 
                try {
                   minecraft.level

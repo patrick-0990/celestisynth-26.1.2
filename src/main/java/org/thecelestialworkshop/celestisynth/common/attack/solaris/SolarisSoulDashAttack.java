@@ -64,7 +64,7 @@ public class SolarisSoulDashAttack extends WeaponAttackInstance {
 
    @Override
    public void tickAttack() {
-      RandomSource rand = this.level.random;
+      RandomSource rand = this.level.getRandom();
       if (this.getTimerProgress() == 13) {
          this.player.playSound((SoundEvent)CSSoundEvents.STEP.get());
 
@@ -116,7 +116,7 @@ public class SolarisSoulDashAttack extends WeaponAttackInstance {
             }
          }
 
-         this.movePlayerInStraightMotion(this.player, this.getTagController().getInt("cs.headRotLock"));
+         this.movePlayerInStraightMotion(this.player, this.getTagController().getIntOr("cs.headRotLock", 0));
          CSEffectEntity.createInstance(this.player, null, (CSVisualType)CSVisualTypes.SOLARIS_BLITZ_SOUL.get(), 0.0, 2.5, 0.0);
          CSEffectEntity.createInstance(this.player, null, (CSVisualType)CSVisualTypes.SOLARIS_AIR_LARGE.get());
          this.dashSound(0.5 + this.player.getRandom().nextGaussian() / 2.0);
@@ -127,8 +127,8 @@ public class SolarisSoulDashAttack extends WeaponAttackInstance {
 
          for (int i = 0; i < particleCount; i++) {
             double angle = i * angleIncrement;
-            double rotationX = this.level.random.nextDouble() * 360.0;
-            double rotationZ = this.level.random.nextDouble() * 360.0;
+            double rotationX = this.level.getRandom().nextDouble() * 360.0;
+            double rotationZ = this.level.getRandom().nextDouble() * 360.0;
             double x = playerPos.getX() + radius * Math.cos(angle);
             double y = playerPos.getY() + 1.5;
             double z = playerPos.getZ() + radius * Math.sin(angle);

@@ -50,7 +50,7 @@ public class SummonableEntity extends Mob implements OwnableEntity {
       if (pCompound.hasUUID("Owner")) {
          uuid = pCompound.getUUID("Owner");
       } else {
-         String s = pCompound.getString("Owner");
+         String s = pCompound.getStringOr("Owner", "");
          uuid = OldUsersConverter.convertMobOwnerIfNecessary(this.getServer(), s);
       }
 

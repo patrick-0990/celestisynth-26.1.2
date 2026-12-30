@@ -65,8 +65,8 @@ public class PoltergeistCosmicSteelAttack extends WeaponAttackInstance {
 
    @Override
    public void tickAttack() {
-      boolean isGiantImpact = this.getTagExtras().getBoolean("cs.isImpactLarge");
-      if (this.getTimerProgress() == 5 && this.getTagExtras().getBoolean("cs.isImpactLarge")) {
+      boolean isGiantImpact = this.getTagExtras().getBooleanOr("cs.isImpactLarge", false);
+      if (this.getTimerProgress() == 5 && this.getTagExtras().getBooleanOr("cs.isImpactLarge", false)) {
          this.player.push(0.0, 1.0, 0.0);
       }
 
@@ -102,11 +102,11 @@ public class PoltergeistCosmicSteelAttack extends WeaponAttackInstance {
          }
 
          this.addComboPoint(this.getStack(), this.player);
-         if (this.getTagController().getInt("cs.poltergeistSmashHeight") > 1) {
+         if (this.getTagController().getIntOr("cs.poltergeistSmashHeight", 0) > 1) {
             this.player.getCooldowns().removeCooldown(this.getStack().getItem());
          }
 
-         if (this.getTagExtras().getBoolean("cs.queueComboLarge")) {
+         if (this.getTagExtras().getBooleanOr("cs.queueComboLarge", false)) {
             this.player.addEffect(CSWeaponUtil.nonVisiblePotionEffect(MobEffects.MOVEMENT_SPEED, 80, 1));
             this.getTagExtras().putBoolean("cs.isImpactLarge", true);
             this.getTagExtras().putBoolean("cs.queueComboLarge", false);
@@ -119,7 +119,7 @@ public class PoltergeistCosmicSteelAttack extends WeaponAttackInstance {
          if (entityBatch instanceof LivingEntity target && target != this.player && target.isAlive() && !this.player.isAlliedTo(target)) {
             float dmgCalc = isGiantImpact ? 1.5F : 1.2F;
             float attributedDmg = this.calculateAttributeDependentDamage(this.player, this.stack, dmgCalc);
-            float smashHeightAdd = this.getTagController().getInt("cs.poltergeistSmashHeight");
+            float smashHeightAdd = this.getTagController().getIntOr("cs.poltergeistSmashHeight", 0);
             this.initiateAbilityAttack(this.player, target, attributedDmg + smashHeightAdd, AttackHurtTypes.NO_KB);
             target.addEffect(CSWeaponUtil.nonVisiblePotionEffect(MobEffects.MOVEMENT_SLOWDOWN, 20, 2));
             target.addEffect(CSWeaponUtil.nonVisiblePotionEffect(MobEffects.CONFUSION, 100, 0));
@@ -158,18 +158,18 @@ public class PoltergeistCosmicSteelAttack extends WeaponAttackInstance {
 
       do {
          mutablePos.move(Direction.DOWN);
-         this.getTagController().putInt("cs.poltergeistSmashHeight", this.getTagController().getInt("cs.poltergeistSmashHeight") + 1);
+         this.getTagController().putInt("cs.poltergeistSmashHeight", this.getTagController().getIntOr("cs.poltergeistSmashHeight", 0) + 1);
       } while (mutablePos.getY() > level.getMinBuildHeight() && level.getBlockState(mutablePos).isPathfindable(PathComputationType.LAND));
 
       return new BlockPos(mutablePos.getX(), mutablePos.getY(), mutablePos.getZ());
    }
 
    public void addComboPoint(ItemStack itemStack, Player player) {
-      boolean isImpactLarge = this.attackExtras(itemStack).getBoolean("cs.isImpactLarge");
-      if (!isImpactLarge && this.attackExtras(itemStack).getInt("cs.smashCountForPassive") < 9) {
+      boolean isImpactLarge = this.attackExtras(itemStack).getBooleanOr("cs.isImpactLarge", false);
+      if (!isImpactLarge && this.attackExtras(itemStack).getIntOr("cs.smashCountForPassive", 0) < 9) {
          player.playSound(SoundEvents.ENDERMAN_TELEPORT);
-         this.attackExtras(itemStack).putInt("cs.smashCountForPassive", this.attackExtras(itemStack).getInt("cs.smashCountForPassive") + 1);
-      } else if (!isImpactLarge && this.attackExtras(itemStack).getInt("cs.smashCountForPassive") >= 9) {
+         this.attackExtras(itemStack).putInt("cs.smashCountForPassive", this.attackExtras(itemStack).getIntOr("cs.smashCountForPassive", 0) + 1);
+      } else if (!isImpactLarge && this.attackExtras(itemStack).getIntOr("cs.smashCountForPassive", 0) >= 9) {
          player.playSound(SoundEvents.END_PORTAL_SPAWN);
          this.attackExtras(itemStack).putBoolean("cs.isImpactLarge", true);
       } else if (isImpactLarge) {

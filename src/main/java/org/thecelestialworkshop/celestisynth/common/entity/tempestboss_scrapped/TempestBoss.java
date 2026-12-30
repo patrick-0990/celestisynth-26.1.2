@@ -139,7 +139,7 @@ public class TempestBoss extends Monster implements GeoEntity {
    }
 
    public void readAdditionalSaveData(CompoundTag compoundNBT) {
-      this.setPhase(TempestPhases.values()[compoundNBT.getInt("battlePhase_tempest")]);
+      this.setPhase(TempestPhases.values()[compoundNBT.getIntOr("battlePhase_tempest", 0)]);
    }
 
    public void addAdditionalSaveData(CompoundTag compoundNBT) {

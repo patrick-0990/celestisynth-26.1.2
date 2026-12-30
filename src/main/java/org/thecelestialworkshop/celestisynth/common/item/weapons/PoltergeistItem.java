@@ -34,7 +34,7 @@ public class PoltergeistItem extends SkilledAxeItem implements CSGeoItem {
    @Override
    public String texture(ItemStack stack) {
       CompoundTag data = StackTagUtil.elementOrNull(stack, "csExtras");
-      return data != null && data.getBoolean("cs.isImpactLarge") ? "poltergeist_haunted" : "poltergeist";
+      return data != null && data.getBooleanOr("cs.isImpactLarge", false) ? "poltergeist_haunted" : "poltergeist";
    }
 
    @Override
@@ -66,7 +66,7 @@ public class PoltergeistItem extends SkilledAxeItem implements CSGeoItem {
    public void inventoryTick(ItemStack itemStack, Level level, Entity entity, int itemSlot, boolean isSelected) {
       super.inventoryTick(itemStack, level, entity, itemSlot, isSelected);
       CompoundTag data = StackTagUtil.element(itemStack, "csController");
-      if (data.getBoolean("cs.hasAnimationBegun") && entity instanceof Player player) {
+      if (data.getBooleanOr("cs.hasAnimationBegun", false) && entity instanceof Player player) {
          player.addEffect(CSWeaponUtil.nonVisiblePotionEffect(MobEffects.DAMAGE_RESISTANCE, 2, 2));
       }
    }

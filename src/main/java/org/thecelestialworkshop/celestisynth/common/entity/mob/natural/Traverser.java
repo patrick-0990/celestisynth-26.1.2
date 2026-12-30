@@ -188,7 +188,7 @@ public class Traverser extends Monster implements GeoEntity, FixedMovesetEntity,
                SoundSource.NEUTRAL,
                0.2F,
                1.0F,
-               server.random.nextLong()
+               server.getRandom().nextLong()
             );
          }
 
@@ -325,7 +325,7 @@ public class Traverser extends Monster implements GeoEntity, FixedMovesetEntity,
    public void readAdditionalSaveData(CompoundTag pCompound) {
       super.readAdditionalSaveData(pCompound);
       if (pCompound.contains("monolith")) {
-         this.setMonolith(this.level().getEntity(pCompound.getInt("monolith")) instanceof StarMonolith starMonolith ? starMonolith : null);
+         this.setMonolith(this.level().getEntity(pCompound.getIntOr("monolith", 0)) instanceof StarMonolith starMonolith ? starMonolith : null);
       }
    }
 

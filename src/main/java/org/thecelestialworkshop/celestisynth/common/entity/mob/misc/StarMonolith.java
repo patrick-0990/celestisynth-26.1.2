@@ -279,8 +279,8 @@ public class StarMonolith extends Mob implements GeoEntity, FixedMovesetEntity, 
 
    public void readAdditionalSaveData(CompoundTag pCompound) {
       super.readAdditionalSaveData(pCompound);
-      this.setVariant(pCompound.getInt("variant"));
-      this.setRune(MonolithRunes.values()[pCompound.getInt("rune")]);
+      this.setVariant(pCompound.getIntOr("variant", 0));
+      this.setRune(MonolithRunes.values()[pCompound.getIntOr("rune", 0)]);
    }
 
    public void addAdditionalSaveData(CompoundTag pCompound) {

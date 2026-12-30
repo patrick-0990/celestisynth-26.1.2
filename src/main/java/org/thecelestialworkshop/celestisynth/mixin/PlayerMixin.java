@@ -74,7 +74,7 @@ public abstract class PlayerMixin extends LivingEntity implements PlayerMixinSup
 
    @Override
    public String getChantMessage() {
-      return this.getPersistentData().getString("cs.chantMessage");
+      return this.getPersistentData().getStringOr("cs.chantMessage", "");
    }
 
    @Override
@@ -84,7 +84,7 @@ public abstract class PlayerMixin extends LivingEntity implements PlayerMixinSup
 
    @Override
    public int getChantMark() {
-      return this.getPersistentData().getInt("cs.chantTime");
+      return this.getPersistentData().getIntOr("cs.chantTime", 0);
    }
 
    @Override
@@ -94,7 +94,7 @@ public abstract class PlayerMixin extends LivingEntity implements PlayerMixinSup
 
    @Override
    public int getChantColor() {
-      return this.getPersistentData().getInt("cs.chantColor");
+      return this.getPersistentData().getIntOr("cs.chantColor", 0);
    }
 
    @Override
@@ -104,7 +104,7 @@ public abstract class PlayerMixin extends LivingEntity implements PlayerMixinSup
 
    @Override
    public int getTexturePulseMark() {
-      return this.getPersistentData().getInt("cs.keresTime");
+      return this.getPersistentData().getIntOr("cs.keresTime", 0);
    }
 
    @Override
@@ -114,7 +114,7 @@ public abstract class PlayerMixin extends LivingEntity implements PlayerMixinSup
 
    @Override
    public String getTexturePulseImage() {
-      return this.getPersistentData().getString("cs.keresImage");
+      return this.getPersistentData().getStringOr("cs.keresImage", "");
    }
 
    @Override
@@ -124,7 +124,7 @@ public abstract class PlayerMixin extends LivingEntity implements PlayerMixinSup
 
    @Override
    public int getPulseScale() {
-      return this.getPersistentData().getInt("cs.pulseScale");
+      return this.getPersistentData().getIntOr("cs.pulseScale", 0);
    }
 
    @Override
@@ -134,7 +134,7 @@ public abstract class PlayerMixin extends LivingEntity implements PlayerMixinSup
 
    @Override
    public int getPulseTimeSpeed() {
-      return this.getPersistentData().getInt("cs.pulseTimeSpeed");
+      return this.getPersistentData().getIntOr("cs.pulseTimeSpeed", 0);
    }
 
    @Override
@@ -144,7 +144,7 @@ public abstract class PlayerMixin extends LivingEntity implements PlayerMixinSup
 
    @Override
    public int getScreenShakeDuration() {
-      return this.getPersistentData().getInt("cs.screenShakeDuration");
+      return this.getPersistentData().getIntOr("cs.screenShakeDuration", 0);
    }
 
    @Override
@@ -154,7 +154,7 @@ public abstract class PlayerMixin extends LivingEntity implements PlayerMixinSup
 
    @Override
    public int getScreenShakeFadeoutBegin() {
-      return this.getPersistentData().getInt("cs.screenShakeFadeoutStart");
+      return this.getPersistentData().getIntOr("cs.screenShakeFadeoutStart", 0);
    }
 
    @Override
@@ -164,7 +164,7 @@ public abstract class PlayerMixin extends LivingEntity implements PlayerMixinSup
 
    @Override
    public float getScreenShakeIntensity() {
-      return this.getPersistentData().getFloat("cs.screenShakeIntensity");
+      return this.getPersistentData().getFloatOr("cs.screenShakeIntensity", 0.0F);
    }
 
    @Override
@@ -176,7 +176,7 @@ public abstract class PlayerMixin extends LivingEntity implements PlayerMixinSup
       if (stack.getItem() instanceof CSWeapon) {
          CompoundTag controllerTag = StackTagUtil.elementOrNull(stack, "csController");
          if (controllerTag != null) {
-            return controllerTag.getBoolean("cs.hasAnimationBegun");
+            return controllerTag.getBooleanOr("cs.hasAnimationBegun", false);
          }
       }
 

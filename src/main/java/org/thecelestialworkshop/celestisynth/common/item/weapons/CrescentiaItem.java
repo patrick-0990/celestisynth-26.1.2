@@ -71,7 +71,7 @@ public class CrescentiaItem extends SkilledSwordItem implements CSGeoItem {
    }
 
    public static void createCrescentiaFirework(ItemStack itemStack, Level level, Player player, double x, double y, double z, boolean isBig) {
-      RandomSource random = level.random;
+      RandomSource random = level.getRandom();
       ParticleType<?>[] particleTypes = new ParticleType[]{
          (ParticleType)CSParticleTypes.CRESCENTIA_FIREWORK_PURPLE.get(),
          (ParticleType)CSParticleTypes.CRESCENTIA_FIREWORK_PINK.get(),

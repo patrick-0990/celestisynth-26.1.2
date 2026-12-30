@@ -56,7 +56,7 @@ public class CSGeoWeaponRenderer<T extends Item & CSGeoItem> extends GeoItemRend
       int colour
    ) {
       CompoundTag data = StackTagUtil.rootOrNull(this.getCurrentItemStack());
-      if (data != null && data.getBoolean("shadow")) {
+      if (data != null && data.getBooleanOr("shadow", false)) {
          colour &= -16777216;
       }
 

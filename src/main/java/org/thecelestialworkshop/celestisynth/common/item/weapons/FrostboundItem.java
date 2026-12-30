@@ -85,11 +85,11 @@ public class FrostboundItem extends SkilledSwordItem implements CSGeoItem {
       super.onUseTick(pLevel, pLivingEntity, pStack, pRemainingUseDuration);
       int dur = this.getUseDuration(pStack, pLivingEntity) - pRemainingUseDuration;
       if (dur % 10 == 0) {
-         for (int i = 0; i <= pLevel.random.nextInt(2); i++) {
+         for (int i = 0; i <= pLevel.getRandom().nextInt(2); i++) {
             if (pLivingEntity instanceof Player player) {
-               double xx = pLevel.random.nextGaussian() * 3.0;
-               double yy = pLevel.random.nextDouble() * 2.0;
-               double zz = pLevel.random.nextGaussian() * 3.0;
+               double xx = pLevel.getRandom().nextGaussian() * 3.0;
+               double yy = pLevel.getRandom().nextDouble() * 2.0;
+               double zz = pLevel.getRandom().nextGaussian() * 3.0;
                this.shootShard(player, pStack, xx, yy, zz);
             }
          }
@@ -124,7 +124,7 @@ public class FrostboundItem extends SkilledSwordItem implements CSGeoItem {
             .filter(entity -> entity instanceof LivingEntity && entity != player && player.hasLineOfSight(entity))
             .toList();
          if (!list.isEmpty()) {
-            int indexLucky = level.random.nextInt(list.size());
+            int indexLucky = level.getRandom().nextInt(list.size());
             if (list.get(indexLucky) instanceof LivingEntity indexLuckyLiving) {
                target = indexLuckyLiving;
             }

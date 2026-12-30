@@ -21,7 +21,7 @@ public class KeresSlashAttack extends WeaponAttackInstance {
 
    @Override
    public PlayerAnimationContainer getAnimation() {
-      return switch (this.level.random.nextInt(3)) {
+      return switch (this.level.getRandom().nextInt(3)) {
          case 1 -> (PlayerAnimationContainer)CSPlayerAnimations.ANIM_KERES_SLASH_1.get();
          case 2 -> (PlayerAnimationContainer)CSPlayerAnimations.ANIM_KERES_SLASH_2.get();
          default -> (PlayerAnimationContainer)CSPlayerAnimations.ANIM_KERES_SLASH.get();
@@ -56,7 +56,7 @@ public class KeresSlashAttack extends WeaponAttackInstance {
          wave.setOwner(this.player);
          wave.snapTo(this.player.position());
          wave.damage = this.calculateAttributeDependentDamage(this.player, this.stack, 0.1F);
-         wave.lifespan = this.heldDuration / 6 + this.level.random.nextInt(3);
+         wave.lifespan = this.heldDuration / 6 + this.level.getRandom().nextInt(3);
          if (EnchantmentUtil.level(this.stack, Enchantments.MULTISHOT) > 0) {
             wave.hasMultishot = true;
          }

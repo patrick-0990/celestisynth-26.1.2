@@ -14,7 +14,7 @@ public class KeresOmenParticle extends TextureSheetParticle {
 
    public KeresOmenParticle(ClientLevel pLevel, double pX, double pY, double pZ, double pXSpeed, double pYSpeed, double pZSpeed, SpriteSet pSprites) {
       super(pLevel, pX, pY, pZ, pXSpeed, pYSpeed, pZSpeed);
-      this.lifetime = 20 + pLevel.random.nextInt(10);
+      this.lifetime = 20 + pLevel.getRandom().nextInt(10);
       this.sprites = pSprites;
       this.gravity = 0.0F;
       this.xd = pXSpeed;

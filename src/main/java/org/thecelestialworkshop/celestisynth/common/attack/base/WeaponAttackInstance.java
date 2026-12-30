@@ -94,7 +94,7 @@ public abstract class WeaponAttackInstance implements CSWeaponUtil {
    }
 
    public int getTimerProgress() {
-      return this.getTagController().getInt("cs.animationTimer");
+      return this.getTagController().getIntOr("cs.animationTimer", 0);
    }
 
    public CompoundTag getTagController() {

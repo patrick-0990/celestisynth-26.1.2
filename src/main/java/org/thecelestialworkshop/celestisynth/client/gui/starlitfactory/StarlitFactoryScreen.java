@@ -70,7 +70,7 @@ public class StarlitFactoryScreen extends AbstractContainerScreen<StarlitFactory
       super.render(pGuiGraphics, pMouseX, pMouseY, pPartialTick);
       this.renderTooltip(pGuiGraphics, pMouseX, pMouseY);
       assert this.minecraft.level != null;
-      RandomSource random = this.minecraft.level.random;
+      RandomSource random = this.minecraft.level.getRandom();
       if (random.nextInt(10) == 0) {
          int offset = random.nextInt(pGuiGraphics.guiWidth());
          this.stars.add(new StarlitFactoryScreen.FactoryStar(-50 + offset, -20, 0.5 + random.nextDouble(), 0.5 + random.nextDouble()));

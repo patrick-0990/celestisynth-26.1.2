@@ -86,9 +86,9 @@ public class CrescentiaDragonAttack extends WeaponAttackInstance {
             this.level.addFreshEntity(dragon);
          }
 
-         this.player.playSound(SoundEvents.ELDER_GUARDIAN_CURSE, 1.0F, 2.0F + (float)(this.level.random.nextGaussian() * 0.25));
-         this.player.playSound(SoundEvents.ENDER_DRAGON_HURT, 1.0F, 0.5F + (float)(this.level.random.nextGaussian() * 0.25));
-         this.player.playSound((SoundEvent)CSSoundEvents.WHIRLWIND.get(), 0.2F, 0.5F + (float)(this.level.random.nextGaussian() * 0.25));
+         this.player.playSound(SoundEvents.ELDER_GUARDIAN_CURSE, 1.0F, 2.0F + (float)(this.level.getRandom().nextGaussian() * 0.25));
+         this.player.playSound(SoundEvents.ENDER_DRAGON_HURT, 1.0F, 0.5F + (float)(this.level.getRandom().nextGaussian() * 0.25));
+         this.player.playSound((SoundEvent)CSSoundEvents.WHIRLWIND.get(), 0.2F, 0.5F + (float)(this.level.getRandom().nextGaussian() * 0.25));
       }
    }
 

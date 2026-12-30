@@ -36,7 +36,7 @@ public class AquafloraItem extends SkilledSwordItem implements CSGeoItem {
    @Override
    public String model(ItemStack stack) {
       CompoundTag data = StackTagUtil.elementOrNull(stack, "csController");
-      return data != null && data.getBoolean("cs.checkPassiveIfBlooming") ? "aquaflora_blooming" : "aquaflora";
+      return data != null && data.getBooleanOr("cs.checkPassiveIfBlooming", false) ? "aquaflora_blooming" : "aquaflora";
    }
 
    @Override
@@ -85,7 +85,7 @@ public class AquafloraItem extends SkilledSwordItem implements CSGeoItem {
 
    @Override
    public void onPlayerHurt(LivingIncomingDamageEvent event, ItemStack stack) {
-      if (this.attackController(stack).getBoolean("cs.atkOngoing")) {
+      if (this.attackController(stack).getBooleanOr("cs.atkOngoing", false)) {
          event.setAmount(event.getAmount() * 0.25F);
       }
    }

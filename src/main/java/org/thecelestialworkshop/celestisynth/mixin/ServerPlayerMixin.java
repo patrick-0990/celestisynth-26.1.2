@@ -27,7 +27,7 @@ public abstract class ServerPlayerMixin extends Player {
       ItemStack selected = inventory.getSelected();
       if (selected.getItem() instanceof CSWeapon) {
          CompoundTag controllerTag = StackTagUtil.elementOrNull(selected, "csController");
-         if (controllerTag != null && controllerTag.getBoolean("cs.hasAnimationBegun")) {
+         if (controllerTag != null && controllerTag.getBooleanOr("cs.hasAnimationBegun", false)) {
             cir.setReturnValue(false);
          }
       }

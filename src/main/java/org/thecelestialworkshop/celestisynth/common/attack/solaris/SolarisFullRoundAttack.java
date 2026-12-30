@@ -64,7 +64,7 @@ public class SolarisFullRoundAttack extends WeaponAttackInstance {
          this.player.playSound((SoundEvent)CSSoundEvents.STEP.get());
 
          for (int i = 0; i < 15; i++) {
-            RandomSource rand = this.level.random;
+            RandomSource rand = this.level.getRandom();
             ParticleUtil.sendParticles(
                this.level,
                ParticleTypes.LARGE_SMOKE,
@@ -102,9 +102,9 @@ public class SolarisFullRoundAttack extends WeaponAttackInstance {
             }
          }
 
-         if (this.getTagController().getInt("cs.directionIndex") == 0) {
+         if (this.getTagController().getIntOr("cs.directionIndex", 0) == 0) {
             this.movePlayerInCircularMotion(this.player, this.getTimerProgress(), false);
-         } else if (this.getTagController().getInt("cs.directionIndex") == 1) {
+         } else if (this.getTagController().getIntOr("cs.directionIndex", 0) == 1) {
             this.movePlayerInCircularMotion(this.player, this.getTimerProgress(), true);
          }
 
@@ -118,8 +118,8 @@ public class SolarisFullRoundAttack extends WeaponAttackInstance {
 
          for (int i = 0; i < particleCount; i++) {
             double angle = i * angleIncrement;
-            double rotationX = this.level.random.nextDouble() * 360.0;
-            double rotationZ = this.level.random.nextDouble() * 360.0;
+            double rotationX = this.level.getRandom().nextDouble() * 360.0;
+            double rotationZ = this.level.getRandom().nextDouble() * 360.0;
             double x = playerPos.getX() + radius * Math.cos(angle);
             double y = playerPos.getY() + 1.5;
             double z = playerPos.getZ() + radius * Math.sin(angle);

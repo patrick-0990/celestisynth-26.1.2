@@ -159,21 +159,21 @@ public class CSEntityCapability implements INBTSerializable<CompoundTag>, CSCapa
 
    public void deserializeNBT(Provider registries, CompoundTag nbt) {
       if (nbt.contains("cs.frostBound", 3)) {
-         this.frostBound = nbt.getInt("cs.frostBound");
+         this.frostBound = nbt.getIntOr("cs.frostBound", 0);
       }
 
       if (nbt.contains("cs.trueInvisibility", 3)) {
-         this.trueInvisibility = nbt.getInt("cs.trueInvisibility");
+         this.trueInvisibility = nbt.getIntOr("cs.trueInvisibility", 0);
       }
 
       if (this.checkBoth(nbt, (byte)3, "cs.phantomTagSource", "cs.phantomTagTime")) {
-         this.phantomTagSource = this.getLivingFromWorld(this.livingEntity.level(), nbt.getInt("cs.phantomTagSource"));
-         this.phantomTagTime = nbt.getInt("cs.phantomTagTime");
+         this.phantomTagSource = this.getLivingFromWorld(this.livingEntity.level(), nbt.getIntOr("cs.phantomTagSource", 0));
+         this.phantomTagTime = nbt.getIntOr("cs.phantomTagTime", 0);
       }
 
       if (this.checkBoth(nbt, (byte)3, "cs.quasarImbueSource", "cs.quasarImbueTime")) {
-         this.quasarImbueSource = this.getLivingFromWorld(this.livingEntity.level(), nbt.getInt("cs.quasarImbueSource"));
-         this.quasarImbueTime = nbt.getInt("cs.quasarImbueTime");
+         this.quasarImbueSource = this.getLivingFromWorld(this.livingEntity.level(), nbt.getIntOr("cs.quasarImbueSource", 0));
+         this.quasarImbueTime = nbt.getIntOr("cs.quasarImbueTime", 0);
       }
    }
 }

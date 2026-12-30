@@ -56,7 +56,7 @@ public class AquafloraSlashFrenzyAttack extends AquafloraAttack {
 
    @Override
    public boolean getCondition() {
-      return this.getTagController().getBoolean("cs.checkPassiveIfBlooming") && !this.player.isCrouching();
+      return this.getTagController().getBooleanOr("cs.checkPassiveIfBlooming", false) && !this.player.isCrouching();
    }
 
    @Override
@@ -87,7 +87,7 @@ public class AquafloraSlashFrenzyAttack extends AquafloraAttack {
             .filter(filter)
             .map(LivingEntity.class::cast)
             .toList();
-         LivingEntity target = !entities.isEmpty() ? (LivingEntity)entities.get(this.level.random.nextInt(entities.size())) : null;
+         LivingEntity target = !entities.isEmpty() ? (LivingEntity)entities.get(this.level.getRandom().nextInt(entities.size())) : null;
          if (target == this.player || target == null) {
             this.player.displayClientMessage(Component.translatable("item.celestisynth.aquaflora.skill_3.notice"), true);
             this.player.playSound((SoundEvent)CSSoundEvents.BLING.get(), 0.25F, 1.5F);
@@ -96,8 +96,8 @@ public class AquafloraSlashFrenzyAttack extends AquafloraAttack {
             return;
          }
 
-         double offsetX = -4 + this.level.random.nextInt(8);
-         double offsetZ = -4 + this.level.random.nextInt(8);
+         double offsetX = -4 + this.level.getRandom().nextInt(8);
+         double offsetZ = -4 + this.level.getRandom().nextInt(8);
          if (this.level.isClientSide()) {
             double dx = target.getX() - (this.player.getX() + offsetX);
             double dz = target.getZ() - (this.player.getZ() + offsetZ);
@@ -124,8 +124,8 @@ public class AquafloraSlashFrenzyAttack extends AquafloraAttack {
    @Override
    public void stopUsing() {
       this.getTagController().putBoolean("cs.atkOngoing", false);
-      this.player.setXRot(this.getTagController().getFloat("cs.initViewAngle"));
-      this.setCameraAngle(this.player, this.getTagController().getInt("cs.initPerspective"));
+      this.player.setXRot(this.getTagController().getFloatOr("cs.initViewAngle", 0.0F));
+      this.setCameraAngle(this.player, this.getTagController().getIntOr("cs.initPerspective", 0));
       if (!this.level.isClientSide()) {
          ((ServerPlayer)this.player).connection.send(new ClientboundSetCameraPacket(this.player));
       } else {
@@ -136,7 +136,7 @@ public class AquafloraSlashFrenzyAttack extends AquafloraAttack {
    public static void createAquafloraFirework(ItemStack itemStack, Level level, Player player, double x, double y, double z) {
       DyeColor[] allowedColors = new DyeColor[]{DyeColor.PINK, DyeColor.MAGENTA, DyeColor.WHITE};
       IntList colors = new IntArrayList();
-      colors.add(allowedColors[level.random.nextInt(allowedColors.length)].getFireworkColor());
+      colors.add(allowedColors[level.getRandom().nextInt(allowedColors.length)].getFireworkColor());
       FireworkExplosion explosion = new FireworkExplosion(Shape.SMALL_BALL, colors, IntList.of(), false, false);
       level.createFireworks(x, y, z, 0.01, 0.01, 0.01, List.of(explosion));
    }

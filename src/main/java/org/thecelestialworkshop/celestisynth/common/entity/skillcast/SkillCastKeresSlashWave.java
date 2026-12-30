@@ -74,9 +74,9 @@ public class SkillCastKeresSlashWave extends EffectControllerEntity {
                KeresShadow shadow = new KeresShadow((EntityType<? extends ThrowableProjectile>)CSEntityTypes.KERES_SHADOW.get(), player, this.level());
                shadow.snapTo(player.getX(), shadow.getY() - 1.0, player.getZ());
                shadow.shootFromRotation(
-                  player, (float)(this.level().random.nextGaussian() * 180.0), -15.0F - (float)(this.level().random.nextDouble() * 75.0), 0.0F, 1.0F, 0.0F
+                  player, (float)(this.level().getRandom().nextGaussian() * 180.0), -15.0F - (float)(this.level().getRandom().nextDouble() * 75.0), 0.0F, 1.0F, 0.0F
                );
-               shadow.setDeltaMovement(this.level().random.nextGaussian() * 0.25, 0.4, this.level().random.nextGaussian() * 0.25);
+               shadow.setDeltaMovement(this.level().getRandom().nextGaussian() * 0.25, 0.4, this.level().getRandom().nextGaussian() * 0.25);
                shadow.damage = this.damage * 2.0F;
                this.level().addFreshEntity(shadow);
             }
