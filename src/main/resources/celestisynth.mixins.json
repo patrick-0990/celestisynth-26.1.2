@@ -1,0 +1,32 @@
+{
+  "required": true,
+  "package": "org.thecelestialworkshop.celestisynth.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AbstractArrowMixin",
+    "AnvilMenuMixin",
+    "BowItemMixin",
+    "EntityMixin",
+    "InventoryMixin",
+    "ItemMixin",
+    "LivingEntityInvoker",
+    "LivingEntityMixin",
+    "PlayerMixin",
+    "RecipeManagerAccessor",
+    "ServerPlayerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "client": [
+    "RarityMixin",
+    "CreativeModeInventoryScreenMixin",
+    "EntityRenderDispatcherMixin",
+    "EntityRendererMixin",
+    "InventoryScreenMixin",
+    "ItemInHandLayerMixin",
+    "LivingEntityRendererMixin",
+    "MinecraftMixin",
+    "RenderLayerMixin"
+  ]
+}
