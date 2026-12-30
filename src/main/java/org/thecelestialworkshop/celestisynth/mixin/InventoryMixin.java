@@ -7,6 +7,7 @@ import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -27,10 +28,11 @@ public abstract class InventoryMixin {
    }
 
    @Shadow
-   public abstract ItemStack getSelected();
+   public abstract ItemStack getSelectedItem();
 
-   @Inject(method = "setPickedItem", at = @At("HEAD"), cancellable = true)
-   public void celestisynth$setPickedItem(ItemStack stack, CallbackInfo ci) {
+   // Was setPickedItem: creative pick block now calls addAndPickItem on the server.
+   @Inject(method = "addAndPickItem", at = @At("HEAD"), cancellable = true)
+   public void celestisynth$addAndPickItem(ItemStack stack, CallbackInfo ci) {
       this.cancelCI(ci);
    }
 
@@ -42,21 +44,20 @@ public abstract class InventoryMixin {
       }
    }
 
-   @Inject(method = "swapPaint", at = @At("HEAD"), cancellable = true)
-   public void celestisynth$swapPaint(double slot, CallbackInfo ci) {
-      this.cancelCI(ci);
-      if (!ci.isCancelled()) {
-         AnimationManager.playAnimation(this.player.level(), (PlayerAnimationContainer)CSPlayerAnimations.CLEAR.get());
+   private void cancelCI(CallbackInfo ci) {
+      if (celestisynth$isMidSkill(this.getSelectedItem())) {
+         ci.cancel();
       }
    }
 
-   private void cancelCI(CallbackInfo ci) {
-      ItemStack selected = this.getSelected();
+   /** True while the weapon in hand is playing a skill animation. */
+   @Unique
+   private static boolean celestisynth$isMidSkill(ItemStack selected) {
       if (selected.getItem() instanceof CSWeapon) {
          CompoundTag controllerTag = StackTagUtil.elementOrNull(selected, "csController");
-         if (controllerTag != null && controllerTag.getBooleanOr("cs.hasAnimationBegun", false)) {
-            ci.cancel();
-         }
+         return controllerTag != null && controllerTag.getBooleanOr("cs.hasAnimationBegun", false);
       }
+
+      return false;
    }
 }

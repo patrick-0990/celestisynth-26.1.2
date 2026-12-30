@@ -48,6 +48,7 @@ import org.thecelestialworkshop.celestisynth.client.renderers.entity.projectile.
 import org.thecelestialworkshop.celestisynth.client.renderers.entity.projectile.RainfallLaserRenderer;
 import org.thecelestialworkshop.celestisynth.client.renderers.entity.projectile.RainfallTurretRenderer;
 import org.thecelestialworkshop.celestisynth.client.renderers.entity.projectile.SolarisBombRenderer;
+import org.thecelestialworkshop.celestisynth.client.renderers.entity.state.CSRenderData;
 import org.thecelestialworkshop.celestisynth.client.renderers.misc.CSEffectEntityRenderer;
 import org.thecelestialworkshop.celestisynth.client.renderers.misc.NullRenderer;
 import org.thecelestialworkshop.celestisynth.client.renderers.misc.tooltips.AbilityComponent.Data;
@@ -135,7 +136,7 @@ public class CSClientSetupEvents {
    @SubscribeEvent
    public static void onRegisterRenderStateModifiers(RegisterRenderStateModifiersEvent event) {
       CSWeaponArmPoses.onRegisterRenderStateModifiers(event);
-      CSClientMiscEvents.onRegisterRenderStateModifiers(event);
+      CSRenderData.onRegisterRenderStateModifiers(event);
    }
 
    @SubscribeEvent

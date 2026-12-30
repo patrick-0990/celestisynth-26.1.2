@@ -1,43 +1,40 @@
 package org.thecelestialworkshop.celestisynth.mixin;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
-import java.util.List;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.item.ArrowItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ProjectileWeaponItem;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.At.Shift;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.thecelestialworkshop.celestisynth.common.item.weapons.RainfallSerenityItem;
 
 @Mixin(ProjectileWeaponItem.class)
 public class BowItemMixin {
-   @Inject(
+   /**
+    * Runs right after each arrow is spawned. Since 1.21.2 shoot spawns through Projectile#spawnProjectile instead of
+    * keeping the projectile in a local, so the spawned arrow is taken from that call's return value.
+    */
+   @ModifyExpressionValue(
       method = "shoot",
-      at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerLevel;addFreshEntity(Lnet/minecraft/world/entity/Entity;)Z", shift = Shift.AFTER)
+      at = @At(
+         value = "INVOKE",
+         target = "Lnet/minecraft/world/entity/projectile/Projectile;spawnProjectile(Lnet/minecraft/world/entity/projectile/Projectile;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/item/ItemStack;Ljava/util/function/Consumer;)Lnet/minecraft/world/entity/projectile/Projectile;"
+      )
    )
-   public void celestisynth$shootExtraRainfallArrows(
-      ServerLevel level,
-      LivingEntity shooter,
-      InteractionHand hand,
-      ItemStack weapon,
-      List<ItemStack> projectileItems,
-      float velocity,
-      float inaccuracy,
-      boolean isCrit,
-      LivingEntity target,
-      CallbackInfo ci,
-      @Local(ordinal = 1) ItemStack ammo,
-      @Local Projectile projectile
+   private Projectile celestisynth$shootExtraRainfallArrows(
+      Projectile projectile,
+      @Local(argsOnly = true) ServerLevel level,
+      @Local(argsOnly = true, ordinal = 0) LivingEntity shooter,
+      @Local(argsOnly = true) ItemStack weapon,
+      @Local(argsOnly = true, ordinal = 0) float velocity,
+      @Local(ordinal = 1) ItemStack ammo
    ) {
       if (weapon.getItem() instanceof RainfallSerenityItem rs) {
          if (shooter instanceof Player player) {
@@ -47,5 +44,7 @@ public class BowItemMixin {
             }
          }
       }
+
+      return projectile;
    }
 }

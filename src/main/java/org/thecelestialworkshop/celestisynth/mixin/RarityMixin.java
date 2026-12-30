@@ -17,8 +17,8 @@ public class RarityMixin {
    public void getStyleModifier(CallbackInfoReturnable<UnaryOperator<Style>> cir) {
       if (Minecraft.getInstance().player != null) {
          int tickCount = Minecraft.getInstance().player.tickCount;
-         if (this == CSRarityTypes.celestial()) {
-            cir.setReturnValue((UnaryOperator)style -> ExtraUtil.getCelestialStyle(style, tickCount));
+         if ((Object)this == CSRarityTypes.celestial()) {
+            cir.setReturnValue(style -> ExtraUtil.getCelestialStyle(style, tickCount));
          }
       }
    }

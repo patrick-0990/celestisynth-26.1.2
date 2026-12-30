@@ -12,7 +12,6 @@
     "LivingEntityInvoker",
     "LivingEntityMixin",
     "PlayerMixin",
-    "RecipeManagerAccessor",
     "ServerPlayerMixin"
   ],
   "injectors": {
@@ -20,13 +19,11 @@
   },
   "client": [
     "RarityMixin",
-    "CreativeModeInventoryScreenMixin",
-    "EntityRenderDispatcherMixin",
+    "EntityHitboxDebugRendererMixin",
     "EntityRendererMixin",
-    "InventoryScreenMixin",
-    "ItemInHandLayerMixin",
     "LivingEntityRendererMixin",
     "MinecraftMixin",
+    "MouseHandlerMixin",
     "RenderLayerMixin"
   ]
 }

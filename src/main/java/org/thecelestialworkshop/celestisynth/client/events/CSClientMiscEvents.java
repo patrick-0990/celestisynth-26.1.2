@@ -9,15 +9,13 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.RenderGuiEvent.Post;
 import net.neoforged.neoforge.client.event.RenderLivingEvent.Pre;
 import net.neoforged.neoforge.client.event.RenderTooltipEvent.Texture;
-import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent;
-import net.minecraft.client.renderer.entity.EntityRenderer;
-import net.minecraft.client.renderer.entity.LivingEntityRenderer;
-import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
-import net.minecraft.util.context.ContextKey;
-import net.minecraft.world.entity.LivingEntity;
-import org.thecelestialworkshop.celestisynth.Celestisynth;
+import org.thecelestialworkshop.celestisynth.client.renderers.entity.state.CSRenderData;
 import net.neoforged.neoforge.client.event.RenderTooltipEvent.GatherComponents;
 import net.neoforged.neoforge.client.event.ScreenEvent.Opening;
+import net.neoforged.neoforge.client.event.ScreenEvent;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.neoforged.neoforge.client.event.ViewportEvent.ComputeCameraAngles;
 import net.neoforged.neoforge.client.event.ViewportEvent.ComputeFov;
 import org.thecelestialworkshop.celestisynth.api.item.CSWeapon;
@@ -67,24 +65,9 @@ public class CSClientMiscEvents {
       return data != null && data.getBooleanOr("cs.hasAnimationBegun", false);
    }
 
-   /** Set on living render states: the render event no longer carries the entity, only its state. */
-   public static final ContextKey<Boolean> TRUE_INVISIBLE = new ContextKey<>(Celestisynth.prefix("true_invisible"));
-
-   @SuppressWarnings("unchecked")
-   public static void onRegisterRenderStateModifiers(RegisterRenderStateModifiersEvent event) {
-      Class<? extends EntityRenderer<? extends LivingEntity, ? extends LivingEntityRenderState>> renderer =
-         (Class<? extends EntityRenderer<? extends LivingEntity, ? extends LivingEntityRenderState>>)(Class<?>)LivingEntityRenderer.class;
-      event.<LivingEntity, LivingEntityRenderState>registerEntityModifier(
-         renderer,
-         (entity, state) -> state.setRenderData(
-            TRUE_INVISIBLE, CSEntityCapabilityProvider.get(entity).map(data -> data.getTrueInvisibility() > 0).orElse(false)
-         )
-      );
-   }
-
    @SubscribeEvent
    public static void onLivingRender(Pre<?, ?, ?> event) {
-      if (Boolean.TRUE.equals(event.getRenderState().getRenderData(TRUE_INVISIBLE))) {
+      if (CSRenderData.has(event.getRenderState(), CSRenderData.TRUE_INVISIBLE)) {
          event.setCanceled(true);
       }
    }
@@ -139,6 +122,26 @@ public class CSClientMiscEvents {
    @SubscribeEvent
    public static void onToolTipComponent(GatherComponents event) {
       CSTooltipRenderer.manageCelestialTooltips(event);
+   }
+
+   /** Scrolling a celestial weapon tooltip, formerly mixins overriding mouseScrolled in both inventory screens. */
+   @SubscribeEvent
+   public static void onScreenScroll(ScreenEvent.MouseScrolled.Pre event) {
+      if (showsCelestialTooltips(event.getScreen()) && Minecraft.getInstance().player != null) {
+         CSTooltipRenderer.manageTooltipScrolling(event.getScrollDeltaY());
+      }
+   }
+
+   /** Shift or Ctrl switches the tooltip between passives and skills, formerly keyPressed mixins. */
+   @SubscribeEvent
+   public static void onScreenKeyPressed(ScreenEvent.KeyPressed.Pre event) {
+      if (showsCelestialTooltips(event.getScreen()) && Minecraft.getInstance().player != null) {
+         CSTooltipRenderer.manageKeyPress(event.getKeyCode());
+      }
+   }
+
+   private static boolean showsCelestialTooltips(Screen screen) {
+      return screen instanceof InventoryScreen || screen instanceof CreativeModeInventoryScreen;
    }
 
    private static void checkAndSetAngle(ComputeCameraAngles event, ItemStack itemStack) {

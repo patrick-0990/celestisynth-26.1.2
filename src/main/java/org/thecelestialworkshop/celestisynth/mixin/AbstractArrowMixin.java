@@ -26,8 +26,10 @@ public abstract class AbstractArrowMixin extends Projectile {
       at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/projectile/AbstractArrow;setDeltaMovement(Lnet/minecraft/world/phys/Vec3;)V")
    )
    protected void onHitEntity(AbstractArrow instance, Vec3 vec3) {
-      if (this.getClass().isAssignableFrom(RainfallArrow.class)) {
-         vec3 = instance.getDeltaMovement();
+      // Only Rainfall arrows keep their speed. 1.21.1 dropped this call for every arrow, so vanilla arrows bounced back
+      // off an entity without slowing down; they are slowed again here.
+      if (!this.getClass().isAssignableFrom(RainfallArrow.class)) {
+         instance.setDeltaMovement(vec3);
       }
    }
 }

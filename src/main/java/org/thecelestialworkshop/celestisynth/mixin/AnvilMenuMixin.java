@@ -16,7 +16,7 @@ import org.thecelestialworkshop.celestisynth.common.registry.CSItems;
 public abstract class AnvilMenuMixin {
    @Inject(method = "createResult", at = @At("RETURN"))
    private void keepLunarArmorName(CallbackInfo ci) {
-      AnvilMenu menu = (AnvilMenu)this;
+      AnvilMenu menu = (AnvilMenu)(Object)this;
       ItemStack armor = menu.getSlot(0).getItem();
       if (armor.is((Item)CSItems.LUNAR_STONE_LEGGINGS.get()) || armor.is((Item)CSItems.LUNAR_STONE_BOOTS.get())) {
          ItemStack book = menu.getSlot(1).getItem();

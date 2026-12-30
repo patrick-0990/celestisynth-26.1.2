@@ -40,6 +40,6 @@ public abstract class EntityMixin implements Nameable, EntityAccess, CommandSour
 
    @Unique
    public Entity celestisynth$thisEntity() {
-      return (Entity)this;
+      return (Entity)(Object)this;
    }
 }

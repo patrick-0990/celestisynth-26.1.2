@@ -1,5 +1,6 @@
 package org.thecelestialworkshop.celestisynth.mixin;
 
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -31,12 +32,12 @@ public abstract class LivingEntityMixin extends Entity {
       }
    }
 
-   @Inject(method = "hurt", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;knockback(DDD)V", shift = Shift.BEFORE))
-   private void capture(DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {
+   @Inject(method = "hurtServer", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;knockback(DDD)V", shift = Shift.BEFORE))
+   private void capture(ServerLevel level, DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {
       this.celestisynth$source = source;
    }
 
-   @ModifyArg(method = "hurt", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;knockback(DDD)V"), index = 0)
+   @ModifyArg(method = "hurtServer", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;knockback(DDD)V"), index = 0)
    private double modifyApplyKnockbackArgs(double pStrength) {
       return !this.celestisynth$source.is(CSDamageTypes.BASIC_PLAYER_ATTACK_NOKB) && !this.celestisynth$source.is(CSDamageTypes.RAPID_PLAYER_ATTACK_NOKB)
          ? pStrength

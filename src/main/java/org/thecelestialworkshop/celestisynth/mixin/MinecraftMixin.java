@@ -7,7 +7,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.At.Shift;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.thecelestialworkshop.celestisynth.client.events.CSClientMiscEvents;
 
@@ -23,12 +22,12 @@ public class MinecraftMixin {
 
    @Inject(
       method = "handleKeybinds",
-      at = @At(value = "FIELD", target = "Lnet/minecraft/world/entity/player/Inventory;selected:I", shift = Shift.BEFORE),
+      at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Inventory;setSelectedSlot(I)V"),
       cancellable = true
    )
    private void celestisynth$handleKeybinds(CallbackInfo info) {
       if (!this.player.isDeadOrDying()) {
-         if (CSClientMiscEvents.isMidSkill(this.player.getInventory().getSelected())) {
+         if (CSClientMiscEvents.isMidSkill(this.player.getInventory().getSelectedItem())) {
             info.cancel();
          }
       }
