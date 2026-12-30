@@ -23,7 +23,7 @@ public abstract class AbstractArrowMixin extends Projectile {
 
    @Redirect(
       method = "onHitEntity",
-      at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/projectile/AbstractArrow;setDeltaMovement(Lnet/minecraft/world/phys/Vec3;)V")
+      at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/projectile/arrow/AbstractArrow;setDeltaMovement(Lnet/minecraft/world/phys/Vec3;)V")
    )
    protected void onHitEntity(AbstractArrow instance, Vec3 vec3) {
       // Only Rainfall arrows keep their speed. 1.21.1 dropped this call for every arrow, so vanilla arrows bounced back

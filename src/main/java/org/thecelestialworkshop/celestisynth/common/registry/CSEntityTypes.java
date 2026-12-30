@@ -49,18 +49,18 @@ public class CSEntityTypes {
    );
    public static final DeferredHolder<EntityType<?>, EntityType<CSEffectEntity>> CS_EFFECT = ENTITY_TYPES.register(
       "cs_effect",
-      () -> Builder.<CSEffectEntity>of(CSEffectEntity::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(64).build(key("cs_effect"))
+      () -> Builder.<CSEffectEntity>of(CSEffectEntity::new, MobCategory.MISC).noLootTable().sized(0.5F, 0.5F).clientTrackingRange(64).build(key("cs_effect"))
    );
    public static final DeferredHolder<EntityType<?>, EntityType<SkillCastCrescentiaRanged>> CRESCENTIA_RANGED = ENTITY_TYPES.register(
       "crescentia_ranged",
-      () -> Builder.<SkillCastCrescentiaRanged>of(SkillCastCrescentiaRanged::new, MobCategory.MISC)
+      () -> Builder.<SkillCastCrescentiaRanged>of(SkillCastCrescentiaRanged::new, MobCategory.MISC).noLootTable()
          .sized(0.5F, 0.5F)
          .clientTrackingRange(16)
          .build(key("crescentia_ranged"))
    );
    public static final DeferredHolder<EntityType<?>, EntityType<SkillCastBreezebreakerTornado>> BREEZEBREAKER_TORNADO = ENTITY_TYPES.register(
       "breezebreaker_tornado",
-      () -> Builder.<SkillCastBreezebreakerTornado>of(SkillCastBreezebreakerTornado::new, MobCategory.MISC)
+      () -> Builder.<SkillCastBreezebreakerTornado>of(SkillCastBreezebreakerTornado::new, MobCategory.MISC).noLootTable()
          .sized(0.5F, 0.5F)
          .clientTrackingRange(16)
          .build(key("breezebreaker_tornado"))
@@ -86,7 +86,7 @@ public class CSEntityTypes {
    );
    public static final DeferredHolder<EntityType<?>, EntityType<RainfallTurret>> RAINFALL_TURRET = ENTITY_TYPES.register(
       "rainfall_turret",
-      () -> Builder.<RainfallTurret>of(RainfallTurret::new, MobCategory.MISC)
+      () -> Builder.<RainfallTurret>of(RainfallTurret::new, MobCategory.MISC).noLootTable()
          .sized(0.8F, 1.2F)
          .clientTrackingRange(64)
          .build(key("rainfall_turret"))
@@ -97,7 +97,7 @@ public class CSEntityTypes {
    );
    public static final DeferredHolder<EntityType<?>, EntityType<RainfallArrow>> RAINFALL_ARROW = ENTITY_TYPES.register(
       "rainfall_arrow",
-      () -> Builder.<RainfallArrow>of(RainfallArrow::new, MobCategory.MISC)
+      () -> Builder.<RainfallArrow>of(RainfallArrow::new, MobCategory.MISC).noLootTable()
          .sized(1.0F, 1.0F)
          .clientTrackingRange(32)
          .updateInterval(20)
@@ -105,7 +105,7 @@ public class CSEntityTypes {
    );
    public static final DeferredHolder<EntityType<?>, EntityType<FrostboundShard>> FROSTBOUND_SHARD = ENTITY_TYPES.register(
       "frostbound_shard",
-      () -> Builder.<FrostboundShard>of(FrostboundShard::new, MobCategory.MISC)
+      () -> Builder.<FrostboundShard>of(FrostboundShard::new, MobCategory.MISC).noLootTable()
          .sized(3.0F, 3.0F)
          .clientTrackingRange(32)
          .updateInterval(20)
@@ -113,7 +113,7 @@ public class CSEntityTypes {
    );
    public static final DeferredHolder<EntityType<?>, EntityType<SolarisBomb>> SOLARIS_BOMB = ENTITY_TYPES.register(
       "solaris_bomb",
-      () -> Builder.<SolarisBomb>of(SolarisBomb::new, MobCategory.MISC)
+      () -> Builder.<SolarisBomb>of(SolarisBomb::new, MobCategory.MISC).noLootTable()
          .sized(1.0F, 1.0F)
          .clientTrackingRange(32)
          .updateInterval(20)
@@ -121,7 +121,7 @@ public class CSEntityTypes {
    );
    public static final DeferredHolder<EntityType<?>, EntityType<CrescentiaDragon>> CRESCENTIA_DRAGON = ENTITY_TYPES.register(
       "crescentia_dragon",
-      () -> Builder.<CrescentiaDragon>of(CrescentiaDragon::new, MobCategory.MISC)
+      () -> Builder.<CrescentiaDragon>of(CrescentiaDragon::new, MobCategory.MISC).noLootTable()
          .sized(1.5F, 1.5F)
          .clientTrackingRange(64)
          .updateInterval(20)
@@ -129,7 +129,7 @@ public class CSEntityTypes {
    );
    public static final DeferredHolder<EntityType<?>, EntityType<KeresShadow>> KERES_SHADOW = ENTITY_TYPES.register(
       "keres_shadow",
-      () -> Builder.<KeresShadow>of(KeresShadow::new, MobCategory.MISC)
+      () -> Builder.<KeresShadow>of(KeresShadow::new, MobCategory.MISC).noLootTable()
          .sized(1.5F, 1.5F)
          .clientTrackingRange(64)
          .updateInterval(20)
@@ -137,7 +137,7 @@ public class CSEntityTypes {
    );
    public static final DeferredHolder<EntityType<?>, EntityType<KeresRend>> KERES_REND = ENTITY_TYPES.register(
       "keres_rend",
-      () -> Builder.<KeresRend>of(KeresRend::new, MobCategory.MISC)
+      () -> Builder.<KeresRend>of(KeresRend::new, MobCategory.MISC).noLootTable()
          .sized(2.5F, 10.0F)
          .clientTrackingRange(64)
          .updateInterval(20)
@@ -145,7 +145,7 @@ public class CSEntityTypes {
    );
    public static final DeferredHolder<EntityType<?>, EntityType<KeresSlash>> KERES_SLASH = ENTITY_TYPES.register(
       "keres_slash",
-      () -> Builder.<KeresSlash>of(KeresSlash::new, MobCategory.MISC)
+      () -> Builder.<KeresSlash>of(KeresSlash::new, MobCategory.MISC).noLootTable()
          .sized(2.5F, 2.5F)
          .clientTrackingRange(64)
          .updateInterval(20)
@@ -158,7 +158,7 @@ public class CSEntityTypes {
 
    public static <T extends Entity> DeferredHolder<EntityType<?>, EntityType<T>> createBasicEntity(String id, EntityFactory<T> factory) {
       return ENTITY_TYPES.register(
-         id, () -> Builder.of(factory, MobCategory.MISC).sized(0.2F, 0.2F).clientTrackingRange(16).build(key(id))
+         id, () -> Builder.of(factory, MobCategory.MISC).noLootTable().sized(0.2F, 0.2F).clientTrackingRange(16).build(key(id))
       );
    }
 }
