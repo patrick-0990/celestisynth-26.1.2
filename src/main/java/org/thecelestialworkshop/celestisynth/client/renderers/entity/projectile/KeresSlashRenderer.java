@@ -1,64 +1,62 @@
 package org.thecelestialworkshop.celestisynth.client.renderers.entity.projectile;
 
+import com.geckolib.constant.dataticket.DataTicket;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
+import net.minecraft.client.renderer.entity.state.EntityRenderState;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 import org.thecelestialworkshop.celestisynth.client.models.entity.projectile.SimpleGeoModel;
 import org.thecelestialworkshop.celestisynth.common.entity.projectile.KeresSlash;
 import org.thecelestialworkshop.celestisynth.manager.CSConfigManager;
-import com.geckolib.cache.model.BakedGeoModel;
-import com.geckolib.renderer.GeoEntityRenderer;
-import com.geckolib.util.Color;
+import org.thecelestialworkshop.celestisynth.util.Color;
 
-public class KeresSlashRenderer extends GeoEntityRenderer<KeresSlash> {
+public class KeresSlashRenderer extends SilencedRotationProjectileRenderer<KeresSlash> {
+   private static final DataTicket<Float> ROLL = DataTicket.create("celestisynth:keres_slash_roll", Float.class);
+
    public KeresSlashRenderer(Context renderManager) {
-      super(renderManager, new SimpleGeoModel("keres_slash", "projectile/"));
+      super(renderManager, new SimpleGeoModel<>("keres_slash", "projectile/"));
    }
 
-   public RenderType getRenderType(KeresSlash animatable, Identifier texture, @Nullable MultiBufferSource bufferSource, float partialTick) {
-      return RenderType.entityTranslucent(texture);
+   @Override
+   public @Nullable RenderType getRenderType(EntityRenderState renderState, Identifier texture) {
+      return RenderTypes.entityTranslucent(texture);
    }
 
+   @Override
    protected int getBlockLightLevel(KeresSlash pEntity, BlockPos pPos) {
       return 15;
    }
 
+   @Override
    protected int getSkyLightLevel(KeresSlash pEntity, BlockPos pPos) {
       return 15;
    }
 
-   public Color getRenderColor(KeresSlash animatable, float partialTick, int packedLight) {
-      return Color.ofRGBA(1.0F, 1.0F, 1.0F, ((Double)CSConfigManager.CLIENT.keresOpacity.get()).floatValue());
+   @Override
+   public int getRenderColor(KeresSlash animatable, @Nullable Void relatedObject, float partialTick) {
+      return Color.ofRGBA(1.0F, 1.0F, 1.0F, ((Double)CSConfigManager.CLIENT.keresOpacity.get()).floatValue()).argbInt();
    }
 
-   public void renderFinal(
-      PoseStack poseStack,
-      KeresSlash animatable,
-      BakedGeoModel model,
-      MultiBufferSource bufferSource,
-      VertexConsumer buffer,
-      float partialTick,
-      int packedLight,
-      int packedOverlay,
-      int colour
-   ) {
-      super.renderFinal(poseStack, animatable, model, bufferSource, buffer, partialTick, packedLight, packedOverlay, colour);
+   @Override
+   public void addRenderData(KeresSlash animatable, @Nullable Void relatedObject, EntityRenderState renderState, float partialTick) {
+      renderState.addGeckolibData(ROLL, (float)animatable.getRoll());
    }
 
-   public void render(KeresSlash entity, float entityYaw, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight) {
+   @Override
+   public void submit(EntityRenderState renderState, PoseStack poseStack, SubmitNodeCollector renderTasks, CameraRenderState cameraState) {
       poseStack.pushPose();
       poseStack.translate(0.0, 1.25, 0.0);
-      poseStack.mulPose(Axis.YP.rotationDegrees(Mth.lerp(partialTick, entity.yRotO, entity.getYRot()) - 180.0F));
-      poseStack.mulPose(Axis.XP.rotationDegrees(Mth.lerp(partialTick, entity.xRotO, entity.getXRot())));
-      poseStack.mulPose(Axis.ZP.rotationDegrees(entity.getRoll()));
-      super.render(entity, entityYaw, partialTick, poseStack, bufferSource, packedLight);
+      poseStack.mulPose(Axis.YP.rotationDegrees(yaw(renderState) - 180.0F));
+      poseStack.mulPose(Axis.XP.rotationDegrees(pitch(renderState)));
+      poseStack.mulPose(Axis.ZP.rotationDegrees(renderState.getOrDefaultGeckolibData(ROLL, 0.0F)));
+      super.submit(renderState, poseStack, renderTasks, cameraState);
       poseStack.popPose();
    }
 }

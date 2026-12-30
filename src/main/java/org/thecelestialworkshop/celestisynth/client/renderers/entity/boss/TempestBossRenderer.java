@@ -1,50 +1,31 @@
 package org.thecelestialworkshop.celestisynth.client.renderers.entity.boss;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.rendertype.RenderType;
+import com.geckolib.renderer.GeoEntityRenderer;
+import com.geckolib.renderer.base.RenderPassInfo;
+import com.geckolib.renderer.layer.GeoRenderLayer;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.resources.Identifier;
 import org.thecelestialworkshop.celestisynth.Celestisynth;
 import org.thecelestialworkshop.celestisynth.client.models.entity.boss.TempestBossModel;
+import org.thecelestialworkshop.celestisynth.client.renderers.entity.layer.GeoLayerSubmit;
 import org.thecelestialworkshop.celestisynth.common.entity.tempestboss_scrapped.TempestBoss;
-import com.geckolib.cache.model.GeoBone;
-import com.geckolib.renderer.GeoEntityRenderer;
 
-public class TempestBossRenderer extends GeoEntityRenderer<TempestBoss> {
+public class TempestBossRenderer extends GeoEntityRenderer<TempestBoss, LivingEntityRenderState> {
    public static final Identifier GLOW_LAYER = Celestisynth.prefix("textures/entity/tempestboss/tempest_glow.png");
 
    public TempestBossRenderer(Context renderManager) {
       super(renderManager, new TempestBossModel());
-   }
-
-   public void renderRecursively(
-      PoseStack poseStack,
-      TempestBoss animatable,
-      GeoBone bone,
-      RenderType renderType,
-      MultiBufferSource bufferSource,
-      VertexConsumer buffer,
-      boolean isReRender,
-      float partialTick,
-      int packedLight,
-      int packedOverlay,
-      int colour
-   ) {
-      super.renderRecursively(poseStack, animatable, bone, renderType, bufferSource, buffer, isReRender, partialTick, packedLight, packedOverlay, colour);
-      super.renderRecursively(
-         poseStack,
-         animatable,
-         bone,
-         renderType,
-         bufferSource,
-         bufferSource.getBuffer(RenderType.eyes(GLOW_LAYER)),
-         isReRender,
-         partialTick,
-         packedLight,
-         packedOverlay,
-         colour
-      );
+      // 1.21.1 drew the glow texture per bone in renderRecursively; a layer draws it over the whole model.
+      this.withRenderLayer(new GeoRenderLayer<>(this) {
+         @Override
+         public void submitRenderTask(RenderPassInfo<LivingEntityRenderState> renderPassInfo, SubmitNodeCollector renderTasks) {
+            if (renderPassInfo.willRender()) {
+               GeoLayerSubmit.resubmit(this.renderer, renderPassInfo, renderTasks, 1, RenderTypes.eyes(GLOW_LAYER), null, null, null);
+            }
+         }
+      });
    }
 }

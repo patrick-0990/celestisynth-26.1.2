@@ -1,8 +1,8 @@
 package org.thecelestialworkshop.celestisynth.client.models.entity.projectile;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.model.EntityModel;
+import net.minecraft.client.model.Model;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.util.Unit;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -11,14 +11,15 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
-import net.minecraft.world.entity.Entity;
 import org.thecelestialworkshop.celestisynth.Celestisynth;
 
-public class SolarisBombModel<T extends Entity> extends EntityModel<T> {
+// Entity models take a render state since 1.21.2; these static meshes need none, so they are Model<Unit>.
+public class SolarisBombModel extends Model<Unit> {
    public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(Celestisynth.prefix("solaris_bomb_model"), "main");
    private final ModelPart bomb;
 
    public SolarisBombModel(ModelPart root) {
+      super(root, RenderTypes::entityTranslucent);
       this.bomb = root.getChild("bomb");
    }
 
@@ -229,12 +230,5 @@ public class SolarisBombModel<T extends Entity> extends EntityModel<T> {
          PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 1.5708F, 0.7854F, 0.0F)
       );
       return LayerDefinition.create(meshdefinition, 32, 32);
-   }
-
-   public void setupAnim(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-   }
-
-   public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int colour) {
-      this.bomb.render(poseStack, vertexConsumer, packedLight, packedOverlay, colour);
    }
 }

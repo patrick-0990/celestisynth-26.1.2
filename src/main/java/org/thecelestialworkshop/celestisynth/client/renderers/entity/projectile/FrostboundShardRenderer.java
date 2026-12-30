@@ -1,41 +1,52 @@
 package org.thecelestialworkshop.celestisynth.client.renderers.entity.projectile;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
-import org.jetbrains.annotations.NotNull;
+import net.minecraft.util.Unit;
 import org.thecelestialworkshop.celestisynth.Celestisynth;
 import org.thecelestialworkshop.celestisynth.client.models.entity.projectile.FrostboundShardModel;
+import org.thecelestialworkshop.celestisynth.client.renderers.entity.state.CSProjectileRenderState;
 import org.thecelestialworkshop.celestisynth.common.entity.projectile.FrostboundShard;
 
-public class FrostboundShardRenderer extends EntityRenderer<FrostboundShard> {
-   private final FrostboundShardModel<FrostboundShard> model;
+public class FrostboundShardRenderer extends EntityRenderer<FrostboundShard, CSProjectileRenderState> {
+   private static final Identifier TEXTURE = Celestisynth.prefix("textures/entity/projectile/frostbound_shard.png");
+   private final FrostboundShardModel model;
 
    public FrostboundShardRenderer(Context pContext) {
       super(pContext);
       this.model = new FrostboundShardModel(pContext.bakeLayer(FrostboundShardModel.LAYER_LOCATION));
    }
 
-   public void render(FrostboundShard entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int light) {
-      poseStack.pushPose();
-      poseStack.translate(0.0F, 1.0F, 0.0F);
-      poseStack.mulPose(Axis.YP.rotationDegrees(Mth.lerp(partialTicks, entity.yRotO, entity.getYRot()) - 90.0F));
-      poseStack.mulPose(Axis.ZP.rotationDegrees(Mth.lerp(partialTicks, entity.xRotO, entity.getXRot()) + 90.0F));
-      VertexConsumer VertexConsumer = buffer.getBuffer(RenderType.entityTranslucent(this.getTextureLocation(entity)));
-      this.model.renderToBuffer(poseStack, VertexConsumer, light, OverlayTexture.NO_OVERLAY, -1);
-      poseStack.popPose();
-      super.render(entity, entityYaw, partialTicks, poseStack, buffer, light);
+   @Override
+   public CSProjectileRenderState createRenderState() {
+      return new CSProjectileRenderState();
    }
 
-   @NotNull
-   public Identifier getTextureLocation(@NotNull FrostboundShard pEntity) {
-      return Celestisynth.prefix("textures/entity/projectile/frostbound_shard.png");
+   @Override
+   public void extractRenderState(FrostboundShard entity, CSProjectileRenderState state, float partialTicks) {
+      super.extractRenderState(entity, state, partialTicks);
+      state.yRot = Mth.lerp(partialTicks, entity.yRotO, entity.getYRot());
+      state.xRot = Mth.lerp(partialTicks, entity.xRotO, entity.getXRot());
+   }
+
+   @Override
+   public void submit(CSProjectileRenderState state, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState camera) {
+      poseStack.pushPose();
+      poseStack.translate(0.0F, 1.0F, 0.0F);
+      poseStack.mulPose(Axis.YP.rotationDegrees(state.yRot - 90.0F));
+      poseStack.mulPose(Axis.ZP.rotationDegrees(state.xRot + 90.0F));
+      submitNodeCollector.submitModel(
+         this.model, Unit.INSTANCE, poseStack, RenderTypes.entityTranslucent(TEXTURE), state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor, null
+      );
+      poseStack.popPose();
+      super.submit(state, poseStack, submitNodeCollector, camera);
    }
 }

@@ -1,58 +1,51 @@
 package org.thecelestialworkshop.celestisynth.client.renderers.entity.layer;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.world.entity.LivingEntity;
-import org.thecelestialworkshop.celestisynth.common.capabilities.CSEntityCapabilityProvider;
 import com.geckolib.animatable.GeoAnimatable;
-import com.geckolib.cache.model.BakedGeoModel;
+import com.geckolib.constant.dataticket.DataTicket;
+import com.geckolib.renderer.base.GeoRenderState;
 import com.geckolib.renderer.base.GeoRenderer;
+import com.geckolib.renderer.base.RenderPassInfo;
 import com.geckolib.renderer.layer.GeoRenderLayer;
-import com.geckolib.util.Color;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.entity.state.EntityRenderState;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import org.jspecify.annotations.Nullable;
+import org.thecelestialworkshop.celestisynth.common.capabilities.CSEntityCapabilityProvider;
+import org.thecelestialworkshop.celestisynth.util.Color;
 
-public class FrostboundGeoLayer<T extends GeoAnimatable> extends GeoRenderLayer<T> {
-   public FrostboundGeoLayer(GeoRenderer<T> entityRendererIn) {
-      super(entityRendererIn);
+/**
+ * Tints GeckoLib entities blue while they are Frostbound. Added to every GeckoLib entity renderer through
+ * {@code CompileEntityRenderLayersEvent}.
+ */
+public class FrostboundGeoLayer<T extends Entity & GeoAnimatable, R extends EntityRenderState & GeoRenderState> extends GeoRenderLayer<T, Void, R> {
+   private static final DataTicket<Boolean> FROSTBOUND = DataTicket.create("celestisynth:frostbound", Boolean.class);
+
+   public FrostboundGeoLayer(GeoRenderer<T, Void, R> renderer) {
+      super(renderer);
    }
 
-   protected RenderType getRenderType(T animatable) {
-      return RenderType.eyes(this.getTextureResource(animatable));
+   @Override
+   public void addRenderData(T animatable, @Nullable Void relatedObject, R renderState, float partialTick) {
+      boolean frostbound = animatable instanceof LivingEntity living
+         && CSEntityCapabilityProvider.get(living).map(data -> data.getFrostbound() > 0).orElse(false);
+      renderState.addGeckolibData(FROSTBOUND, frostbound);
    }
 
-   public void render(
-      PoseStack poseStack,
-      T animatable,
-      BakedGeoModel bakedModel,
-      RenderType renderType,
-      MultiBufferSource bufferSource,
-      VertexConsumer buffer,
-      float partialTick,
-      int packedLight,
-      int packedOverlay
-   ) {
-      if (animatable instanceof LivingEntity living) {
-         CSEntityCapabilityProvider.get(living)
-            .ifPresent(
-               data -> {
-                  if (data.getFrostbound() > 0) {
-                     this.getRenderer()
-                        .reRender(
-                           bakedModel,
-                           poseStack,
-                           bufferSource,
-                           animatable,
-                           this.getRenderType(animatable),
-                           bufferSource.getBuffer(this.getRenderType(animatable)),
-                           partialTick,
-                           packedLight,
-                           packedOverlay,
-                           Color.ofRGBA(0.0F, 0.3F, 1.0F, 1.0F).argbInt()
-                        );
-                  }
-               }
-            );
+   @Override
+   public void submitRenderTask(RenderPassInfo<R> renderPassInfo, SubmitNodeCollector renderTasks) {
+      if (renderPassInfo.willRender() && renderPassInfo.renderState().getOrDefaultGeckolibData(FROSTBOUND, false)) {
+         GeoLayerSubmit.resubmit(
+            this.renderer,
+            renderPassInfo,
+            renderTasks,
+            1,
+            RenderTypes.eyes(this.getTextureResource(renderPassInfo.renderState())),
+            Color.ofRGBA(0.0F, 0.3F, 1.0F, 1.0F).argbInt(),
+            null,
+            null
+         );
       }
    }
 }

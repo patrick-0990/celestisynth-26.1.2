@@ -45,6 +45,8 @@ neoForge {
 
 dependencies {
     implementation "com.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}"
+    // GeckoLib makes every vanilla render state a GeoRenderState through interface injection.
+    interfaceInjectionData "com.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}"
     implementation("com.zigythebird.playeranim:PlayerAnimationLibNeo:${pal_version}") {
         // Minecraft pins these libraries with strict versions; use the ones it ships.
         exclude group: 'com.google.code.gson'

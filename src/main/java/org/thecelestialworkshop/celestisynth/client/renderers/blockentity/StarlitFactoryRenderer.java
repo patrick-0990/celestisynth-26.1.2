@@ -1,89 +1,73 @@
 package org.thecelestialworkshop.celestisynth.client.renderers.blockentity;
 
+import com.geckolib.renderer.GeoBlockRenderer;
+import com.geckolib.renderer.base.RenderPassInfo;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
+import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
+import net.minecraft.client.renderer.item.ItemModelResolver;
+import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemDisplayContext;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 import org.thecelestialworkshop.celestisynth.Celestisynth;
 import org.thecelestialworkshop.celestisynth.client.models.blockentity.StarlitFactoryModel;
+import org.thecelestialworkshop.celestisynth.client.renderers.entity.layer.PulsingGlowGeoLayer;
 import org.thecelestialworkshop.celestisynth.common.block.StarlitFactoryBlockEntity;
-import com.geckolib.cache.model.BakedGeoModel;
-import com.geckolib.cache.model.GeoBone;
-import com.geckolib.renderer.GeoBlockRenderer;
-import com.geckolib.util.Color;
 
-public class StarlitFactoryRenderer extends GeoBlockRenderer<StarlitFactoryBlockEntity> {
+public class StarlitFactoryRenderer extends GeoBlockRenderer<StarlitFactoryBlockEntity, StarlitFactoryRenderer.State> {
    private static final Identifier GLOW_LAYER = Celestisynth.prefix("textures/block/starlit_factory_glow.png");
+   private final ItemModelResolver itemModelResolver;
 
-   public StarlitFactoryRenderer() {
-      super(new StarlitFactoryModel());
+   public StarlitFactoryRenderer(BlockEntityRendererProvider.Context context) {
+      super(context, new StarlitFactoryModel());
+      this.itemModelResolver = context.itemModelResolver();
+      // 1.21.1 drew the glow texture per bone in renderRecursively.
+      this.withRenderLayer(new PulsingGlowGeoLayer<>(this, GLOW_LAYER, 0.25F));
    }
 
-   public void renderRecursively(
-      PoseStack poseStack,
-      StarlitFactoryBlockEntity animatable,
-      GeoBone bone,
-      RenderType renderType,
-      MultiBufferSource bufferSource,
-      VertexConsumer buffer,
-      boolean isReRender,
-      float partialTick,
-      int packedLight,
-      int packedOverlay,
-      int colour
+   @Override
+   public State createRenderState() {
+      return new State();
+   }
+
+   /** Captures the forged item (output slot) that floats and spins above the factory. */
+   @Override
+   public void extractRenderState(
+      StarlitFactoryBlockEntity blockEntity, State renderState, float partialTick, Vec3 cameraPos, ModelFeatureRenderer.@Nullable CrumblingOverlay damageOverlayState
    ) {
-      super.renderRecursively(poseStack, animatable, bone, renderType, bufferSource, buffer, isReRender, partialTick, packedLight, packedOverlay, colour);
-      assert Minecraft.getInstance().player != null;
-      float modifiedAlpha = 0.6F + Mth.sin(Minecraft.getInstance().player.tickCount * 0.25F) * 0.4F;
-      super.renderRecursively(
-         poseStack,
-         animatable,
-         bone,
-         renderType,
-         bufferSource,
-         bufferSource.getBuffer(RenderType.eyes(GLOW_LAYER)),
-         isReRender,
-         partialTick,
-         packedLight,
-         packedOverlay,
-         Color.ofRGBA(modifiedAlpha, modifiedAlpha, modifiedAlpha, 1.0F).argbInt()
-      );
+      super.extractRenderState(blockEntity, renderState, partialTick, cameraPos, damageOverlayState);
+      this.itemModelResolver.updateForTopItem(renderState.output, blockEntity.getItem(7), ItemDisplayContext.GROUND, blockEntity.getLevel(), null, 0);
+      // Follows the client player's tick count as before, now with the partial tick for a smooth spin.
+      renderState.outputSpin = Minecraft.getInstance().player != null ? (Minecraft.getInstance().player.tickCount + partialTick) * 10.0F : 0.0F;
    }
 
-   public void renderFinal(
-      PoseStack poseStack,
-      StarlitFactoryBlockEntity animatable,
-      BakedGeoModel model,
-      MultiBufferSource bufferSource,
-      VertexConsumer buffer,
-      float partialTick,
-      int packedLight,
-      int packedOverlay,
-      int colour
-   ) {
-      super.renderFinal(poseStack, animatable, model, bufferSource, buffer, partialTick, packedLight, packedOverlay, colour);
-      ItemStack stack = animatable.getItem(7);
-      poseStack.pushPose();
-      poseStack.translate(0.5, 1.2, 0.45);
-      poseStack.scale(0.75F, 0.75F, 0.75F);
-      poseStack.mulPose(Axis.YP.rotationDegrees(Minecraft.getInstance().player.tickCount * 10));
-      BakedModel bakedmodel = Minecraft.getInstance().getItemRenderer().getModel(stack, Minecraft.getInstance().level, null, 0);
-      Minecraft.getInstance()
-         .getItemRenderer()
-         .render(stack, ItemDisplayContext.GROUND, false, poseStack, bufferSource, 15728880, OverlayTexture.NO_OVERLAY, bakedmodel);
-      poseStack.popPose();
+   /** Was renderFinal: runs after the model's pose is popped, so it starts from the block's corner. */
+   @Override
+   public void postRenderPass(RenderPassInfo<State> renderPassInfo, SubmitNodeCollector renderTasks) {
+      State renderState = renderPassInfo.renderState();
+      if (!renderState.output.isEmpty()) {
+         PoseStack poseStack = renderPassInfo.poseStack();
+         poseStack.pushPose();
+         poseStack.translate(0.5, 1.2, 0.45);
+         poseStack.scale(0.75F, 0.75F, 0.75F);
+         poseStack.mulPose(Axis.YP.rotationDegrees(renderState.outputSpin));
+         renderState.output.submit(poseStack, renderTasks, 15728880, OverlayTexture.NO_OVERLAY, 0);
+         poseStack.popPose();
+      }
    }
 
-   protected void rotateBlock(Direction facing, PoseStack poseStack) {
+   /** The model faces away from the block's FACING (1.21.1 overrode rotateBlock with facing.getOpposite()). */
+   @Override
+   protected void tryRotateByBlockstate(RenderPassInfo<State> renderPassInfo, PoseStack poseStack) {
+      Direction facing = renderPassInfo.getOrDefaultGeckolibData(DIRECTION_FACING, Direction.NORTH);
       switch (facing.getOpposite()) {
          case SOUTH:
             poseStack.mulPose(Axis.YP.rotationDegrees(180.0F));
@@ -103,5 +87,10 @@ public class StarlitFactoryRenderer extends GeoBlockRenderer<StarlitFactoryBlock
          case DOWN:
             poseStack.mulPose(Axis.XN.rotationDegrees(90.0F));
       }
+   }
+
+   public static class State extends BlockEntityRenderState {
+      public final ItemStackRenderState output = new ItemStackRenderState();
+      public float outputSpin;
    }
 }

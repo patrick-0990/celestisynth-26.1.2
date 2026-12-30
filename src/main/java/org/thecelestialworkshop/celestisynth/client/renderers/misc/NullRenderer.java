@@ -2,16 +2,17 @@ package org.thecelestialworkshop.celestisynth.client.renderers.misc;
 
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
-import net.minecraft.resources.Identifier;
+import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.world.entity.Entity;
-import org.thecelestialworkshop.celestisynth.Celestisynth;
 
-public class NullRenderer<T extends Entity> extends EntityRenderer<T> {
-   public NullRenderer(Context p_174008_) {
-      super(p_174008_);
+/** Renders nothing: used by entities that only control effects (skill casts, cameras). */
+public class NullRenderer<T extends Entity> extends EntityRenderer<T, EntityRenderState> {
+   public NullRenderer(Context context) {
+      super(context);
    }
 
-   public Identifier getTextureLocation(T p_114482_) {
-      return Celestisynth.prefix("textures/entity/solaris_air");
+   @Override
+   public EntityRenderState createRenderState() {
+      return new EntityRenderState();
    }
 }

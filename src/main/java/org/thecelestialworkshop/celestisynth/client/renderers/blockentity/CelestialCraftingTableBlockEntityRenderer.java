@@ -1,49 +1,31 @@
 package org.thecelestialworkshop.celestisynth.client.renderers.blockentity;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.rendertype.RenderType;
+import com.geckolib.renderer.GeoBlockRenderer;
+import com.geckolib.renderer.base.RenderPassInfo;
+import com.geckolib.renderer.layer.GeoRenderLayer;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.resources.Identifier;
 import org.thecelestialworkshop.celestisynth.Celestisynth;
 import org.thecelestialworkshop.celestisynth.client.models.blockentity.CelestialCraftingTableModel;
+import org.thecelestialworkshop.celestisynth.client.renderers.entity.layer.GeoLayerSubmit;
 import org.thecelestialworkshop.celestisynth.common.block.CelestialCraftingTableBlockEntity;
-import com.geckolib.cache.model.GeoBone;
-import com.geckolib.renderer.GeoBlockRenderer;
 
-public class CelestialCraftingTableBlockEntityRenderer extends GeoBlockRenderer<CelestialCraftingTableBlockEntity> {
+public class CelestialCraftingTableBlockEntityRenderer extends GeoBlockRenderer<CelestialCraftingTableBlockEntity, BlockEntityRenderState> {
    private static final Identifier GLOW_LAYER = Celestisynth.prefix("textures/block/celestial_crafting_table_glow.png");
 
-   public CelestialCraftingTableBlockEntityRenderer() {
-      super(new CelestialCraftingTableModel());
-   }
-
-   public void renderRecursively(
-      PoseStack poseStack,
-      CelestialCraftingTableBlockEntity animatable,
-      GeoBone bone,
-      RenderType renderType,
-      MultiBufferSource bufferSource,
-      VertexConsumer buffer,
-      boolean isReRender,
-      float partialTick,
-      int packedLight,
-      int packedOverlay,
-      int colour
-   ) {
-      super.renderRecursively(poseStack, animatable, bone, renderType, bufferSource, buffer, isReRender, partialTick, packedLight, packedOverlay, colour);
-      super.renderRecursively(
-         poseStack,
-         animatable,
-         bone,
-         renderType,
-         bufferSource,
-         bufferSource.getBuffer(RenderType.eyes(GLOW_LAYER)),
-         isReRender,
-         partialTick,
-         packedLight,
-         packedOverlay,
-         colour
-      );
+   public CelestialCraftingTableBlockEntityRenderer(BlockEntityRendererProvider.Context context) {
+      super(context, new CelestialCraftingTableModel());
+      // 1.21.1 drew the glow texture per bone in renderRecursively.
+      this.withRenderLayer(new GeoRenderLayer<>(this) {
+         @Override
+         public void submitRenderTask(RenderPassInfo<BlockEntityRenderState> renderPassInfo, SubmitNodeCollector renderTasks) {
+            if (renderPassInfo.willRender()) {
+               GeoLayerSubmit.resubmit(this.renderer, renderPassInfo, renderTasks, 1, RenderTypes.eyes(GLOW_LAYER), null, null, null);
+            }
+         }
+      });
    }
 }

@@ -2,47 +2,53 @@ package org.thecelestialworkshop.celestisynth.client.renderers.entity.projectile
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
+import net.minecraft.client.renderer.entity.state.EntityRenderState;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 import org.thecelestialworkshop.celestisynth.client.models.entity.projectile.SimpleGeoModel;
 import org.thecelestialworkshop.celestisynth.common.entity.projectile.KeresRend;
 import org.thecelestialworkshop.celestisynth.manager.CSConfigManager;
-import com.geckolib.renderer.GeoEntityRenderer;
-import com.geckolib.util.Color;
+import org.thecelestialworkshop.celestisynth.util.Color;
 
-public class KeresRendRenderer extends GeoEntityRenderer<KeresRend> {
+public class KeresRendRenderer extends SilencedRotationProjectileRenderer<KeresRend> {
    public KeresRendRenderer(Context renderManager) {
-      super(renderManager, new SimpleGeoModel("keres_rend", "projectile/"));
+      super(renderManager, new SimpleGeoModel<>("keres_rend", "projectile/"));
    }
 
-   public RenderType getRenderType(KeresRend animatable, Identifier texture, @Nullable MultiBufferSource bufferSource, float partialTick) {
-      return RenderType.entityTranslucent(texture);
+   @Override
+   public @Nullable RenderType getRenderType(EntityRenderState renderState, Identifier texture) {
+      return RenderTypes.entityTranslucent(texture);
    }
 
+   @Override
    protected int getBlockLightLevel(KeresRend pEntity, BlockPos pPos) {
       return 15;
    }
 
+   @Override
    protected int getSkyLightLevel(KeresRend pEntity, BlockPos pPos) {
       return 15;
    }
 
-   public Color getRenderColor(KeresRend animatable, float partialTick, int packedLight) {
-      return Color.ofRGBA(1.0F, 1.0F, 1.0F, ((Double)CSConfigManager.CLIENT.keresOpacity.get()).floatValue());
+   @Override
+   public int getRenderColor(KeresRend animatable, @Nullable Void relatedObject, float partialTick) {
+      return Color.ofRGBA(1.0F, 1.0F, 1.0F, ((Double)CSConfigManager.CLIENT.keresOpacity.get()).floatValue()).argbInt();
    }
 
-   public void render(KeresRend entity, float entityYaw, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight) {
+   @Override
+   public void submit(EntityRenderState renderState, PoseStack poseStack, SubmitNodeCollector renderTasks, CameraRenderState cameraState) {
       poseStack.pushPose();
       poseStack.scale(2.0F, 2.0F, 2.0F);
       poseStack.translate(0.0, 1.5, 0.0);
-      poseStack.mulPose(Axis.YP.rotationDegrees(Mth.lerp(partialTick, entity.yRotO, entity.getYRot())));
-      poseStack.mulPose(Axis.XP.rotationDegrees(-Mth.lerp(partialTick, entity.xRotO, entity.getXRot())));
-      super.render(entity, entityYaw, partialTick, poseStack, bufferSource, packedLight);
+      poseStack.mulPose(Axis.YP.rotationDegrees(yaw(renderState)));
+      poseStack.mulPose(Axis.XP.rotationDegrees(-pitch(renderState)));
+      super.submit(renderState, poseStack, renderTasks, cameraState);
       poseStack.popPose();
    }
 }

@@ -1,26 +1,17 @@
 package org.thecelestialworkshop.celestisynth.common.entity.helper;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.util.Mth;
 import org.thecelestialworkshop.celestisynth.common.entity.base.CSEffectEntity;
 import org.thecelestialworkshop.celestisynth.common.registry.CSVisualTypes;
 
 public class CSVisualSpecialProperties {
-   public static void set(
-      CSEffectEntity animatable,
-      PoseStack poseStack,
-      float partialTick,
-      MultiBufferSource bufferSource,
-      VertexConsumer buffer,
-      int packedLight,
-      int packedOverlay,
-      int colour
-   ) {
+   // Only rotates the pose; the buffer, light and colour arguments of 1.21.1 were never read and are gone with
+   // the immediate-mode rendering they belonged to.
+   public static void set(CSEffectEntity animatable, PoseStack poseStack, float partialTick) {
       float lerpBodyRot = Mth.rotLerp(partialTick, animatable.xRotO, animatable.getXRot()) - 165.0F;
       List<CSVisualType> z0 = new ArrayList();
       z0.add((CSVisualType)CSVisualTypes.CRESCENTIA_STRIKE.get());

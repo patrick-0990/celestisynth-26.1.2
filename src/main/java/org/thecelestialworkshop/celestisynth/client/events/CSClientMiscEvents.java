@@ -21,12 +21,22 @@ import org.thecelestialworkshop.celestisynth.client.renderers.misc.tooltips.CSTo
 import org.thecelestialworkshop.celestisynth.common.capabilities.CSEntityCapabilityProvider;
 import org.thecelestialworkshop.celestisynth.common.item.weapons.AquafloraItem;
 import org.thecelestialworkshop.celestisynth.util.StackTagUtil;
-import com.geckolib.event.GeoRenderEvent.Entity.CompileRenderLayers;
+import com.geckolib.animatable.GeoAnimatable;
+import com.geckolib.event.entity.CompileEntityRenderLayersEvent;
+import com.geckolib.renderer.base.GeoRenderState;
+import net.minecraft.client.renderer.entity.state.EntityRenderState;
+import net.minecraft.world.entity.Entity;
 
 public class CSClientMiscEvents {
    @SubscribeEvent
-   public static void onGeoEntityRender(CompileRenderLayers event) {
-      event.addLayer(new FrostboundGeoLayer(event.getRenderer()));
+   public static void onGeoEntityRender(CompileEntityRenderLayersEvent<?, ?> event) {
+      addFrostboundLayer(event);
+   }
+
+   private static <T extends Entity & GeoAnimatable, R extends EntityRenderState & GeoRenderState> void addFrostboundLayer(
+      CompileEntityRenderLayersEvent<T, R> event
+   ) {
+      event.addLayer(new FrostboundGeoLayer<>(event.getRenderer()));
    }
 
    @SubscribeEvent

@@ -66,31 +66,29 @@ import org.thecelestialworkshop.celestisynth.manager.CSIntegrationManager;
 public class CSClientSetupEvents {
    @SubscribeEvent
    public static void onRegisterRenderersEvent(RegisterRenderers event) {
-      event.registerEntityRenderer((EntityType)CSEntityTypes.TRAVERSER.get(), TraverserRenderer::new);
-      event.registerEntityRenderer((EntityType)CSEntityTypes.VEILGUARD.get(), VeilguardRenderer::new);
-      event.registerEntityRenderer((EntityType)CSEntityTypes.TEMPEST.get(), TempestBossRenderer::new);
-      event.registerEntityRenderer((EntityType)CSEntityTypes.CS_EFFECT.get(), CSEffectEntityRenderer::new);
-      event.registerEntityRenderer((EntityType)CSEntityTypes.CRESCENTIA_RANGED.get(), NullRenderer::new);
-      event.registerEntityRenderer((EntityType)CSEntityTypes.BREEZEBREAKER_TORNADO.get(), NullRenderer::new);
-      event.registerEntityRenderer((EntityType)CSEntityTypes.POLTERGEIST_WARD.get(), NullRenderer::new);
-      event.registerEntityRenderer((EntityType)CSEntityTypes.RAINFALL_RAIN.get(), NullRenderer::new);
-      event.registerEntityRenderer((EntityType)CSEntityTypes.FROSTBOUND_ICE_CAST.get(), NullRenderer::new);
-      event.registerEntityRenderer((EntityType)CSEntityTypes.KERES_SMASH.get(), NullRenderer::new);
-      event.registerEntityRenderer((EntityType)CSEntityTypes.RAINFALL_ARROW.get(), RainfallLaserRenderer::new);
-      event.registerEntityRenderer((EntityType)CSEntityTypes.FROSTBOUND_SHARD.get(), FrostboundShardRenderer::new);
-      event.registerEntityRenderer((EntityType)CSEntityTypes.SOLARIS_BOMB.get(), SolarisBombRenderer::new);
-      event.registerEntityRenderer((EntityType)CSEntityTypes.CRESCENTIA_DRAGON.get(), CrescentiaDragonRenderer::new);
-      event.registerEntityRenderer((EntityType)CSEntityTypes.KERES_SHADOW.get(), KeresShadowRenderer::new);
-      event.registerEntityRenderer((EntityType)CSEntityTypes.KERES_REND.get(), KeresRendRenderer::new);
-      event.registerEntityRenderer((EntityType)CSEntityTypes.RAINFALL_TURRET.get(), RainfallTurretRenderer::new);
-      event.registerEntityRenderer((EntityType)CSEntityTypes.STAR_MONOLITH.get(), StarMonolithRenderer::new);
-      event.registerEntityRenderer((EntityType)CSEntityTypes.KERES_SLASH.get(), KeresSlashRenderer::new);
-      event.registerEntityRenderer((EntityType)CSEntityTypes.KERES_SLASH_WAVE.get(), NullRenderer::new);
-      event.registerEntityRenderer((EntityType)CSEntityTypes.AQUAFLORA_CAMERA.get(), NullRenderer::new);
-      event.registerBlockEntityRenderer(
-         (BlockEntityType)CSBlockEntityTypes.CELESTIAL_CRAFTING_TABLE_TILE.get(), context -> new CelestialCraftingTableBlockEntityRenderer()
-      );
-      event.registerBlockEntityRenderer((BlockEntityType)CSBlockEntityTypes.STARLIT_FACTORY_TILE.get(), context -> new StarlitFactoryRenderer());
+      event.registerEntityRenderer(CSEntityTypes.TRAVERSER.get(), TraverserRenderer::new);
+      event.registerEntityRenderer(CSEntityTypes.VEILGUARD.get(), VeilguardRenderer::new);
+      event.registerEntityRenderer(CSEntityTypes.TEMPEST.get(), TempestBossRenderer::new);
+      event.registerEntityRenderer(CSEntityTypes.CS_EFFECT.get(), CSEffectEntityRenderer::new);
+      event.registerEntityRenderer(CSEntityTypes.CRESCENTIA_RANGED.get(), NullRenderer::new);
+      event.registerEntityRenderer(CSEntityTypes.BREEZEBREAKER_TORNADO.get(), NullRenderer::new);
+      event.registerEntityRenderer(CSEntityTypes.POLTERGEIST_WARD.get(), NullRenderer::new);
+      event.registerEntityRenderer(CSEntityTypes.RAINFALL_RAIN.get(), NullRenderer::new);
+      event.registerEntityRenderer(CSEntityTypes.FROSTBOUND_ICE_CAST.get(), NullRenderer::new);
+      event.registerEntityRenderer(CSEntityTypes.KERES_SMASH.get(), NullRenderer::new);
+      event.registerEntityRenderer(CSEntityTypes.RAINFALL_ARROW.get(), RainfallLaserRenderer::new);
+      event.registerEntityRenderer(CSEntityTypes.FROSTBOUND_SHARD.get(), FrostboundShardRenderer::new);
+      event.registerEntityRenderer(CSEntityTypes.SOLARIS_BOMB.get(), SolarisBombRenderer::new);
+      event.registerEntityRenderer(CSEntityTypes.CRESCENTIA_DRAGON.get(), CrescentiaDragonRenderer::new);
+      event.registerEntityRenderer(CSEntityTypes.KERES_SHADOW.get(), KeresShadowRenderer::new);
+      event.registerEntityRenderer(CSEntityTypes.KERES_REND.get(), KeresRendRenderer::new);
+      event.registerEntityRenderer(CSEntityTypes.RAINFALL_TURRET.get(), RainfallTurretRenderer::new);
+      event.registerEntityRenderer(CSEntityTypes.STAR_MONOLITH.get(), StarMonolithRenderer::new);
+      event.registerEntityRenderer(CSEntityTypes.KERES_SLASH.get(), KeresSlashRenderer::new);
+      event.registerEntityRenderer(CSEntityTypes.KERES_SLASH_WAVE.get(), NullRenderer::new);
+      event.registerEntityRenderer(CSEntityTypes.AQUAFLORA_CAMERA.get(), NullRenderer::new);
+      event.registerBlockEntityRenderer(CSBlockEntityTypes.CELESTIAL_CRAFTING_TABLE_TILE.get(), CelestialCraftingTableBlockEntityRenderer::new);
+      event.registerBlockEntityRenderer(CSBlockEntityTypes.STARLIT_FACTORY_TILE.get(), StarlitFactoryRenderer::new);
    }
 
    @SubscribeEvent
@@ -113,7 +111,7 @@ public class CSClientSetupEvents {
 
    @SubscribeEvent
    public static void onRegisterMenuScreens(RegisterMenuScreensEvent event) {
-      event.register((MenuType)CSMenuTypes.STARLIT_FACTORY.get(), StarlitFactoryScreen::new);
+      event.register(CSMenuTypes.STARLIT_FACTORY.get(), StarlitFactoryScreen::new);
    }
 
    /**
@@ -151,38 +149,38 @@ public class CSClientSetupEvents {
 
    @SubscribeEvent
    public static void onRegisterParticleProvidersEvent(RegisterParticleProvidersEvent event) {
-      event.registerSpriteSet((ParticleType)CSParticleTypes.BREEZEBROKEN.get(), Provider::new);
+      event.registerSpriteSet(CSParticleTypes.BREEZEBROKEN.get(), Provider::new);
       event.registerSpriteSet(
-         (ParticleType)CSParticleTypes.RAINFALL_BEAM.get(), org.thecelestialworkshop.celestisynth.client.particles.RainfallBeamParticle.Provider::new
+         CSParticleTypes.RAINFALL_BEAM.get(), org.thecelestialworkshop.celestisynth.client.particles.RainfallBeamParticle.Provider::new
       );
       event.registerSpriteSet(
-         (ParticleType)CSParticleTypes.RAINFALL_BEAM_QUASAR.get(),
+         CSParticleTypes.RAINFALL_BEAM_QUASAR.get(),
          org.thecelestialworkshop.celestisynth.client.particles.RainfallBeamParticle.Quasar.Provider::new
       );
       event.registerSpriteSet(
-         (ParticleType)CSParticleTypes.RAINFALL_ENERGY.get(), org.thecelestialworkshop.celestisynth.client.particles.RainfallEnergyParticle.Provider::new
+         CSParticleTypes.RAINFALL_ENERGY.get(), org.thecelestialworkshop.celestisynth.client.particles.RainfallEnergyParticle.Provider::new
       );
       event.registerSpriteSet(
-         (ParticleType)CSParticleTypes.RAINFALL_ENERGY_SMALL.get(),
+         CSParticleTypes.RAINFALL_ENERGY_SMALL.get(),
          org.thecelestialworkshop.celestisynth.client.particles.RainfallEnergyParticle.Small.Provider::new
       );
       event.registerSpriteSet(
-         (ParticleType)CSParticleTypes.WATER_DROP.get(), org.thecelestialworkshop.celestisynth.client.particles.WaterDropParticle.Provider::new
+         CSParticleTypes.WATER_DROP.get(), org.thecelestialworkshop.celestisynth.client.particles.WaterDropParticle.Provider::new
       );
       event.registerSpriteSet(
-         (ParticleType)CSParticleTypes.KERES_OMEN.get(), org.thecelestialworkshop.celestisynth.client.particles.KeresOmenParticle.Provider::new
+         CSParticleTypes.KERES_OMEN.get(), org.thecelestialworkshop.celestisynth.client.particles.KeresOmenParticle.Provider::new
       );
       event.registerSpriteSet(
-         (ParticleType)CSParticleTypes.KERES_ASH.get(), org.thecelestialworkshop.celestisynth.client.particles.SlowFallParticle.Ash.Provider::new
+         CSParticleTypes.KERES_ASH.get(), org.thecelestialworkshop.celestisynth.client.particles.SlowFallParticle.Ash.Provider::new
       );
       event.registerSpriteSet(
-         (ParticleType)CSParticleTypes.SOLARIS_FLAME.get(), org.thecelestialworkshop.celestisynth.client.particles.SlowFallParticle.Provider::new
+         CSParticleTypes.SOLARIS_FLAME.get(), org.thecelestialworkshop.celestisynth.client.particles.SlowFallParticle.Provider::new
       );
-      event.registerSpriteSet((ParticleType)CSParticleTypes.CRESCENTIA_FIREWORK_PURPLE.get(), Purple::new);
-      event.registerSpriteSet((ParticleType)CSParticleTypes.CRESCENTIA_FIREWORK_PINK.get(), Pink::new);
-      event.registerSpriteSet((ParticleType)CSParticleTypes.CRESCENTIA_FIREWORK_BLUE.get(), Blue::new);
+      event.registerSpriteSet(CSParticleTypes.CRESCENTIA_FIREWORK_PURPLE.get(), Purple::new);
+      event.registerSpriteSet(CSParticleTypes.CRESCENTIA_FIREWORK_PINK.get(), Pink::new);
+      event.registerSpriteSet(CSParticleTypes.CRESCENTIA_FIREWORK_BLUE.get(), Blue::new);
       event.registerSpriteSet(
-         (ParticleType)CSParticleTypes.PULSATION.get(), org.thecelestialworkshop.celestisynth.client.particles.PulsationParticle.Provider::new
+         CSParticleTypes.PULSATION.get(), org.thecelestialworkshop.celestisynth.client.particles.PulsationParticle.Provider::new
       );
    }
 }
