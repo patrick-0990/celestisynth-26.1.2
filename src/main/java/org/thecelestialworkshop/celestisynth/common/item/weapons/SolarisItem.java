@@ -27,7 +27,7 @@ import org.thecelestialworkshop.celestisynth.api.item.CSWeaponUtil;
 import org.thecelestialworkshop.celestisynth.common.attack.base.WeaponAttackInstance;
 import org.thecelestialworkshop.celestisynth.common.attack.solaris.SolarisFullRoundAttack;
 import org.thecelestialworkshop.celestisynth.common.attack.solaris.SolarisSoulDashAttack;
-import org.thecelestialworkshop.celestisynth.common.compat.bettercombat.SwingParticleContainer;
+import org.thecelestialworkshop.celestisynth.api.item.SwingParticleContainer;
 import org.thecelestialworkshop.celestisynth.common.entity.projectile.SolarisBomb;
 import org.thecelestialworkshop.celestisynth.common.item.base.SkilledSwordItem;
 import org.thecelestialworkshop.celestisynth.common.registry.CSEntityTypes;

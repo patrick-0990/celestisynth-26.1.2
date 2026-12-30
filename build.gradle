@@ -24,6 +24,15 @@ repositories {
     }
 }
 
+// Optional integrations whose mods have no 26.1 build yet. Sources are kept for when they do.
+sourceSets.main.java {
+    exclude 'org/thecelestialworkshop/celestisynth/common/compat/apotheosis/**'
+    exclude 'org/thecelestialworkshop/celestisynth/common/compat/bettercombat/**'
+    exclude 'org/thecelestialworkshop/celestisynth/common/compat/jei/**'
+    exclude 'org/thecelestialworkshop/celestisynth/common/compat/spellbooks/**'
+    exclude 'org/thecelestialworkshop/celestisynth/datagen/providers/compat/**'
+}
+
 neoForge {
     version = neo_version
     // Re-enable after checking every entry against 26.1.2:

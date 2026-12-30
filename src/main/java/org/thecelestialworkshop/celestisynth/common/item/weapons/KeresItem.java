@@ -30,7 +30,7 @@ import org.thecelestialworkshop.celestisynth.common.attack.base.WeaponAttackInst
 import org.thecelestialworkshop.celestisynth.common.attack.keres.KeresRendAttack;
 import org.thecelestialworkshop.celestisynth.common.attack.keres.KeresSlashAttack;
 import org.thecelestialworkshop.celestisynth.common.attack.keres.KeresSmashAttack;
-import org.thecelestialworkshop.celestisynth.common.compat.bettercombat.SwingParticleContainer;
+import org.thecelestialworkshop.celestisynth.api.item.SwingParticleContainer;
 import org.thecelestialworkshop.celestisynth.common.entity.projectile.KeresShadow;
 import org.thecelestialworkshop.celestisynth.common.item.base.SkilledSwordItem;
 import org.thecelestialworkshop.celestisynth.common.registry.CSEntityTypes;

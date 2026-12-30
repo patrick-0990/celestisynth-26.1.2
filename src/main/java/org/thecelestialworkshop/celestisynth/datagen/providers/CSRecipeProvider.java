@@ -22,7 +22,6 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import org.thecelestialworkshop.celestisynth.Celestisynth;
-import org.thecelestialworkshop.celestisynth.common.compat.spellbooks.ISSItemUtil;
 import org.thecelestialworkshop.celestisynth.common.recipe.StarlitFactoryRecipeBuilder;
 import org.thecelestialworkshop.celestisynth.common.registry.CSBlocks;
 import org.thecelestialworkshop.celestisynth.common.registry.CSItems;
@@ -242,9 +241,7 @@ public class CSRecipeProvider extends RecipeProvider {
             800
          )
          .save(consumer, this.modLoc("keres"));
-      if (CSIntegrationManager.checkIronsSpellbooks()) {
-         ISSItemUtil.manageRecipeCompatibility(consumer, this);
-      }
+      // TODO(integration): Iron's Spells recipes (ISSItemUtil).
    }
 
    protected void armorSetWithGold(

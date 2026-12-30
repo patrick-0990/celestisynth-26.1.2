@@ -28,7 +28,6 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import org.jetbrains.annotations.NotNull;
 import org.thecelestialworkshop.celestisynth.Celestisynth;
-import org.thecelestialworkshop.celestisynth.common.compat.spellbooks.ISSArmorUtil;
 import org.thecelestialworkshop.celestisynth.common.entity.base.CSEffectEntity;
 import org.thecelestialworkshop.celestisynth.common.entity.helper.CSVisualType;
 import org.thecelestialworkshop.celestisynth.common.registry.CSAttributes;
@@ -149,9 +148,7 @@ public class CSArmorItem extends ArmorItem implements CSWeaponUtil {
       }
 
       this.createExtraAttributes(additional, group);
-      if (CSIntegrationManager.checkIronsSpellbooks()) {
-         ISSArmorUtil.addSpellbookAttributesOnArmor(additional, group, this.material);
-      }
+      // TODO(integration): Iron's Spells armor attributes (ISSArmorUtil).
 
       return additional.build();
    }

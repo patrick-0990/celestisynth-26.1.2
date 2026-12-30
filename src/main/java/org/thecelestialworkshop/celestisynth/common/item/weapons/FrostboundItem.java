@@ -25,7 +25,7 @@ import org.thecelestialworkshop.celestisynth.common.attack.base.WeaponAttackInst
 import org.thecelestialworkshop.celestisynth.common.attack.frostbound.FrostboundCryogenesisAttack;
 import org.thecelestialworkshop.celestisynth.common.attack.frostbound.FrostboundDanceAttack;
 import org.thecelestialworkshop.celestisynth.common.capabilities.CSEntityCapabilityProvider;
-import org.thecelestialworkshop.celestisynth.common.compat.bettercombat.SwingParticleContainer;
+import org.thecelestialworkshop.celestisynth.api.item.SwingParticleContainer;
 import org.thecelestialworkshop.celestisynth.common.entity.base.CSEffectEntity;
 import org.thecelestialworkshop.celestisynth.common.entity.helper.CSVisualAnimation;
 import org.thecelestialworkshop.celestisynth.common.entity.helper.skinset.FrostboundSlashSkinSet;

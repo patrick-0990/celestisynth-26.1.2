@@ -2,8 +2,6 @@ package org.thecelestialworkshop.celestisynth.common.item.weapons;
 
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMultimap.Builder;
-import dev.shadowsoffire.apothic_attributes.api.ALObjects.Attributes;
-import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 import java.util.stream.StreamSupport;
@@ -48,7 +46,6 @@ import org.thecelestialworkshop.celestisynth.api.item.CSWeapon;
 import org.thecelestialworkshop.celestisynth.api.item.CSWeaponUtil;
 import org.thecelestialworkshop.celestisynth.common.attack.base.WeaponAttackInstance;
 import org.thecelestialworkshop.celestisynth.common.capabilities.CSEntityCapabilityProvider;
-import org.thecelestialworkshop.celestisynth.common.compat.apotheosis.CSCompatAP;
 import org.thecelestialworkshop.celestisynth.common.entity.base.CSEffectEntity;
 import org.thecelestialworkshop.celestisynth.common.entity.helper.CSVisualAnimation;
 import org.thecelestialworkshop.celestisynth.common.entity.helper.CSVisualType;
@@ -115,15 +112,7 @@ public class RainfallSerenityItem extends BowItem implements CSWeapon, CSGeoItem
    }
 
    public void addExtraAttributes(Builder<Attribute, AttributeModifier> map) {
-      if (CSIntegrationManager.checkIronsSpellbooks()) {
-         map.put(
-            (Attribute)AttributeRegistry.SPELL_POWER.get(),
-            new AttributeModifier(Celestisynth.prefix("item_spell_power"), 0.075, Operation.ADD_MULTIPLIED_BASE)
-         );
-         map.put(
-            (Attribute)AttributeRegistry.MANA_REGEN.get(), new AttributeModifier(Celestisynth.prefix("item_mana_regen"), 0.1, Operation.ADD_MULTIPLIED_BASE)
-         );
-      }
+      // TODO(integration): Iron's Spells spell power and mana regen bonuses.
    }
 
    @Override
@@ -312,9 +301,7 @@ public class RainfallSerenityItem extends BowItem implements CSWeapon, CSGeoItem
       rainfallArrow.setPierceLevel((byte)3);
       rainfallArrow.setImbueQuasar(true);
       rainfallArrow.setStrong(true);
-      if (CSIntegrationManager.checkApothicAttributes() && arrow.getOwner() instanceof LivingEntity owner) {
-         rainfallArrow.setBaseDamage(rainfallArrow.getBaseDamage() + 3.0 + CSCompatAP.apothValue(Attributes.ARROW_VELOCITY, owner));
-      }
+      // TODO(integration): Apotheosis arrow velocity bonus (CSCompatAP.apothValue).
 
       return rainfallArrow;
    }
@@ -357,7 +344,7 @@ public class RainfallSerenityItem extends BowItem implements CSWeapon, CSGeoItem
    public float getDrawSpeed(LivingEntity entity, ItemStack stack) {
       float piercingEnchLvl = EnchantmentUtil.level(stack, Enchantments.PIERCING);
       float quickEnchLvl = EnchantmentUtil.level(stack, Enchantments.QUICK_CHARGE);
-      float apoth_drawSpeed = CSCompatAP.apothRainfallSerenityDrawSpeed(entity);
+      float apoth_drawSpeed = 0.0F; // TODO(integration): CSCompatAP.apothRainfallSerenityDrawSpeed
       return (7.5F + piercingEnchLvl * 10.0F) / ((quickEnchLvl + 1.0F) * 0.6F) + apoth_drawSpeed;
    }
 

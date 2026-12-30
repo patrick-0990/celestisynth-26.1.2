@@ -18,7 +18,6 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
-import org.thecelestialworkshop.celestisynth.common.compat.spellbooks.ISSCompatItems;
 import org.thecelestialworkshop.celestisynth.manager.CSIntegrationManager;
 
 public class CSCreativeTabs {
@@ -32,9 +31,7 @@ public class CSCreativeTabs {
             acceptItemRegistry(pOutput, CSItems.ITEMS.getEntries());
             acceptBlockRegistry(pOutput, CSBlocks.BLOCKS.getEntries());
             acceptEnchantments(pOutput, pParameters.holders());
-            if (CSIntegrationManager.checkIronsSpellbooks()) {
-               acceptItemRegistry(pOutput, ISSCompatItems.SPELLBOOKS_ITEMS.getEntries());
-            }
+                  // TODO(integration): Iron's Spells spellbook items (ISSCompatItems).
          })
          .build()
    );

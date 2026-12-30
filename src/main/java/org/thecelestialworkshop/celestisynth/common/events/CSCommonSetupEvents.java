@@ -63,7 +63,6 @@ import org.thecelestialworkshop.celestisynth.datagen.providers.CSTagsProvider.Da
 import org.thecelestialworkshop.celestisynth.datagen.providers.CSTagsProvider.EntityTypeHandler;
 import org.thecelestialworkshop.celestisynth.datagen.providers.CSTagsProvider.ItemHandler;
 import org.thecelestialworkshop.celestisynth.datagen.providers.CSTagsProvider.StructureHandler;
-import org.thecelestialworkshop.celestisynth.datagen.providers.compat.CSBetterCombatProvider;
 
 public class CSCommonSetupEvents {
    public static class CSForgeSetupEvents {
@@ -128,7 +127,7 @@ public class CSCommonSetupEvents {
          dataGenerator.addProvider(event.includeServer(), new EntityTypeHandler(output, lookup, efh));
          dataGenerator.addProvider(event.includeServer(), new BiomeHandler(output, lookup, efh));
          dataGenerator.addProvider(event.includeServer(), new StructureHandler(output, lookup, efh));
-         dataGenerator.addProvider(event.includeServer(), new CSBetterCombatProvider(output));
+         // TODO(integration): Better Combat weapon attributes (CSBetterCombatProvider).
          dataGenerator.addProvider(event.includeServer(), new CSGlobalLootModifiersProvider(output, lookup));
          otherProviders(output, lookup, efh).forEach(provider -> dataGenerator.addProvider(event.includeServer(), provider));
       }

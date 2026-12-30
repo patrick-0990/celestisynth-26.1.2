@@ -1,7 +1,5 @@
 package org.thecelestialworkshop.celestisynth.client.events;
 
-import io.redspace.ironsspellbooks.item.SpellBook;
-import io.redspace.ironsspellbooks.render.SpellBookCurioRenderer;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.inventory.MenuType;
@@ -46,14 +44,12 @@ import org.thecelestialworkshop.celestisynth.client.renderers.misc.tooltips.CSTo
 import org.thecelestialworkshop.celestisynth.client.renderers.misc.tooltips.CSTooltipRenderer.BorderRenderer;
 import org.thecelestialworkshop.celestisynth.client.renderers.misc.tooltips.CSTooltipRenderer.MenuData;
 import org.thecelestialworkshop.celestisynth.client.renderers.misc.tooltips.CSTooltipRenderer.MenuRenderer;
-import org.thecelestialworkshop.celestisynth.common.compat.spellbooks.ISSCompatItems;
 import org.thecelestialworkshop.celestisynth.common.registry.CSBlockEntityTypes;
 import org.thecelestialworkshop.celestisynth.common.registry.CSEntityTypes;
 import org.thecelestialworkshop.celestisynth.common.registry.CSGuiOverlays;
 import org.thecelestialworkshop.celestisynth.common.registry.CSMenuTypes;
 import org.thecelestialworkshop.celestisynth.common.registry.CSParticleTypes;
 import org.thecelestialworkshop.celestisynth.manager.CSIntegrationManager;
-import top.theillusivec4.curios.api.client.CuriosRendererRegistry;
 
 public class CSClientSetupEvents {
    @SubscribeEvent
@@ -110,13 +106,7 @@ public class CSClientSetupEvents {
 
    @SubscribeEvent
    public static void onFMLClientSetupEvent(FMLClientSetupEvent event) {
-      if (CSIntegrationManager.checkIronsSpellbooks()) {
-         ISSCompatItems.SPELLBOOKS_ITEMS
-            .getEntries()
-            .stream()
-            .filter(item -> item.get() instanceof SpellBook)
-            .forEach(item -> CuriosRendererRegistry.register((Item)item.get(), SpellBookCurioRenderer::new));
-      }
+      // TODO(integration): register SpellBookCurioRenderer for Iron's Spells spellbooks once it supports 26.1.
    }
 
    @SubscribeEvent

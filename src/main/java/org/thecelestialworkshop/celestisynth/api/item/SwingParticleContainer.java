@@ -1,4 +1,4 @@
-package org.thecelestialworkshop.celestisynth.common.compat.bettercombat;
+package org.thecelestialworkshop.celestisynth.api.item;
 
 import net.minecraft.core.particles.ParticleType;
 
