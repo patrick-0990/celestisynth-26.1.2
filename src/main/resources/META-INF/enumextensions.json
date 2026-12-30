@@ -21,7 +21,7 @@
     {
       "enum": "net/minecraft/client/model/HumanoidModel$ArmPose",
       "name": "CELESTISYNTH_SOLARIS",
-      "constructor": "(ZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",
+      "constructor": "(ZZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",
       "parameters": {
         "class": "org/thecelestialworkshop/celestisynth/api/item/CSWeaponArmPoses",
         "field": "SOLARIS_PROXY"
@@ -30,7 +30,7 @@
     {
       "enum": "net/minecraft/client/model/HumanoidModel$ArmPose",
       "name": "CELESTISYNTH_CRESCENTIA",
-      "constructor": "(ZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",
+      "constructor": "(ZZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",
       "parameters": {
         "class": "org/thecelestialworkshop/celestisynth/api/item/CSWeaponArmPoses",
         "field": "CRESCENTIA_PROXY"

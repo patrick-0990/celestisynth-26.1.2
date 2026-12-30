@@ -7,7 +7,7 @@ import com.geckolib.model.GeoModel;
 
 public class TraverserModel extends GeoModel<Traverser> {
    public Identifier getModelResource(Traverser animatable) {
-      return Celestisynth.prefix("geo/mob/traverser.geo.json");
+      return Celestisynth.prefix("mob/traverser");
    }
 
    public Identifier getTextureResource(Traverser animatable) {
@@ -15,6 +15,6 @@ public class TraverserModel extends GeoModel<Traverser> {
    }
 
    public Identifier getAnimationResource(Traverser animatable) {
-      return Celestisynth.prefix("animations/mob/traverser.animation.json");
+      return Celestisynth.prefix("mob/traverser");
    }
 }

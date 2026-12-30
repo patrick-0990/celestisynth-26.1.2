@@ -8,7 +8,6 @@
     "BowItemMixin",
     "EntityMixin",
     "InventoryMixin",
-    "ItemMixin",
     "ItemStackMixin",
     "LivingEntityInvoker",
     "LivingEntityMixin",

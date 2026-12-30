@@ -19,7 +19,7 @@ public class SimpleGeoModel<T extends GeoEntity> extends GeoModel<T> {
    }
 
    public Identifier getModelResource(T animatable) {
-      return Celestisynth.prefix("geo/" + this.modelExtension + this.modelIdentifier + ".geo.json");
+      return Celestisynth.prefix(this.modelExtension + this.modelIdentifier);
    }
 
    public Identifier getTextureResource(T animatable) {
@@ -27,6 +27,6 @@ public class SimpleGeoModel<T extends GeoEntity> extends GeoModel<T> {
    }
 
    public Identifier getAnimationResource(T animatable) {
-      return Celestisynth.prefix("animations/" + this.modelIdentifier + ".animation.json");
+      return Celestisynth.prefix(this.modelIdentifier);
    }
 }

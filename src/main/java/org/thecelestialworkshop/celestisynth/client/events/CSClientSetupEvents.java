@@ -5,6 +5,18 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.client.model.HumanoidModel.ArmPose;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import org.thecelestialworkshop.celestisynth.api.item.CSGeoItem;
+import org.thecelestialworkshop.celestisynth.common.registry.CSItems;
+import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent;
+import org.thecelestialworkshop.celestisynth.api.item.CSWeaponArmPoses;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
@@ -102,6 +114,29 @@ public class CSClientSetupEvents {
    @SubscribeEvent
    public static void onRegisterMenuScreens(RegisterMenuScreensEvent event) {
       event.register((MenuType)CSMenuTypes.STARLIT_FACTORY.get(), StarlitFactoryScreen::new);
+   }
+
+   /**
+    * Arm poses of the GeckoLib weapons. Item#initializeClient is gone since 1.21.4, so this replaces the old
+    * ItemMixin hook.
+    */
+   @SubscribeEvent
+   public static void onRegisterClientExtensions(RegisterClientExtensionsEvent event) {
+      for (DeferredHolder<Item, ? extends Item> entry : CSItems.ITEMS.getEntries()) {
+         if (entry.get() instanceof CSGeoItem geoItem) {
+            event.registerItem(new IClientItemExtensions() {
+               @Override
+               public ArmPose getArmPose(LivingEntity entity, InteractionHand hand, ItemStack stack) {
+                  return geoItem.getArmPose();
+               }
+            }, entry.get());
+         }
+      }
+   }
+
+   @SubscribeEvent
+   public static void onRegisterRenderStateModifiers(RegisterRenderStateModifiersEvent event) {
+      CSWeaponArmPoses.onRegisterRenderStateModifiers(event);
    }
 
    @SubscribeEvent

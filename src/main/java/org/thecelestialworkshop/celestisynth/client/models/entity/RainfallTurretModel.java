@@ -11,7 +11,7 @@ import com.geckolib.model.data.EntityModelData;
 
 public class RainfallTurretModel extends GeoModel<RainfallTurret> {
    public Identifier getModelResource(RainfallTurret animatable) {
-      return Celestisynth.prefix("geo/rainfall_turret.geo.json");
+      return Celestisynth.prefix("rainfall_turret");
    }
 
    public Identifier getTextureResource(RainfallTurret animatable) {
@@ -19,7 +19,7 @@ public class RainfallTurretModel extends GeoModel<RainfallTurret> {
    }
 
    public Identifier getAnimationResource(RainfallTurret animatable) {
-      return Celestisynth.prefix("animations/rainfall_turret.animation.json");
+      return Celestisynth.prefix("rainfall_turret");
    }
 
    public void setCustomAnimations(RainfallTurret animatable, long instanceId, AnimationState<RainfallTurret> animationState) {

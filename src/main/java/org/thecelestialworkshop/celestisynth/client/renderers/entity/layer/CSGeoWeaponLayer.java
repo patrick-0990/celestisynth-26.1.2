@@ -1,96 +1,51 @@
 package org.thecelestialworkshop.celestisynth.client.renderers.entity.layer;
 
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.blaze3d.vertex.VertexFormat.Mode;
-import java.util.function.Function;
-import net.minecraft.util.Util;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderStateShard;
+import com.geckolib.constant.DataTickets;
+import com.geckolib.renderer.GeoItemRenderer;
+import com.geckolib.renderer.base.GeoRenderState;
+import com.geckolib.renderer.base.RenderPassInfo;
+import com.geckolib.renderer.layer.GeoRenderLayer;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.renderer.RenderStateShard.TextureStateShard;
-import net.minecraft.client.renderer.rendertype.RenderType.CompositeState;
-import net.minecraft.resources.Identifier;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.world.item.Item;
 import org.thecelestialworkshop.celestisynth.api.item.CSGeoItem;
-import com.geckolib.cache.model.BakedGeoModel;
-import com.geckolib.renderer.GeoItemRenderer;
-import com.geckolib.renderer.layer.GeoRenderLayer;
-import com.geckolib.util.Color;
+import org.thecelestialworkshop.celestisynth.util.Color;
 
-public class CSGeoWeaponLayer<T extends Item & CSGeoItem> extends GeoRenderLayer<T> {
-   private static final Function<Identifier, RenderType> EMISSIVE = Util.memoize(
-      tex -> RenderType.create(
-         "celestisynth_weapon_emissive",
-         DefaultVertexFormat.NEW_ENTITY,
-         Mode.QUADS,
-         1536,
-         true,
-         false,
-         CompositeState.builder()
-            .setShaderState(RenderStateShard.RENDERTYPE_ENTITY_TRANSLUCENT_EMISSIVE_SHADER)
-            .setTextureState(new TextureStateShard(tex, false, false))
-            .setTransparencyState(RenderStateShard.TRANSLUCENT_TRANSPARENCY)
-            .setWriteMaskState(RenderStateShard.COLOR_WRITE)
-            .setOverlayState(RenderStateShard.OVERLAY)
-            .createCompositeState(true)
-      )
-   );
-   public final GeoItemRenderer<T> geoRenderer;
+/**
+ * Draws the weapon a second time with a translucent emissive pass (the "celestial glow"), then the enchantment glint
+ * when the stack is enchanted.
+ */
+public class CSGeoWeaponLayer<T extends Item & CSGeoItem> extends GeoRenderLayer<T, GeoItemRenderer.RenderData, GeoRenderState> {
+   private static final int EMISSIVE_COLOR = Color.ofRGBA(1.0F, 1.0F, 1.0F, 0.5F).argbInt();
 
-   public CSGeoWeaponLayer(GeoItemRenderer<T> entityRendererIn) {
-      super(entityRendererIn);
-      this.geoRenderer = entityRendererIn;
+   public CSGeoWeaponLayer(GeoItemRenderer<T> renderer) {
+      super(renderer);
    }
 
-   protected RenderType getRenderTypeEyes(T animatable) {
-      return (RenderType)EMISSIVE.apply(this.getTextureResource(animatable));
+   protected RenderType getRenderTypeEyes(GeoRenderState renderState) {
+      return RenderTypes.entityTranslucentEmissive(this.getTextureResource(renderState));
    }
 
    protected RenderType getRenderTypeGlint() {
-      return RenderType.entityGlint();
+      return RenderTypes.entityGlint();
    }
 
-   public void render(
-      PoseStack poseStack,
-      T animatable,
-      BakedGeoModel bakedModel,
-      RenderType renderType,
-      MultiBufferSource bufferSource,
-      VertexConsumer buffer,
-      float partialTick,
-      int packedLight,
-      int packedOverlay
-   ) {
-      RenderType eyes = this.getRenderTypeEyes(animatable);
-      this.getRenderer()
-         .reRender(
-            bakedModel,
-            poseStack,
-            bufferSource,
-            animatable,
-            eyes,
-            bufferSource.getBuffer(eyes),
-            partialTick,
-            packedLight,
-            packedOverlay,
-            Color.ofRGBA(1.0F, 1.0F, 1.0F, 0.5F).argbInt()
-         );
-      if (this.geoRenderer.getCurrentItemStack().isEnchanted()) {
-         this.getRenderer()
-            .reRender(
-               bakedModel,
-               poseStack,
-               bufferSource,
-               animatable,
-               this.getRenderTypeGlint(),
-               bufferSource.getBuffer(this.getRenderTypeGlint()),
-               partialTick,
-               packedLight,
-               packedOverlay,
-               Color.WHITE.argbInt()
-            );
+   @Override
+   public void submitRenderTask(RenderPassInfo<GeoRenderState> renderPassInfo, SubmitNodeCollector renderTasks) {
+      if (!renderPassInfo.willRender()) {
+         return;
       }
+
+      GeoRenderState renderState = renderPassInfo.renderState();
+      int renderColor = renderPassInfo.renderColor();
+      renderState.addGeckolibData(DataTickets.RENDER_COLOR, EMISSIVE_COLOR);
+      this.renderer.submitRenderTasks(renderPassInfo, renderTasks.order(1), this.getRenderTypeEyes(renderState));
+      if (renderState.getOrDefaultGeckolibData(DataTickets.IS_ENCHANTED, false)) {
+         renderState.addGeckolibData(DataTickets.RENDER_COLOR, Color.WHITE.argbInt());
+         this.renderer.submitRenderTasks(renderPassInfo, renderTasks.order(2), this.getRenderTypeGlint());
+      }
+
+      renderState.addGeckolibData(DataTickets.RENDER_COLOR, renderColor);
    }
 }

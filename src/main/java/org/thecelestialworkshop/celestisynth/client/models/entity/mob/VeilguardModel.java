@@ -9,7 +9,7 @@ import com.geckolib.model.GeoModel;
 
 public class VeilguardModel extends GeoModel<Veilguard> {
    public Identifier getModelResource(Veilguard animatable) {
-      return Celestisynth.prefix("geo/mob/veilguard.geo.json");
+      return Celestisynth.prefix("mob/veilguard");
    }
 
    public Identifier getTextureResource(Veilguard animatable) {
@@ -17,7 +17,7 @@ public class VeilguardModel extends GeoModel<Veilguard> {
    }
 
    public Identifier getAnimationResource(Veilguard animatable) {
-      return Celestisynth.prefix("animations/mob/veilguard.animation.json");
+      return Celestisynth.prefix("mob/veilguard");
    }
 
    public void setCustomAnimations(Veilguard animatable, long instanceId, AnimationState<Veilguard> animationState) {

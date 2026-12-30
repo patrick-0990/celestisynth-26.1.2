@@ -7,7 +7,7 @@ import com.geckolib.model.GeoModel;
 
 public class CSEffectEntityModel extends GeoModel<CSEffectEntity> {
    public Identifier getModelResource(CSEffectEntity animatable) {
-      return Celestisynth.prefix("geo/" + animatable.getVisualType().getModel().getModelName() + ".geo.json");
+      return Celestisynth.prefix(animatable.getVisualType().getModel().getModelName());
    }
 
    public Identifier getTextureResource(CSEffectEntity animatable) {
@@ -24,6 +24,6 @@ public class CSEffectEntityModel extends GeoModel<CSEffectEntity> {
    }
 
    public Identifier getAnimationResource(CSEffectEntity animatable) {
-      return Celestisynth.prefix("animations/cs_effect.animation.json");
+      return Celestisynth.prefix("cs_effect");
    }
 }

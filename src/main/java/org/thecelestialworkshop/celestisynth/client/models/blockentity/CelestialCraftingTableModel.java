@@ -7,11 +7,11 @@ import com.geckolib.model.GeoModel;
 
 public class CelestialCraftingTableModel extends GeoModel<CelestialCraftingTableBlockEntity> {
    public Identifier getAnimationResource(CelestialCraftingTableBlockEntity animatable) {
-      return Celestisynth.prefix("animations/celestial_crafting_table.animation.json");
+      return Celestisynth.prefix("celestial_crafting_table");
    }
 
    public Identifier getModelResource(CelestialCraftingTableBlockEntity animatable) {
-      return Celestisynth.prefix("geo/celestial_crafting_table.geo.json");
+      return Celestisynth.prefix("celestial_crafting_table");
    }
 
    public Identifier getTextureResource(CelestialCraftingTableBlockEntity entity) {

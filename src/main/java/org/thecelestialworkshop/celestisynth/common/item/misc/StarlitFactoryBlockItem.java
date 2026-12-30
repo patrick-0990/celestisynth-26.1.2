@@ -1,81 +1,70 @@
 package org.thecelestialworkshop.celestisynth.common.item.misc;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-import java.util.function.Consumer;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
-import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.Item.Properties;
-import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
-import org.thecelestialworkshop.celestisynth.Celestisynth;
-import com.geckolib.animatable.GeoAnimatable;
-import com.geckolib.animatable.SingletonGeoAnimatable;
+import com.google.common.base.Suppliers;
+import com.geckolib.animatable.GeoItem;
+import com.geckolib.animatable.client.GeoRenderProvider;
 import com.geckolib.animatable.instance.AnimatableInstanceCache;
-import com.geckolib.animatable.instance.SingletonAnimatableInstanceCache;
-import com.geckolib.animation.AnimationController;
-import com.geckolib.animation.AnimationState;
-import com.geckolib.animation.object.PlayState;
 import com.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
-import com.geckolib.cache.model.GeoBone;
+import com.geckolib.animation.AnimationController;
+import com.geckolib.animation.object.PlayState;
 import com.geckolib.model.GeoModel;
 import com.geckolib.renderer.GeoItemRenderer;
-import com.geckolib.util.Color;
-import com.geckolib.util.RenderUtil;
+import com.geckolib.renderer.base.GeoRenderState;
+import com.geckolib.util.GeckoLibUtil;
+import java.util.function.Consumer;
+import java.util.function.Supplier;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.level.block.Block;
+import org.jetbrains.annotations.Nullable;
+import org.thecelestialworkshop.celestisynth.Celestisynth;
+import org.thecelestialworkshop.celestisynth.client.renderers.entity.layer.PulsingGlowGeoLayer;
 
-public class StarlitFactoryBlockItem extends BlockItem implements GeoAnimatable {
-   private AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache(this);
+public class StarlitFactoryBlockItem extends BlockItem implements GeoItem {
+   private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
    public StarlitFactoryBlockItem(Block block, Properties properties) {
       super(block, properties);
-      SingletonGeoAnimatable.registerSyncedAnimatable(this);
+      GeoItem.registerSyncedAnimatable(this);
    }
 
-   public void initializeClient(Consumer<IClientItemExtensions> consumer) {
-      consumer.accept(new IClientItemExtensions() {
-         private StarlitFactoryBlockItem.StarlitFactoryBlockItemRenderer renderer;
+   @Override
+   public void createGeoRenderer(Consumer<GeoRenderProvider> consumer) {
+      consumer.accept(new GeoRenderProvider() {
+         private final Supplier<StarlitFactoryBlockItem.StarlitFactoryBlockItemRenderer> renderer = Suppliers.memoize(
+            StarlitFactoryBlockItem.StarlitFactoryBlockItemRenderer::new
+         );
 
-         public BlockEntityWithoutLevelRenderer getCustomRenderer() {
-            if (this.renderer == null) {
-               this.renderer = new StarlitFactoryBlockItem.StarlitFactoryBlockItemRenderer();
-            }
-
-            return this.renderer;
+         @Override
+         public @Nullable GeoItemRenderer<?> getGeoItemRenderer() {
+            return this.renderer.get();
          }
       });
    }
 
+   @Override
    public void registerControllers(ControllerRegistrar controllerRegistrar) {
-      controllerRegistrar.add(new AnimationController(this, "controller", 0, this::predicate));
+      controllerRegistrar.add(new AnimationController<>("controller", 0, test -> PlayState.STOP));
    }
 
-   private <T extends GeoAnimatable> PlayState predicate(AnimationState<T> tAnimationState) {
-      return PlayState.STOP;
-   }
-
+   @Override
    public AnimatableInstanceCache getAnimatableInstanceCache() {
       return this.cache;
    }
 
-   public double getTick(Object itemStack) {
-      return RenderUtil.getCurrentTick();
-   }
-
    public static class StarlitFactoryBlockItemModel extends GeoModel<StarlitFactoryBlockItem> {
+      @Override
       public Identifier getAnimationResource(StarlitFactoryBlockItem animatable) {
-         return Celestisynth.prefix("animations/starlit_factory.animation.json");
+         return Celestisynth.prefix("starlit_factory");
       }
 
-      public Identifier getModelResource(StarlitFactoryBlockItem animatable) {
-         return Celestisynth.prefix("geo/starlit_factory.geo.json");
+      @Override
+      public Identifier getModelResource(GeoRenderState renderState) {
+         return Celestisynth.prefix("starlit_factory");
       }
 
-      public Identifier getTextureResource(StarlitFactoryBlockItem entity) {
+      @Override
+      public Identifier getTextureResource(GeoRenderState renderState) {
          return Celestisynth.prefix("textures/block/starlit_factory.png");
       }
    }
@@ -85,37 +74,7 @@ public class StarlitFactoryBlockItem extends BlockItem implements GeoAnimatable 
 
       public StarlitFactoryBlockItemRenderer() {
          super(new StarlitFactoryBlockItem.StarlitFactoryBlockItemModel());
-      }
-
-      public void renderRecursively(
-         PoseStack poseStack,
-         StarlitFactoryBlockItem animatable,
-         GeoBone bone,
-         RenderType renderType,
-         MultiBufferSource bufferSource,
-         VertexConsumer buffer,
-         boolean isReRender,
-         float partialTick,
-         int packedLight,
-         int packedOverlay,
-         int colour
-      ) {
-         super.renderRecursively(poseStack, animatable, bone, renderType, bufferSource, buffer, isReRender, partialTick, packedLight, packedOverlay, colour);
-         assert Minecraft.getInstance().player != null;
-         float modifiedAlpha = 0.6F + Mth.sin(Minecraft.getInstance().player.tickCount * 0.4F) * 0.4F;
-         super.renderRecursively(
-            poseStack,
-            animatable,
-            bone,
-            renderType,
-            bufferSource,
-            bufferSource.getBuffer(RenderType.eyes(GLOW_LAYER)),
-            isReRender,
-            partialTick,
-            packedLight,
-            packedOverlay,
-            Color.ofRGBA(modifiedAlpha, modifiedAlpha, modifiedAlpha, 1.0F).argbInt()
-         );
+         this.withRenderLayer(renderer -> new PulsingGlowGeoLayer<>(renderer, GLOW_LAYER, 0.4F));
       }
    }
 }

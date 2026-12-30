@@ -7,11 +7,11 @@ import com.geckolib.model.GeoModel;
 
 public class StarlitFactoryModel extends GeoModel<StarlitFactoryBlockEntity> {
    public Identifier getAnimationResource(StarlitFactoryBlockEntity animatable) {
-      return Celestisynth.prefix("animations/starlit_factory.animation.json");
+      return Celestisynth.prefix("starlit_factory");
    }
 
    public Identifier getModelResource(StarlitFactoryBlockEntity animatable) {
-      return Celestisynth.prefix("geo/starlit_factory.geo.json");
+      return Celestisynth.prefix("starlit_factory");
    }
 
    public Identifier getTextureResource(StarlitFactoryBlockEntity entity) {

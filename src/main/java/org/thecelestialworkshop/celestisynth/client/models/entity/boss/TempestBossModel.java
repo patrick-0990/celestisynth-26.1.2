@@ -7,7 +7,7 @@ import com.geckolib.model.GeoModel;
 
 public class TempestBossModel extends GeoModel<TempestBoss> {
    public Identifier getModelResource(TempestBoss animatable) {
-      return Celestisynth.prefix("geo/tempest.geo.json");
+      return Celestisynth.prefix("tempest");
    }
 
    public Identifier getTextureResource(TempestBoss animatable) {
@@ -15,6 +15,6 @@ public class TempestBossModel extends GeoModel<TempestBoss> {
    }
 
    public Identifier getAnimationResource(TempestBoss animatable) {
-      return Celestisynth.prefix("animations/tempest.animation.json");
+      return Celestisynth.prefix("tempest");
    }
 }

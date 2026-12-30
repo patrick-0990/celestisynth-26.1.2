@@ -7,7 +7,7 @@ import com.geckolib.model.GeoModel;
 
 public class StarMonolithModel extends GeoModel<StarMonolith> {
    public Identifier getModelResource(StarMonolith animatable) {
-      return Celestisynth.prefix("geo/mob/star_monolith.geo.json");
+      return Celestisynth.prefix("mob/star_monolith");
    }
 
    public Identifier getTextureResource(StarMonolith animatable) {
@@ -21,6 +21,6 @@ public class StarMonolithModel extends GeoModel<StarMonolith> {
    }
 
    public Identifier getAnimationResource(StarMonolith animatable) {
-      return Celestisynth.prefix("animations/mob/star_monolith.animation.json");
+      return Celestisynth.prefix("mob/star_monolith");
    }
 }
