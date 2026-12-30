@@ -3,10 +3,11 @@ package org.thecelestialworkshop.celestisynth.client.particles;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
-import net.minecraft.client.particle.ParticleRenderType;
+import net.minecraft.client.particle.SingleQuadParticle;
 import net.minecraft.client.particle.SimpleAnimatedParticle;
 import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.util.RandomSource;
 import net.minecraft.util.Mth;
 
 public class BreezebrokenParticle extends SimpleAnimatedParticle {
@@ -44,8 +45,8 @@ public class BreezebrokenParticle extends SimpleAnimatedParticle {
       this.alpha = Mth.clamp(value, 0.0F, 1.0F);
    }
 
-   public ParticleRenderType getRenderType() {
-      return ParticleRenderType.PARTICLE_SHEET_OPAQUE;
+   public SingleQuadParticle.Layer getLayer() {
+      return SingleQuadParticle.Layer.OPAQUE;
    }
 
    public void move(double pX, double pY, double pZ) {
@@ -61,7 +62,7 @@ public class BreezebrokenParticle extends SimpleAnimatedParticle {
       }
 
       public Particle createParticle(
-         SimpleParticleType pType, ClientLevel pLevel, double pX, double pY, double pZ, double pXSpeed, double pYSpeed, double pZSpeed
+         SimpleParticleType pType, ClientLevel pLevel, double pX, double pY, double pZ, double pXSpeed, double pYSpeed, double pZSpeed, RandomSource pRandom
       ) {
          return new BreezebrokenParticle(pLevel, pX, pY, pZ, pXSpeed, pYSpeed, pZSpeed, this.sprites);
       }

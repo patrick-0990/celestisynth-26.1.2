@@ -3,10 +3,11 @@ package org.thecelestialworkshop.celestisynth.client.particles;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
-import net.minecraft.client.particle.ParticleRenderType;
+import net.minecraft.client.particle.SingleQuadParticle;
 import net.minecraft.client.particle.SnowflakeParticle;
 import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.util.RandomSource;
 import net.minecraft.util.Mth;
 
 public class SlowFallParticle extends SnowflakeParticle {
@@ -21,8 +22,8 @@ public class SlowFallParticle extends SnowflakeParticle {
       this.alpha = Mth.lerp(progress, 1.0F, 0.0F);
    }
 
-   public ParticleRenderType getRenderType() {
-      return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
+   public SingleQuadParticle.Layer getLayer() {
+      return SingleQuadParticle.Layer.TRANSLUCENT;
    }
 
    public static class Ash extends SlowFallParticle {
@@ -50,7 +51,7 @@ public class SlowFallParticle extends SnowflakeParticle {
 
          @Override
          public Particle createParticle(
-            SimpleParticleType pType, ClientLevel pLevel, double pX, double pY, double pZ, double pXSpeed, double pYSpeed, double pZSpeed
+            SimpleParticleType pType, ClientLevel pLevel, double pX, double pY, double pZ, double pXSpeed, double pYSpeed, double pZSpeed, RandomSource pRandom
          ) {
             return new SlowFallParticle.Ash(pLevel, pX, pY, pZ, pXSpeed, pYSpeed, pZSpeed, this.sprites);
          }
@@ -65,7 +66,7 @@ public class SlowFallParticle extends SnowflakeParticle {
       }
 
       public Particle createParticle(
-         SimpleParticleType pType, ClientLevel pLevel, double pX, double pY, double pZ, double pXSpeed, double pYSpeed, double pZSpeed
+         SimpleParticleType pType, ClientLevel pLevel, double pX, double pY, double pZ, double pXSpeed, double pYSpeed, double pZSpeed, RandomSource pRandom
       ) {
          return new SlowFallParticle(pLevel, pX, pY, pZ, pXSpeed, pYSpeed, pZSpeed, this.sprites);
       }

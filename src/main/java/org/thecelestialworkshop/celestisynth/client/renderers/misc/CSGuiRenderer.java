@@ -1,32 +1,24 @@
 package org.thecelestialworkshop.celestisynth.client.renderers.misc;
 
-import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.renderer.MultiBufferSource.BufferSource;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
 import net.neoforged.neoforge.client.event.RenderGuiEvent;
-import org.joml.Matrix4f;
 import org.thecelestialworkshop.celestisynth.api.mixin.PlayerMixinSupport;
 import org.thecelestialworkshop.celestisynth.manager.CSConfigManager;
-import com.geckolib.util.Color;
+import org.thecelestialworkshop.celestisynth.util.Color;
 
 public class CSGuiRenderer {
    public RenderGuiEvent event;
-   public GuiGraphics gui;
-   public PoseStack pose;
-   public Matrix4f poseMatrix;
-   public BufferSource buffer;
+   public GuiGraphicsExtractor gui;
    public Font font;
 
    public CSGuiRenderer(RenderGuiEvent event) {
       this.event = event;
       this.gui = event.getGuiGraphics();
-      this.pose = this.gui.pose();
-      this.poseMatrix = this.pose.last().pose();
-      this.buffer = this.gui.bufferSource();
       this.font = Minecraft.getInstance().font;
    }
 
@@ -58,19 +50,27 @@ public class CSGuiRenderer {
             float txt = textLength / 2.0F;
             float xOffset = -(this.getWidth() / 8.0F) * 1.3F;
             float yOffset = -(this.getHeight() / 8.0F * 1.3F) + 7.5F;
-            this.font
-               .drawInBatch8xOutline(
-                  text.getVisualOrderText(),
-                  pointerX + xOffset - txt,
-                  pointerY + yOffset,
-                  pulse.argbInt(),
-                  modifiedPulse.argbInt(),
-                  this.poseMatrix.scale(1.5F),
-                  this.buffer,
-                  15728880
-               );
-            this.poseMatrix.normal().scale(1.5F);
+            // The chant is drawn at 1.5x scale, as the 1.21.1 code did by scaling the GUI pose.
+            this.gui.pose().pushMatrix();
+            this.gui.pose().scale(1.5F);
+            this.drawOutlined(
+               text.getVisualOrderText(), (int)(pointerX + xOffset - txt), (int)(pointerY + yOffset), pulse.argbInt(), modifiedPulse.argbInt()
+            );
+            this.gui.pose().popMatrix();
          }
       }
+   }
+
+   /** GUI version of Font#drawInBatch8xOutline: the text in the outline color around each of the 8 neighbouring pixels. */
+   private void drawOutlined(FormattedCharSequence text, int x, int y, int color, int outlineColor) {
+      for (int dx = -1; dx <= 1; dx++) {
+         for (int dy = -1; dy <= 1; dy++) {
+            if (dx != 0 || dy != 0) {
+               this.gui.text(this.font, text, x + dx, y + dy, outlineColor, false);
+            }
+         }
+      }
+
+      this.gui.text(this.font, text, x, y, color, false);
    }
 }

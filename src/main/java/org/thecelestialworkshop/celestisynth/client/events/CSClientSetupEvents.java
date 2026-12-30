@@ -135,6 +135,7 @@ public class CSClientSetupEvents {
    @SubscribeEvent
    public static void onRegisterRenderStateModifiers(RegisterRenderStateModifiersEvent event) {
       CSWeaponArmPoses.onRegisterRenderStateModifiers(event);
+      CSClientMiscEvents.onRegisterRenderStateModifiers(event);
    }
 
    @SubscribeEvent

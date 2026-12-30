@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.ListIterator;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -14,7 +14,8 @@ import net.minecraft.network.chat.Style;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.client.event.RenderTooltipEvent.Color;
+import net.neoforged.neoforge.client.event.RenderTooltipEvent.Texture;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.neoforged.neoforge.client.event.RenderTooltipEvent.GatherComponents;
 import org.thecelestialworkshop.celestisynth.Celestisynth;
 import org.thecelestialworkshop.celestisynth.api.item.CSWeapon;
@@ -88,13 +89,15 @@ public class CSTooltipRenderer {
       }
    }
 
-   public static void manageTooltipColors(Color event) {
-      int argb = -16777216;
+   /**
+    * Celestial items get a gold-to-teal frame on a dark blue background. RenderTooltipEvent.Color is gone (tooltips are
+    * sprites now), so the same colors live in the celestisynth:tooltip/celestial_background and _frame sprites.
+    */
+   public static final Identifier CELESTIAL_TOOLTIP_STYLE = Celestisynth.prefix("celestial");
+
+   public static void manageTooltipStyle(Texture event) {
       if (event.getItemStack().getRarity() == CSRarityTypes.celestial()) {
-         event.setBackgroundStart(argb + 2);
-         event.setBackgroundEnd(argb + 63);
-         event.setBorderStart(argb + 15382543);
-         event.setBorderEnd(argb + 450225);
+         event.setTexture(CELESTIAL_TOOLTIP_STYLE);
       }
    }
 
@@ -102,7 +105,7 @@ public class CSTooltipRenderer {
    }
 
    public static class BorderRenderer implements ClientTooltipComponent {
-      public int getHeight() {
+      public int getHeight(Font pFont) {
          return 16;
       }
 
@@ -110,17 +113,17 @@ public class CSTooltipRenderer {
          return 320;
       }
 
-      public void renderImage(Font pFont, int pX, int pY, GuiGraphics pGuiGraphics) {
+      public void extractImage(Font pFont, int pX, int pY, int pWidth, int pHeight, GuiGraphicsExtractor pGuiGraphics) {
          int width = pGuiGraphics.guiWidth() / 16 / 3;
-         int positionHeight = this.getHeight() / 4;
+         int positionHeight = this.getHeight(pFont) / 4;
 
          for (int i = 0; i < width; i++) {
             if (i == 0) {
-               pGuiGraphics.blit(CSTooltipRenderer.TOOLTIP_EXTRAS, pX, pY + positionHeight, 0, 0, 16, 5);
+               pGuiGraphics.blit(RenderPipelines.GUI_TEXTURED, CSTooltipRenderer.TOOLTIP_EXTRAS, pX, pY + positionHeight, 0, 0, 16, 5, 256, 256);
             } else if (i == width - 1) {
-               pGuiGraphics.blit(CSTooltipRenderer.TOOLTIP_EXTRAS, pX + i * 16, pY + positionHeight, 32, 0, 16, 5);
+               pGuiGraphics.blit(RenderPipelines.GUI_TEXTURED, CSTooltipRenderer.TOOLTIP_EXTRAS, pX + i * 16, pY + positionHeight, 32, 0, 16, 5, 256, 256);
             } else {
-               pGuiGraphics.blit(CSTooltipRenderer.TOOLTIP_EXTRAS, pX + i * 16, pY + positionHeight, 16, 0, 16, 5);
+               pGuiGraphics.blit(RenderPipelines.GUI_TEXTURED, CSTooltipRenderer.TOOLTIP_EXTRAS, pX + i * 16, pY + positionHeight, 16, 0, 16, 5, 256, 256);
             }
          }
       }
@@ -130,7 +133,7 @@ public class CSTooltipRenderer {
    }
 
    public record MenuRenderer(int tab) implements ClientTooltipComponent {
-      public int getHeight() {
+      public int getHeight(Font pFont) {
          return 22;
       }
 
@@ -138,19 +141,19 @@ public class CSTooltipRenderer {
          return 40;
       }
 
-      public void renderImage(Font pFont, int pX, int pY, GuiGraphics pGuiGraphics) {
+      public void extractImage(Font pFont, int pX, int pY, int pWidth, int pHeight, GuiGraphicsExtractor pGuiGraphics) {
          int moveToCenter = 0;
          int otherOffset = 60;
          if (this.tab == 0) {
-            pGuiGraphics.blit(CSTooltipRenderer.TOOLTIP_EXTRAS, pX + moveToCenter, pY, 0, 5, 49, 10);
+            pGuiGraphics.blit(RenderPipelines.GUI_TEXTURED, CSTooltipRenderer.TOOLTIP_EXTRAS, pX + moveToCenter, pY, 0, 5, 49, 10, 256, 256);
          } else {
-            pGuiGraphics.blit(CSTooltipRenderer.TOOLTIP_EXTRAS, pX + moveToCenter, pY, 49, 5, 49, 10);
+            pGuiGraphics.blit(RenderPipelines.GUI_TEXTURED, CSTooltipRenderer.TOOLTIP_EXTRAS, pX + moveToCenter, pY, 49, 5, 49, 10, 256, 256);
          }
 
          if (this.tab == 1) {
-            pGuiGraphics.blit(CSTooltipRenderer.TOOLTIP_EXTRAS, pX + moveToCenter + otherOffset, pY, 0, 16, 41, 11);
+            pGuiGraphics.blit(RenderPipelines.GUI_TEXTURED, CSTooltipRenderer.TOOLTIP_EXTRAS, pX + moveToCenter + otherOffset, pY, 0, 16, 41, 11, 256, 256);
          } else {
-            pGuiGraphics.blit(CSTooltipRenderer.TOOLTIP_EXTRAS, pX + moveToCenter + otherOffset, pY, 41, 16, 41, 11);
+            pGuiGraphics.blit(RenderPipelines.GUI_TEXTURED, CSTooltipRenderer.TOOLTIP_EXTRAS, pX + moveToCenter + otherOffset, pY, 41, 16, 41, 11, 256, 256);
          }
       }
    }

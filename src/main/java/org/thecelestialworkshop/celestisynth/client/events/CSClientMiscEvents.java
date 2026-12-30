@@ -8,7 +8,14 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.RenderGuiEvent.Post;
 import net.neoforged.neoforge.client.event.RenderLivingEvent.Pre;
-import net.neoforged.neoforge.client.event.RenderTooltipEvent.Color;
+import net.neoforged.neoforge.client.event.RenderTooltipEvent.Texture;
+import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent;
+import net.minecraft.client.renderer.entity.EntityRenderer;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
+import net.minecraft.util.context.ContextKey;
+import net.minecraft.world.entity.LivingEntity;
+import org.thecelestialworkshop.celestisynth.Celestisynth;
 import net.neoforged.neoforge.client.event.RenderTooltipEvent.GatherComponents;
 import net.neoforged.neoforge.client.event.ScreenEvent.Opening;
 import net.neoforged.neoforge.client.event.ViewportEvent.ComputeCameraAngles;
@@ -60,18 +67,31 @@ public class CSClientMiscEvents {
       return data != null && data.getBooleanOr("cs.hasAnimationBegun", false);
    }
 
-   @SubscribeEvent
-   public static void onLivingRender(Pre<?, ?> event) {
-      CSEntityCapabilityProvider.get(event.getEntity()).ifPresent(data -> {
-         if (data.getTrueInvisibility() > 0) {
-            event.setCanceled(true);
-         }
-      });
+   /** Set on living render states: the render event no longer carries the entity, only its state. */
+   public static final ContextKey<Boolean> TRUE_INVISIBLE = new ContextKey<>(Celestisynth.prefix("true_invisible"));
+
+   @SuppressWarnings("unchecked")
+   public static void onRegisterRenderStateModifiers(RegisterRenderStateModifiersEvent event) {
+      Class<? extends EntityRenderer<? extends LivingEntity, ? extends LivingEntityRenderState>> renderer =
+         (Class<? extends EntityRenderer<? extends LivingEntity, ? extends LivingEntityRenderState>>)(Class<?>)LivingEntityRenderer.class;
+      event.<LivingEntity, LivingEntityRenderState>registerEntityModifier(
+         renderer,
+         (entity, state) -> state.setRenderData(
+            TRUE_INVISIBLE, CSEntityCapabilityProvider.get(entity).map(data -> data.getTrueInvisibility() > 0).orElse(false)
+         )
+      );
    }
 
    @SubscribeEvent
-   public static void onTooltipColor(Color event) {
-      CSTooltipRenderer.manageTooltipColors(event);
+   public static void onLivingRender(Pre<?, ?, ?> event) {
+      if (Boolean.TRUE.equals(event.getRenderState().getRenderData(TRUE_INVISIBLE))) {
+         event.setCanceled(true);
+      }
+   }
+
+   @SubscribeEvent
+   public static void onTooltipTexture(Texture event) {
+      CSTooltipRenderer.manageTooltipStyle(event);
    }
 
    @SubscribeEvent
@@ -95,7 +115,7 @@ public class CSClientMiscEvents {
             checkAndSetAngle(event, player.getMainHandItem());
          }
 
-         float delta = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false);
+         float delta = Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
          float ticksExistedDelta = player.tickCount + delta;
          float intensity = supportedPlayer.getScreenShakeIntensity();
          float duration = supportedPlayer.getScreenShakeDuration();

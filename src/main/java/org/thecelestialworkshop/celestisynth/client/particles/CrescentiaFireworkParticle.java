@@ -4,6 +4,7 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.util.RandomSource;
 import org.thecelestialworkshop.celestisynth.client.particles.SlowFallParticle.Provider;
 
 public class CrescentiaFireworkParticle extends SlowFallParticle {
@@ -21,9 +22,9 @@ public class CrescentiaFireworkParticle extends SlowFallParticle {
 
       @Override
       public Particle createParticle(
-         SimpleParticleType pType, ClientLevel pLevel, double pX, double pY, double pZ, double pXSpeed, double pYSpeed, double pZSpeed
+         SimpleParticleType pType, ClientLevel pLevel, double pX, double pY, double pZ, double pXSpeed, double pYSpeed, double pZSpeed, RandomSource pRandom
       ) {
-         Particle particle = new CrescentiaFireworkParticle(pLevel, pX, pY, pZ, pXSpeed, pYSpeed, pZSpeed, this.sprites);
+         CrescentiaFireworkParticle particle = new CrescentiaFireworkParticle(pLevel, pX, pY, pZ, pXSpeed, pYSpeed, pZSpeed, this.sprites);
          particle.setColor(1.0F, 1.0F, 1.0F);
          return particle;
       }
@@ -36,9 +37,9 @@ public class CrescentiaFireworkParticle extends SlowFallParticle {
 
       @Override
       public Particle createParticle(
-         SimpleParticleType pType, ClientLevel pLevel, double pX, double pY, double pZ, double pXSpeed, double pYSpeed, double pZSpeed
+         SimpleParticleType pType, ClientLevel pLevel, double pX, double pY, double pZ, double pXSpeed, double pYSpeed, double pZSpeed, RandomSource pRandom
       ) {
-         Particle particle = new CrescentiaFireworkParticle(pLevel, pX, pY, pZ, pXSpeed, pYSpeed, pZSpeed, this.sprites);
+         CrescentiaFireworkParticle particle = new CrescentiaFireworkParticle(pLevel, pX, pY, pZ, pXSpeed, pYSpeed, pZSpeed, this.sprites);
          particle.setColor(1.0F, 1.0F, 1.0F);
          return particle;
       }
@@ -51,9 +52,9 @@ public class CrescentiaFireworkParticle extends SlowFallParticle {
 
       @Override
       public Particle createParticle(
-         SimpleParticleType pType, ClientLevel pLevel, double pX, double pY, double pZ, double pXSpeed, double pYSpeed, double pZSpeed
+         SimpleParticleType pType, ClientLevel pLevel, double pX, double pY, double pZ, double pXSpeed, double pYSpeed, double pZSpeed, RandomSource pRandom
       ) {
-         Particle particle = new CrescentiaFireworkParticle(pLevel, pX, pY, pZ, pXSpeed, pYSpeed, pZSpeed, this.sprites);
+         CrescentiaFireworkParticle particle = new CrescentiaFireworkParticle(pLevel, pX, pY, pZ, pXSpeed, pYSpeed, pZSpeed, this.sprites);
          particle.setColor(1.0F, 1.0F, 1.0F);
          return particle;
       }
