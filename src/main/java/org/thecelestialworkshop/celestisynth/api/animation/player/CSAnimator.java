@@ -1,34 +1,35 @@
 package org.thecelestialworkshop.celestisynth.api.animation.player;
 
-import dev.kosmx.playerAnim.api.firstPerson.FirstPersonMode;
-import dev.kosmx.playerAnim.api.layered.AnimationStack;
-import dev.kosmx.playerAnim.api.layered.IAnimation;
-import dev.kosmx.playerAnim.api.layered.ModifierLayer;
-import dev.kosmx.playerAnim.api.layered.modifier.AdjustmentModifier;
-import dev.kosmx.playerAnim.api.layered.modifier.MirrorModifier;
-import dev.kosmx.playerAnim.api.layered.modifier.AdjustmentModifier.PartModifier;
-import dev.kosmx.playerAnim.core.util.Vec3f;
-import dev.kosmx.playerAnim.minecraftApi.PlayerAnimationAccess;
+import com.zigythebird.playeranim.animation.AvatarAnimManager;
+import com.zigythebird.playeranim.api.PlayerAnimationAccess;
+import com.zigythebird.playeranimcore.animation.AnimationData;
+import com.zigythebird.playeranimcore.animation.layered.IAnimation;
+import com.zigythebird.playeranimcore.animation.layered.ModifierLayer;
+import com.zigythebird.playeranimcore.animation.layered.modifier.AdjustmentModifier;
+import com.zigythebird.playeranimcore.animation.layered.modifier.AdjustmentModifier.PartModifier;
+import com.zigythebird.playeranimcore.animation.layered.modifier.MirrorModifier;
+import com.zigythebird.playeranimcore.math.Vec3f;
 import java.util.IdentityHashMap;
 import java.util.Map;
 import java.util.Optional;
-import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.world.entity.Avatar;
 import net.minecraft.world.InteractionHand;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import org.thecelestialworkshop.celestisynth.common.item.weapons.RainfallSerenityItem;
 
 public class CSAnimator {
-   public static final Map<AbstractClientPlayer, ModifierLayer<IAnimation>> animationData = new IdentityHashMap();
-   public static final Map<AbstractClientPlayer, ModifierLayer<IAnimation>> otherAnimationData = new IdentityHashMap();
-   public static final Map<AbstractClientPlayer, ModifierLayer<IAnimation>> mirroredAnimationData = new IdentityHashMap();
+   public static final Map<Avatar, ModifierLayer<IAnimation>> animationData = new IdentityHashMap<>();
+   public static final Map<Avatar, ModifierLayer<IAnimation>> otherAnimationData = new IdentityHashMap<>();
+   public static final Map<Avatar, ModifierLayer<IAnimation>> mirroredAnimationData = new IdentityHashMap<>();
 
    public static void registerAnimationLayer(FMLClientSetupEvent event) {
       PlayerAnimationAccess.REGISTER_ANIMATION_EVENT.register(CSAnimator::registerPlayerAnimation);
    }
 
-   public static void registerPlayerAnimation(AbstractClientPlayer player, AnimationStack stack) {
-      ModifierLayer<IAnimation> layer = new ModifierLayer();
-      layer.addModifier(new AdjustmentModifier(partName -> {
+   public static void registerPlayerAnimation(Avatar player, AvatarAnimManager stack) {
+      ModifierLayer<IAnimation> layer = new ModifierLayer<>();
+      layer.addModifier(new AdjustmentModifier((String partName, AnimationData data) -> {
+         boolean firstPersonPass = data != null && data.isFirstPersonPass();
          float xRotMod = 0.0F;
          float yRotMod = 0.0F;
          float zRotMod = 0.0F;
@@ -42,15 +43,15 @@ public class CSAnimator {
             float rSplit0 = rotationSplit(player.getXRot(), f0, f1);
             if (checkHand) {
                switch (partName) {
-                  case "leftArm":
+                  case "left_arm":
                      xRotMod = (float)Math.toRadians(player.getXRot()) / 6.0F;
-                     if (FirstPersonMode.isFirstPersonPass()) {
+                     if (firstPersonPass) {
                         xMod = rSplit0;
                      }
                      break;
-                  case "rightArm":
+                  case "right_arm":
                      zRotMod = (float)(-Math.toRadians(player.getXRot()));
-                     if (FirstPersonMode.isFirstPersonPass()) {
+                     if (firstPersonPass) {
                         xMod = rSplit0;
                      }
                      break;
@@ -62,15 +63,15 @@ public class CSAnimator {
                }
             } else {
                switch (partName) {
-                  case "rightArm":
+                  case "right_arm":
                      xRotMod = (float)(-Math.toRadians(player.getXRot())) / 6.0F;
-                     if (FirstPersonMode.isFirstPersonPass()) {
+                     if (firstPersonPass) {
                         xMod = -rSplit0;
                      }
                      break;
-                  case "leftArm":
+                  case "left_arm":
                      zRotMod = (float)Math.toRadians(player.getXRot());
-                     if (FirstPersonMode.isFirstPersonPass()) {
+                     if (firstPersonPass) {
                         xMod = -rSplit0;
                      }
                      break;
@@ -84,7 +85,7 @@ public class CSAnimator {
          }
 
          if (player.isCrouching()) {
-            if (partName.equals("rightArm") || partName.equals("leftArm")) {
+            if (partName.equals("right_arm") || partName.equals("left_arm")) {
                yMod += 3.0F;
             }
 
@@ -97,10 +98,10 @@ public class CSAnimator {
       }), 0);
       stack.addAnimLayer(6900, layer);
       animationData.put(player, layer);
-      ModifierLayer<IAnimation> layerOther = new ModifierLayer();
+      ModifierLayer<IAnimation> layerOther = new ModifierLayer<>();
       stack.addAnimLayer(1, layerOther);
       otherAnimationData.put(player, layerOther);
-      ModifierLayer<IAnimation> layerMirrored = new ModifierLayer();
+      ModifierLayer<IAnimation> layerMirrored = new ModifierLayer<>();
       layerMirrored.addModifier(new MirrorModifier(), 0);
       layer.addModifier(new AdjustmentModifier(partName -> {
          float xRotMod = 0.0F;
@@ -110,7 +111,7 @@ public class CSAnimator {
          float yMod = 0.0F;
          float zMod = 0.0F;
          if (player.isCrouching()) {
-            if (partName.equals("rightArm") || partName.equals("leftArm")) {
+            if (partName.equals("right_arm") || partName.equals("left_arm")) {
                yMod -= 3.0F;
             }
 

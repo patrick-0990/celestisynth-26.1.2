@@ -1,9 +1,9 @@
 package org.thecelestialworkshop.celestisynth.common.network.c2s;
 
-import dev.kosmx.playerAnim.api.layered.IAnimation;
-import dev.kosmx.playerAnim.api.layered.ModifierLayer;
+import com.zigythebird.playeranimcore.animation.layered.IAnimation;
+import com.zigythebird.playeranimcore.animation.layered.ModifierLayer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.world.entity.Avatar;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -38,32 +38,34 @@ public record UpdateAnimationToAllPacket(int layerIndex, int playerId, Identifie
       ctx.enqueueWork(() -> {
          Minecraft instance = Minecraft.getInstance();
          Entity player = instance.level.getEntity(packet.playerId);
-         animatePlayer(packet.layerIndex, packet.animId, (AbstractClientPlayer)player);
+         if (player instanceof Avatar avatar) {
+            animatePlayer(packet.layerIndex, packet.animId, avatar);
+         }
       });
    }
 
-   public static void animatePlayer(int layerIndex, Identifier animId, AbstractClientPlayer player) {
+   public static void animatePlayer(int layerIndex, Identifier animId, Avatar player) {
       ModifierLayer<IAnimation> layer = switch (layerIndex) {
-         case 0 -> (ModifierLayer)CSAnimator.animationData.get(player);
-         case 1 -> (ModifierLayer)CSAnimator.otherAnimationData.get(player);
-         case 2 -> (ModifierLayer)CSAnimator.mirroredAnimationData.get(player);
+         case 0 -> CSAnimator.animationData.get(player);
+         case 1 -> CSAnimator.otherAnimationData.get(player);
+         case 2 -> CSAnimator.mirroredAnimationData.get(player);
          default -> throw new IllegalStateException("Invalid layer index!");
       };
       if (layer != null) {
-         PlayerAnimationContainer animation = (PlayerAnimationContainer)CSPlayerAnimations.REGISTRY.get(animId);
+         PlayerAnimationContainer animation = CSPlayerAnimations.REGISTRY.getValue(animId);
          if (animation == null) {
             Celestisynth.LOGGER.warn("Failed to capture animation for server sync: " + animId);
          }
 
          if (layerIndex == 0) {
-            AnimationManager.playAnimation(null, (ModifierLayer<IAnimation>)CSAnimator.mirroredAnimationData.get(player));
+            AnimationManager.playAnimation(null, player, CSAnimator.mirroredAnimationData.get(player));
          }
 
          if (layerIndex == 2) {
-            AnimationManager.playAnimation(null, (ModifierLayer<IAnimation>)CSAnimator.animationData.get(player));
+            AnimationManager.playAnimation(null, player, CSAnimator.animationData.get(player));
          }
 
-         AnimationManager.playAnimation(animation != null && animation != CSPlayerAnimations.CLEAR.get() ? animation.asAnimation() : null, layer);
+         AnimationManager.playAnimation(animation != null && animation != CSPlayerAnimations.CLEAR.get() ? animation.asAnimation() : null, player, layer);
       }
    }
 }

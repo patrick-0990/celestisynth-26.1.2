@@ -1,12 +1,17 @@
 package org.thecelestialworkshop.celestisynth.api.animation.player;
 
-import dev.kosmx.playerAnim.api.IPlayable;
-import dev.kosmx.playerAnim.minecraftApi.PlayerAnimationRegistry;
+import com.zigythebird.playeranim.animation.PlayerAnimResources;
+import com.zigythebird.playeranimcore.animation.Animation;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
+/**
+ * Reference to a player animation loaded by Player Animation Library from
+ * {@code assets/<namespace>/player_animations/*.json}.
+ */
 public record PlayerAnimationContainer(@NotNull Identifier animationId) {
-   public IPlayable asAnimation() {
-      return PlayerAnimationRegistry.getAnimation(this.animationId);
+   public @Nullable Animation asAnimation() {
+      return PlayerAnimResources.getAnimation(this.animationId);
    }
 }
