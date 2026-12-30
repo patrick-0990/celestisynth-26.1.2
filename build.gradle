@@ -1,0 +1,52 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+
+version = "${minecraft_version}-${mod_version}"
+group = 'org.thecelestialworkshop.celestisynth'
+base { archivesName = 'celestisynth' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+repositories {
+    maven {
+        name = 'GeckoLib'
+        url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
+        content { includeGroup 'com.geckolib' }
+    }
+    maven {
+        name = 'Redlance (Player Animation Library)'
+        url = 'https://repo.redlance.org/public'
+        content {
+            includeGroupAndSubgroups 'com.zigythebird'
+            includeGroupAndSubgroups 'org.redlance'
+        }
+    }
+}
+
+neoForge {
+    version = neo_version
+    // Re-enable after checking every entry against 26.1.2:
+    // accessTransformers.files.setFrom('src/main/resources/META-INF/accesstransformer.cfg')
+    runs {
+        client { client() }
+        server { server(); programArgument '--nogui' }
+    }
+    mods { celestisynth { sourceSet sourceSets.main } }
+}
+
+dependencies {
+    implementation "com.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}"
+    implementation("com.zigythebird.playeranim:PlayerAnimationLibNeo:${pal_version}") {
+        // Minecraft pins these libraries with strict versions; use the ones it ships.
+        exclude group: 'com.google.code.gson'
+        exclude group: 'io.netty'
+        exclude group: 'org.joml'
+        exclude group: 'org.slf4j'
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs += ['-Xmaxerrs', '5000']
+}
