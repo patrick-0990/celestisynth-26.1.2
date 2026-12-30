@@ -44,9 +44,13 @@ public class CSCreativeTabs {
       }
    }
 
+   /** Adds blocks whose item is not already in CSItems.ITEMS: block items are registered there, and a tab rejects duplicates. */
    public static void acceptBlockRegistry(Output output, Collection<DeferredHolder<Block, ? extends Block>> registry) {
+      java.util.Set<Item> itemsInTab = new java.util.HashSet<>();
+      CSItems.ITEMS.getEntries().forEach(item -> itemsInTab.add(item.get()));
       for (DeferredHolder<Block, ? extends Block> block : registry) {
-         if (!getBlackList().contains(block)) {
+         Item blockItem = block.get().asItem();
+         if (!getBlackList().contains(block) && blockItem != net.minecraft.world.item.Items.AIR && !itemsInTab.contains(blockItem)) {
             output.accept((ItemLike)block.get());
          }
       }
