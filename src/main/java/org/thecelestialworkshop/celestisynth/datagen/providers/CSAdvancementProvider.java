@@ -16,8 +16,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.data.advancements.AdvancementProvider;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
-import net.minecraft.data.advancements.AdvancementProvider.AdvancementGenerator;
+import net.minecraft.data.advancements.AdvancementSubProvider;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import org.thecelestialworkshop.celestisynth.Celestisynth;
 import org.thecelestialworkshop.celestisynth.api.item.CSWeapon;
@@ -25,51 +24,50 @@ import org.thecelestialworkshop.celestisynth.common.registry.CSBlocks;
 import org.thecelestialworkshop.celestisynth.common.registry.CSItems;
 
 public class CSAdvancementProvider extends AdvancementProvider {
-   public CSAdvancementProvider(PackOutput output, CompletableFuture<Provider> registries, ExistingFileHelper existingFileHelper) {
-      super(output, registries, existingFileHelper, List.of(new CSAdvancementProvider.CSItemAdvancements()));
+   public CSAdvancementProvider(PackOutput output, CompletableFuture<Provider> registries) {
+      super(output, registries, List.of(new CSAdvancementProvider.CSItemAdvancements()));
    }
 
-   public static class CSItemAdvancements implements AdvancementGenerator {
-      public void generate(Provider registries, Consumer<AdvancementHolder> consumer, ExistingFileHelper existingFileHelper) {
+   public static class CSItemAdvancements implements AdvancementSubProvider {
+      @Override
+      public void generate(Provider registries, Consumer<AdvancementHolder> consumer) {
          AdvancementHolder rootObtainedCore = Builder.advancement()
             .display(
                (ItemLike)CSItems.CELESTIAL_CORE.get(),
                Component.translatable("advancement.celestisynth.obtain_celestial_core.title"),
                Component.translatable("advancement.celestisynth.obtain_celestial_core.description"),
-               Celestisynth.prefix("textures/block/zephyr_deposit.png"),
+               Celestisynth.prefix("block/zephyr_deposit"),
                AdvancementType.TASK,
                false,
                true,
                false
             )
             .addCriterion("obtained_core", TriggerInstance.hasItems(new ItemLike[]{(ItemLike)CSItems.CELESTIAL_CORE.get()}))
-            .save(consumer, Celestisynth.prefix("root"), existingFileHelper);
+            .save(consumer, Celestisynth.prefix("root").toString());
          AdvancementHolder getSupernalIngot = this.obtainItem(
-            consumer, existingFileHelper, rootObtainedCore, CSItems.SUPERNAL_NETHERITE_INGOT, AdvancementType.TASK, false
+            consumer, rootObtainedCore, CSItems.SUPERNAL_NETHERITE_INGOT, AdvancementType.TASK, false
          );
          AdvancementHolder obtainedCelestialIngot = this.obtainItem(
-            consumer, existingFileHelper, getSupernalIngot, CSItems.CELESTIAL_NETHERITE_INGOT, AdvancementType.TASK, false
+            consumer, getSupernalIngot, CSItems.CELESTIAL_NETHERITE_INGOT, AdvancementType.TASK, false
          );
          AdvancementHolder placeCelestialTable = this.createAdvancement(
             consumer,
-            existingFileHelper,
             obtainedCelestialIngot,
             "place_celestial_table",
             AdvancementType.CHALLENGE,
             true,
             CSBlocks.CELESTIAL_CRAFTING_TABLE,
-            net.minecraft.advancements.critereon.EnterBlockTrigger.TriggerInstance::entersBlock
+            net.minecraft.advancements.criterion.EnterBlockTrigger.TriggerInstance::entersBlock
          );
          CSItems.ITEMS
             .getEntries()
             .stream()
             .filter(weapon -> weapon.get() instanceof CSWeapon)
-            .forEach(item -> this.obtainItem(consumer, existingFileHelper, placeCelestialTable, item, AdvancementType.GOAL, false));
+            .forEach(item -> this.obtainItem(consumer, placeCelestialTable, item, AdvancementType.GOAL, false));
       }
 
       private AdvancementHolder obtainItem(
          Consumer<AdvancementHolder> dataSaver,
-         ExistingFileHelper existingFileHelper,
          AdvancementHolder parent,
          DeferredHolder<Item, ? extends Item> require,
          AdvancementType frameType,
@@ -77,7 +75,6 @@ public class CSAdvancementProvider extends AdvancementProvider {
       ) {
          return this.createAdvancement(
             dataSaver,
-            existingFileHelper,
             parent,
             "obtain_" + require.getId().getPath(),
             frameType,
@@ -89,7 +86,6 @@ public class CSAdvancementProvider extends AdvancementProvider {
 
       private <ToCheck extends ItemLike> AdvancementHolder createAdvancement(
          Consumer<AdvancementHolder> consumer,
-         ExistingFileHelper existingFileHelper,
          AdvancementHolder parent,
          String saveName,
          AdvancementType frame,
@@ -98,13 +94,12 @@ public class CSAdvancementProvider extends AdvancementProvider {
          Function<ToCheck, Criterion<?>> triggerFactory
       ) {
          return this.createAdvancement(
-            consumer, existingFileHelper, parent, saveName, (ItemLike)toCheck.get(), frame, toChat, (ItemLike)toCheck.get(), triggerFactory
+            consumer, parent, saveName, (ItemLike)toCheck.get(), frame, toChat, toCheck.get(), triggerFactory
          );
       }
 
       private <ToCheck> AdvancementHolder createAdvancement(
          Consumer<AdvancementHolder> consumer,
-         ExistingFileHelper existingFileHelper,
          AdvancementHolder parent,
          String saveName,
          ItemLike displayIcon,
@@ -128,7 +123,7 @@ public class CSAdvancementProvider extends AdvancementProvider {
                false
             )
             .addCriterion("criteria", (Criterion)triggerFactory.apply(toCheck))
-            .save(consumer, fileName, existingFileHelper);
+            .save(consumer, fileName.toString());
       }
    }
 }

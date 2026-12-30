@@ -27,11 +27,17 @@ public class MergeLootTablesModifier extends LootModifier {
    private final Identifier lootTableLocation;
 
    public MergeLootTablesModifier(LootItemCondition[] conditions, Identifier lootTableLocation) {
-      super(conditions);
+      this(conditions, IGlobalLootModifier.DEFAULT_PRIORITY, lootTableLocation);
+   }
+
+
+   public MergeLootTablesModifier(LootItemCondition[] conditions, int priority, Identifier lootTableLocation) {
+      super(conditions, priority);
       this.lootTableLocation = lootTableLocation;
    }
 
    @NotNull
+   @Override
    protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> loot, LootContext context) {
       LootTable lootTable = context.getLevel()
          .getServer()
@@ -43,6 +49,7 @@ public class MergeLootTablesModifier extends LootModifier {
       return loot;
    }
 
+   @Override
    public MapCodec<? extends IGlobalLootModifier> codec() {
       return (MapCodec<? extends IGlobalLootModifier>)CODEC.get();
    }

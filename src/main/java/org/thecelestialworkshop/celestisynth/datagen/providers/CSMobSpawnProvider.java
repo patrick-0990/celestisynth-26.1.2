@@ -1,6 +1,6 @@
 package org.thecelestialworkshop.celestisynth.datagen.providers;
 
-import java.util.List;
+import net.minecraft.util.random.WeightedList;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
@@ -26,7 +26,7 @@ public class CSMobSpawnProvider {
          ctx.register(
             CSMobSpawns.NETHER_FORTRESS_SPAWNS,
             new AddSpawnsStructureTagModifier(
-               Structures.NETHER_MONOLITH_SPAWN, List.of(new SpawnerData((EntityType)CSEntityTypes.STAR_MONOLITH.get(), 5, 1, 1))
+               Structures.NETHER_MONOLITH_SPAWN, WeightedList.<SpawnerData>builder().add(new SpawnerData(CSEntityTypes.STAR_MONOLITH.get(), 1, 1), 5).build()
             )
          );
       }

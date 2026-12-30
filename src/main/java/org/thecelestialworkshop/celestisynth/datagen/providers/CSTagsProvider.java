@@ -6,9 +6,7 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.BiomeTagsProvider;
 import net.minecraft.data.tags.DamageTypeTagsProvider;
 import net.minecraft.data.tags.EntityTypeTagsProvider;
-import net.minecraft.data.tags.ItemTagsProvider;
 import net.minecraft.data.tags.StructureTagsProvider;
-import net.minecraft.data.tags.TagsProvider.TagLookup;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.BlockTags;
@@ -20,8 +18,10 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.structure.BuiltinStructures;
 import net.neoforged.neoforge.common.Tags.Blocks;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
-import org.jetbrains.annotations.Nullable;
+import net.neoforged.neoforge.common.data.ItemTagsProvider;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.TagEntry;
+import net.minecraft.tags.TagKey;
 import org.thecelestialworkshop.celestisynth.common.registry.CSBlocks;
 import org.thecelestialworkshop.celestisynth.common.registry.CSDamageTypes;
 import org.thecelestialworkshop.celestisynth.common.registry.CSItems;
@@ -33,20 +33,22 @@ import org.thecelestialworkshop.celestisynth.common.registry.CSTags.Structures;
 
 public class CSTagsProvider {
    public static class BiomeHandler extends BiomeTagsProvider {
-      public BiomeHandler(PackOutput pOutput, CompletableFuture<Provider> pProvider, @Nullable ExistingFileHelper existingFileHelper) {
-         super(pOutput, pProvider, "celestisynth", existingFileHelper);
+      public BiomeHandler(PackOutput pOutput, CompletableFuture<Provider> pProvider) {
+         super(pOutput, pProvider, "celestisynth");
       }
 
+      @Override
       protected void addTags(Provider pProvider) {
          this.tag(Biomes.HAS_WINTEREIS_CLUSTER).addTag(BiomeTags.IS_END);
       }
    }
 
    public static class BlockHandler extends BlockTagsProvider {
-      public BlockHandler(PackOutput output, CompletableFuture<Provider> lookupProvider, @Nullable ExistingFileHelper existingFileHelper) {
-         super(output, lookupProvider, "celestisynth", existingFileHelper);
+      public BlockHandler(PackOutput output, CompletableFuture<Provider> lookupProvider) {
+         super(output, lookupProvider, "celestisynth");
       }
 
+      @Override
       protected void addTags(Provider pProvider) {
          this.tag(BlockTags.MINEABLE_WITH_PICKAXE)
             .add((Block)CSBlocks.SOLAR_CRYSTAL.get())
@@ -68,10 +70,11 @@ public class CSTagsProvider {
    }
 
    public static class DamageTypeHandler extends DamageTypeTagsProvider {
-      public DamageTypeHandler(PackOutput pOutput, CompletableFuture<Provider> pLookupProvider, @Nullable ExistingFileHelper existingFileHelper) {
-         super(pOutput, pLookupProvider, "celestisynth", existingFileHelper);
+      public DamageTypeHandler(PackOutput pOutput, CompletableFuture<Provider> pLookupProvider) {
+         super(pOutput, pLookupProvider, "celestisynth");
       }
 
+      @Override
       protected void addTags(Provider pProvider) {
          this.tag(DamageTypes.IS_CELESTIAL_ATTACK)
             .add(CSDamageTypes.BASIC_PLAYER_ATTACK)
@@ -87,29 +90,28 @@ public class CSTagsProvider {
    }
 
    public static class EntityTypeHandler extends EntityTypeTagsProvider {
-      public EntityTypeHandler(PackOutput pOutput, CompletableFuture<Provider> pLookupProvider, @Nullable ExistingFileHelper existingFileHelper) {
-         super(pOutput, pLookupProvider, "celestisynth", existingFileHelper);
+      public EntityTypeHandler(PackOutput pOutput, CompletableFuture<Provider> pLookupProvider) {
+         super(pOutput, pLookupProvider, "celestisynth");
       }
 
+      @Override
       protected void addTags(Provider pProvider) {
          this.tag(EntityTypes.FROSTBOUND_SENSITIVE)
-            .add(new EntityType[]{EntityType.BLAZE, EntityType.GHAST, EntityType.MAGMA_CUBE})
-            .addOptional(Identifier.fromNamespaceAndPath("cataclysm", "ignited_revenant"))
-            .addOptional(Identifier.fromNamespaceAndPath("cataclysm", "ignis"))
-            .addOptional(Identifier.fromNamespaceAndPath("iceandfire", "fire_dragon"));
+            .add(EntityType.BLAZE, EntityType.GHAST, EntityType.MAGMA_CUBE)
+            .add(TagEntry.optionalElement(Identifier.fromNamespaceAndPath("cataclysm", "ignited_revenant")))
+            .add(TagEntry.optionalElement(Identifier.fromNamespaceAndPath("cataclysm", "ignis")))
+            .add(TagEntry.optionalElement(Identifier.fromNamespaceAndPath("iceandfire", "fire_dragon")));
       }
    }
 
    public static class ItemHandler extends ItemTagsProvider {
       public ItemHandler(
          PackOutput pOutput,
-         CompletableFuture<Provider> pLookupProvider,
-         CompletableFuture<TagLookup<Block>> pBlockTags,
-         @Nullable ExistingFileHelper existingFileHelper
-      ) {
-         super(pOutput, pLookupProvider, pBlockTags, "celestisynth", existingFileHelper);
+         CompletableFuture<Provider> pLookupProvider) {
+         super(pOutput, pLookupProvider, "celestisynth");
       }
 
+      @Override
       protected void addTags(Provider pProvider) {
          this.tag(Items.CELESTIAL_CORE_BASES)
             .add(net.minecraft.world.item.Items.HEART_OF_THE_SEA)
@@ -130,7 +132,9 @@ public class CSTagsProvider {
          Item[] boots = new Item[]{(Item)CSItems.SOLAR_CRYSTAL_BOOTS.get(), (Item)CSItems.LUNAR_STONE_BOOTS.get()};
          Item axe = (Item)CSItems.POLTERGEIST.get();
          Item bow = (Item)CSItems.RAINFALL_SERENITY.get();
-         this.tag(ItemTags.SWORD_ENCHANTABLE).add(blades);
+         // 1.21.1 enchantable/sword was split into melee_weapon (looting, knockback, fire aspect) and sweeping.
+         this.tag(ItemTags.MELEE_WEAPON_ENCHANTABLE).add(blades);
+         this.tag(ItemTags.SWEEPING_ENCHANTABLE).add(blades);
          this.tag(ItemTags.SHARP_WEAPON_ENCHANTABLE).add(blades).add(axe);
          this.tag(ItemTags.MINING_ENCHANTABLE).add(axe);
          this.tag(ItemTags.MINING_LOOT_ENCHANTABLE).add(axe);
@@ -146,14 +150,15 @@ public class CSTagsProvider {
    }
 
    public static class StructureHandler extends StructureTagsProvider {
-      public StructureHandler(PackOutput pOutput, CompletableFuture<Provider> pProvider, @Nullable ExistingFileHelper existingFileHelper) {
-         super(pOutput, pProvider, "celestisynth", existingFileHelper);
+      public StructureHandler(PackOutput pOutput, CompletableFuture<Provider> pProvider) {
+         super(pOutput, pProvider, "celestisynth");
       }
 
+      @Override
       protected void addTags(Provider pProvider) {
          this.tag(Structures.NETHER_MONOLITH_SPAWN)
             .add(BuiltinStructures.FORTRESS)
-            .addOptionalTag(Identifier.fromNamespaceAndPath("betterfortresses", "better_fortresses"));
+            .addOptionalTag(TagKey.create(Registries.STRUCTURE, Identifier.fromNamespaceAndPath("betterfortresses", "better_fortresses")));
       }
    }
 }

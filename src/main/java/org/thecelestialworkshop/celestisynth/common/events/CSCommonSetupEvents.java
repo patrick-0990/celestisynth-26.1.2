@@ -3,15 +3,9 @@ package org.thecelestialworkshop.celestisynth.common.events;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
-import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.RegistrySetBuilder;
-import net.minecraft.core.Cloner.Factory;
-import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.DataGenerator;
-import net.minecraft.data.DataProvider;
-import net.minecraft.data.PackOutput;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.item.ItemStack;
@@ -22,15 +16,12 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.levelgen.Heightmap.Types;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.neoforged.neoforge.event.brewing.RegisterBrewingRecipesEvent;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent;
 import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
 import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent.Operation;
-import net.neoforged.neoforge.registries.DataPackRegistriesHooks;
 import net.neoforged.neoforge.registries.NewRegistryEvent;
 import net.neoforged.neoforge.registries.NeoForgeRegistries.Keys;
 import org.thecelestialworkshop.celestisynth.common.entity.mob.misc.RainfallTurret;
@@ -45,10 +36,8 @@ import org.thecelestialworkshop.celestisynth.common.registry.CSItems;
 import org.thecelestialworkshop.celestisynth.common.registry.CSPlayerAnimations;
 import org.thecelestialworkshop.celestisynth.common.registry.CSVisualTypes;
 import org.thecelestialworkshop.celestisynth.datagen.providers.CSAdvancementProvider;
-import org.thecelestialworkshop.celestisynth.datagen.providers.CSBlockstateProvider;
 import org.thecelestialworkshop.celestisynth.datagen.providers.CSDamageTypeProvider;
 import org.thecelestialworkshop.celestisynth.datagen.providers.CSGlobalLootModifiersProvider;
-import org.thecelestialworkshop.celestisynth.datagen.providers.CSItemModelProvider;
 import org.thecelestialworkshop.celestisynth.datagen.providers.CSLootTableProvider;
 import org.thecelestialworkshop.celestisynth.datagen.providers.CSRecipeProvider;
 import org.thecelestialworkshop.celestisynth.datagen.providers.CSFeatureProvider.BiomeModifiers;
@@ -111,28 +100,16 @@ public class CSCommonSetupEvents {
       }
 
       @SubscribeEvent
-      public static void onGatherDataEvent(GatherDataEvent event) {
-         DataGenerator dataGenerator = event.getGenerator();
-         ExistingFileHelper efh = event.getExistingFileHelper();
-         PackOutput output = event.getGenerator().getPackOutput();
-         CompletableFuture<Provider> lookup = event.getLookupProvider();
-         dataGenerator.addProvider(event.includeServer(), new CSLootTableProvider(output, lookup));
-         dataGenerator.addProvider(event.includeServer(), new CSBlockstateProvider(output, efh));
-         dataGenerator.addProvider(event.includeServer(), new CSItemModelProvider(output, efh));
-         dataGenerator.addProvider(event.includeServer(), new CSRecipeProvider(output, lookup));
-         dataGenerator.addProvider(event.includeServer(), new CSAdvancementProvider(output, lookup, efh));
-         BlockHandler blockTagProvider = new BlockHandler(output, lookup, efh);
-         dataGenerator.addProvider(event.includeServer(), blockTagProvider);
-         dataGenerator.addProvider(event.includeServer(), new ItemHandler(output, lookup, blockTagProvider.contentsGetter(), efh));
-         dataGenerator.addProvider(event.includeServer(), new EntityTypeHandler(output, lookup, efh));
-         dataGenerator.addProvider(event.includeServer(), new BiomeHandler(output, lookup, efh));
-         dataGenerator.addProvider(event.includeServer(), new StructureHandler(output, lookup, efh));
-         // TODO(integration): Better Combat weapon attributes (CSBetterCombatProvider).
-         dataGenerator.addProvider(event.includeServer(), new CSGlobalLootModifiersProvider(output, lookup));
-         otherProviders(output, lookup, efh).forEach(provider -> dataGenerator.addProvider(event.includeServer(), provider));
+      public static void onGatherServerData(GatherDataEvent.Server event) {
+         registerServerProviders(event);
       }
 
-      public static List<DataProvider> otherProviders(PackOutput output, CompletableFuture<Provider> lookup, ExistingFileHelper efh) {
+      /**
+       * Server data: datapack registry entries first, so the providers created after them (damage type tags) see the
+       * mod entries through event.getLookupProvider(). The client data run calls this too (see CSClientSetupEvents), so
+       * one run can produce everything.
+       */
+      public static void registerServerProviders(GatherDataEvent event) {
          RegistrySetBuilder builder = new RegistrySetBuilder()
             .add(Registries.DAMAGE_TYPE, CSDamageTypeProvider::bootstrap)
             .add(Registries.ENCHANTMENT, CSEnchantments::bootstrap)
@@ -145,16 +122,17 @@ public class CSCommonSetupEvents {
                BiomeModifiers.bootstrap(ctx);
                org.thecelestialworkshop.celestisynth.datagen.providers.CSMobSpawnProvider.BiomeModifiers.bootstrap(ctx);
             });
-         return List.of(
-            new DatapackBuiltinEntriesProvider(output, lookup, builder, Set.of("celestisynth")),
-            new DamageTypeHandler(output, lookup.thenApply(provider -> append(provider, builder)), efh)
-         );
-      }
-
-      private static Provider append(Provider provider, RegistrySetBuilder builder) {
-         Factory cloners = new Factory();
-         DataPackRegistriesHooks.getDataPackRegistriesWithDimensions().forEach(data -> data.runWithArguments(cloners::addCodec));
-         return builder.buildPatch(RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY), provider, cloners).full();
+         event.createDatapackRegistryObjects(builder);
+         event.createProvider(DamageTypeHandler::new);
+         event.createProvider(CSLootTableProvider::new);
+         event.createProvider(CSRecipeProvider.Runner::new);
+         event.createProvider(CSAdvancementProvider::new);
+         event.createBlockAndItemTags(BlockHandler::new, (output, lookup, blockTags) -> new ItemHandler(output, lookup));
+         event.createProvider(EntityTypeHandler::new);
+         event.createProvider(BiomeHandler::new);
+         event.createProvider(StructureHandler::new);
+         // TODO(integration): Better Combat weapon attributes (CSBetterCombatProvider).
+         event.createProvider(CSGlobalLootModifiersProvider::new);
       }
    }
 }

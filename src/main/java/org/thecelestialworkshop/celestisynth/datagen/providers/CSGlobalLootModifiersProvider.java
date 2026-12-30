@@ -21,12 +21,13 @@ public class CSGlobalLootModifiersProvider extends GlobalLootModifierProvider {
       super(output, registries, "celestisynth");
    }
 
+   @Override
    protected void start() {
       this.add(
          "underground_dungeons_modifier",
          new MergeLootTablesModifier(
             new LootItemCondition[]{
-               LocationCheck.checkLocation(net.minecraft.advancements.critereon.LocationPredicate.Builder.location().setDimension(Level.OVERWORLD)).build(),
+               LocationCheck.checkLocation(net.minecraft.advancements.criterion.LocationPredicate.Builder.location().setDimension(Level.OVERWORLD)).build(),
                AnyOfCondition.anyOf(this.allValidDungeonTables()).build()
             },
             CSLootTables.UNDERGROUND_DUNGEONS.location
@@ -37,7 +38,7 @@ public class CSGlobalLootModifiersProvider extends GlobalLootModifierProvider {
          "nether_structures_modifier",
          new MergeLootTablesModifier(
             new LootItemCondition[]{
-               LocationCheck.checkLocation(net.minecraft.advancements.critereon.LocationPredicate.Builder.location().setDimension(Level.NETHER)).build(),
+               LocationCheck.checkLocation(net.minecraft.advancements.criterion.LocationPredicate.Builder.location().setDimension(Level.NETHER)).build(),
                AnyOfCondition.anyOf(this.allValidNetherStructureTables()).build()
             },
             CSLootTables.VANILLA_NETHER_STRUCTURES.location

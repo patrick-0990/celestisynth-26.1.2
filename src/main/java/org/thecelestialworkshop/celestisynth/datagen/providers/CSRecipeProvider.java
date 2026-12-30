@@ -4,6 +4,10 @@ import java.util.concurrent.CompletableFuture;
 import net.minecraft.advancements.Criterion;
 import net.minecraft.advancements.criterion.InventoryChangeTrigger.TriggerInstance;
 import net.minecraft.core.HolderLookup.Provider;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.crafting.CookingBookCategory;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
@@ -28,28 +32,47 @@ import org.thecelestialworkshop.celestisynth.common.registry.CSItems;
 import org.thecelestialworkshop.celestisynth.manager.CSIntegrationManager;
 
 public class CSRecipeProvider extends RecipeProvider {
-   public CSRecipeProvider(PackOutput output, CompletableFuture<Provider> registries) {
-      super(output, registries);
+   protected CSRecipeProvider(Provider registries, RecipeOutput output) {
+      super(registries, output);
+   }
+
+   /** Since 1.21.2 a Runner is the DataProvider; it creates the RecipeProvider with the lookup and output. */
+   public static class Runner extends RecipeProvider.Runner {
+      public Runner(PackOutput output, CompletableFuture<Provider> registries) {
+         super(output, registries);
+      }
+
+      @Override
+      protected RecipeProvider createRecipeProvider(Provider registries, RecipeOutput output) {
+         return new CSRecipeProvider(registries, output);
+      }
+
+      @Override
+      public String getName() {
+         return "Celestisynth Recipes";
+      }
    }
 
    public Criterion<TriggerInstance> hasItem(ItemLike item) {
       return has(item);
    }
 
-   public Identifier modLoc(String path) {
-      return Celestisynth.prefix(path);
+   public ResourceKey<Recipe<?>> modLoc(String path) {
+      return ResourceKey.create(Registries.RECIPE, Celestisynth.prefix(path));
    }
 
-   protected void buildRecipes(RecipeOutput consumer) {
-      ShapedRecipeBuilder.shaped(RecipeCategory.MISC, (ItemLike)CSItems.CELESTIAL_CORE.get())
+   @Override
+   protected void buildRecipes() {
+      RecipeOutput consumer = this.output;
+      ShapedRecipeBuilder.shaped(this.items, RecipeCategory.MISC, (ItemLike)CSItems.CELESTIAL_CORE.get())
          .pattern(" x ")
          .pattern("xyx")
          .pattern(" x ")
          .define('x', Ingredient.of(new ItemLike[]{Items.AMETHYST_SHARD}))
-         .define('y', Ingredient.of(this.csItemTag("celestial_core_bases")))
+         .define('y', this.tag(this.csItemTag("celestial_core_bases")))
          .unlockedBy("has_item", has(Items.AMETHYST_SHARD))
          .save(consumer, this.modLoc("celestial_core"));
-      ShapedRecipeBuilder.shaped(RecipeCategory.MISC, (ItemLike)CSItems.CELESTIAL_CORE.get())
+      ShapedRecipeBuilder.shaped(this.items, RecipeCategory.MISC, (ItemLike)CSItems.CELESTIAL_CORE.get())
          .pattern(" x ")
          .pattern("xyx")
          .pattern(" x ")
@@ -59,7 +82,7 @@ public class CSRecipeProvider extends RecipeProvider {
          .save(consumer, this.modLoc("celestial_core_dupe"));
       SimpleCookingRecipeBuilder.smelting(
             Ingredient.of(new ItemLike[]{(ItemLike)CSItems.CELESTIAL_CORE.get()}),
-            RecipeCategory.MISC,
+            RecipeCategory.MISC, CookingBookCategory.MISC,
             (ItemLike)CSItems.CELESTIAL_CORE_HEATED.get(),
             0.25F,
             600
@@ -68,7 +91,7 @@ public class CSRecipeProvider extends RecipeProvider {
          .save(consumer, this.modLoc("celestial_core_smelting"));
       SimpleCookingRecipeBuilder.blasting(
             Ingredient.of(new ItemLike[]{(ItemLike)CSItems.CELESTIAL_CORE.get()}),
-            RecipeCategory.MISC,
+            RecipeCategory.MISC, CookingBookCategory.MISC,
             (ItemLike)CSItems.CELESTIAL_CORE_HEATED.get(),
             0.45F,
             300
@@ -95,7 +118,7 @@ public class CSRecipeProvider extends RecipeProvider {
          .save(consumer, this.modLoc("supernal_netherite_ingot_smithing_from_core"));
       SimpleCookingRecipeBuilder.smelting(
             Ingredient.of(new ItemLike[]{(ItemLike)CSItems.SUPERNAL_NETHERITE_INGOT.get()}),
-            RecipeCategory.MISC,
+            RecipeCategory.MISC, CookingBookCategory.MISC,
             (ItemLike)CSItems.CELESTIAL_NETHERITE_INGOT.get(),
             0.6F,
             1000
@@ -104,18 +127,18 @@ public class CSRecipeProvider extends RecipeProvider {
          .save(consumer, this.modLoc("celestial_netherite_ingot_smelting"));
       SimpleCookingRecipeBuilder.blasting(
             Ingredient.of(new ItemLike[]{(ItemLike)CSItems.SUPERNAL_NETHERITE_INGOT.get()}),
-            RecipeCategory.MISC,
+            RecipeCategory.MISC, CookingBookCategory.MISC,
             (ItemLike)CSItems.CELESTIAL_NETHERITE_INGOT.get(),
             0.75F,
             500
          )
          .unlockedBy("has_item", has((ItemLike)CSItems.SUPERNAL_NETHERITE_INGOT.get()))
          .save(consumer, this.modLoc("celestial_netherite_ingot_blasting"));
-      ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, (ItemLike)CSBlocks.STARLIT_FACTORY.get())
+      ShapelessRecipeBuilder.shapeless(this.items, RecipeCategory.DECORATIONS, (ItemLike)CSBlocks.STARLIT_FACTORY.get())
          .requires((ItemLike)CSBlocks.CELESTIAL_CRAFTING_TABLE.get())
          .unlockedBy("has_item", has(Blocks.CRAFTING_TABLE))
          .save(consumer, this.modLoc("starlit_factory_update_fix"));
-      ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, (ItemLike)CSBlocks.STARLIT_FACTORY.get())
+      ShapedRecipeBuilder.shaped(this.items, RecipeCategory.DECORATIONS, (ItemLike)CSBlocks.STARLIT_FACTORY.get())
          .pattern("ini")
          .pattern("scb")
          .pattern("ooo")
@@ -128,16 +151,16 @@ public class CSRecipeProvider extends RecipeProvider {
          .unlockedBy("has_item", has((ItemLike)CSItems.CELESTIAL_NETHERITE_INGOT.get()))
          .save(consumer, this.modLoc("starlit_factory"));
       SimpleCookingRecipeBuilder.smelting(
-            Ingredient.of(new ItemLike[]{(ItemLike)CSBlocks.LUNAR_STONE.get()}), RecipeCategory.MISC, (ItemLike)CSItems.LUNAR_SCRAP.get(), 0.15F, 200
+            Ingredient.of(new ItemLike[]{(ItemLike)CSBlocks.LUNAR_STONE.get()}), RecipeCategory.MISC, CookingBookCategory.MISC, (ItemLike)CSItems.LUNAR_SCRAP.get(), 0.15F, 200
          )
          .unlockedBy("has_item", has((ItemLike)CSBlocks.LUNAR_STONE.get()))
          .save(consumer, this.modLoc("lunar_scrap_smelting"));
       SimpleCookingRecipeBuilder.blasting(
-            Ingredient.of(new ItemLike[]{(ItemLike)CSBlocks.LUNAR_STONE.get()}), RecipeCategory.MISC, (ItemLike)CSItems.LUNAR_SCRAP.get(), 0.2F, 100
+            Ingredient.of(new ItemLike[]{(ItemLike)CSBlocks.LUNAR_STONE.get()}), RecipeCategory.MISC, CookingBookCategory.MISC, (ItemLike)CSItems.LUNAR_SCRAP.get(), 0.2F, 100
          )
          .unlockedBy("has_item", has((ItemLike)CSBlocks.LUNAR_STONE.get()))
          .save(consumer, this.modLoc("lunar_scrap_blasting"));
-      ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, (ItemLike)CSItems.EYEBOMINATION.get())
+      ShapelessRecipeBuilder.shapeless(this.items, RecipeCategory.MISC, (ItemLike)CSItems.EYEBOMINATION.get())
          .requires(Items.ENDER_EYE, 4)
          .requires(Items.BLAZE_POWDER)
          .unlockedBy("has_item", has(Items.ENDER_EYE))
@@ -198,7 +221,7 @@ public class CSRecipeProvider extends RecipeProvider {
          )
          .save(consumer, this.modLoc("poltergeist"));
       StarlitFactoryRecipeBuilder.starlitFactory(
-            Ingredient.of(ItemTags.FLOWERS),
+            this.tag(ItemTags.FLOWERS),
             Ingredient.of(new ItemLike[]{Items.LILY_PAD}),
             Ingredient.of(new ItemLike[]{(ItemLike)CSItems.SUPERNAL_NETHERITE_INGOT.get()}),
             Ingredient.of(new ItemLike[]{Items.PEARLESCENT_FROGLIGHT}),
@@ -252,14 +275,14 @@ public class CSRecipeProvider extends RecipeProvider {
       DeferredHolder<?, ? extends ItemLike> leggings,
       DeferredHolder<?, ? extends ItemLike> boots
    ) {
-      ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, (ItemLike)helmet.get())
+      ShapedRecipeBuilder.shaped(this.items, RecipeCategory.COMBAT, (ItemLike)helmet.get())
          .pattern("xgx")
          .pattern("x x")
          .define('x', Ingredient.of(new ItemLike[]{((ItemLike)material.get()).asItem()}))
          .define('g', Ingredient.of(new ItemLike[]{Items.GOLD_BLOCK}))
          .unlockedBy("has_item", has((ItemLike)material.get()))
          .save(consumer, this.modLoc(material.getId().getPath() + "_helmet"));
-      ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, (ItemLike)chestplate.get())
+      ShapedRecipeBuilder.shaped(this.items, RecipeCategory.COMBAT, (ItemLike)chestplate.get())
          .pattern("x x")
          .pattern("xgx")
          .pattern("xxx")
@@ -267,7 +290,7 @@ public class CSRecipeProvider extends RecipeProvider {
          .define('g', Ingredient.of(new ItemLike[]{Items.GOLD_BLOCK}))
          .unlockedBy("has_item", has((ItemLike)material.get()))
          .save(consumer, this.modLoc(material.getId().getPath() + "_chestplate"));
-      ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, (ItemLike)leggings.get())
+      ShapedRecipeBuilder.shaped(this.items, RecipeCategory.COMBAT, (ItemLike)leggings.get())
          .pattern("xgx")
          .pattern("x x")
          .pattern("x x")
@@ -275,7 +298,7 @@ public class CSRecipeProvider extends RecipeProvider {
          .define('g', Ingredient.of(new ItemLike[]{Items.GOLD_BLOCK}))
          .unlockedBy("has_item", has((ItemLike)material.get()))
          .save(consumer, this.modLoc(material.getId().getPath() + "_leggings"));
-      ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, (ItemLike)boots.get())
+      ShapedRecipeBuilder.shaped(this.items, RecipeCategory.COMBAT, (ItemLike)boots.get())
          .pattern("x x")
          .pattern("xgx")
          .define('x', Ingredient.of(new ItemLike[]{((ItemLike)material.get()).asItem()}))
@@ -285,6 +308,6 @@ public class CSRecipeProvider extends RecipeProvider {
    }
 
    public TagKey<Item> csItemTag(String name) {
-      return ItemTags.create(Identifier.fromNamespaceAndPath("celestisynth", name));
+      return TagKey.create(Registries.ITEM, Celestisynth.prefix(name));
    }
 }

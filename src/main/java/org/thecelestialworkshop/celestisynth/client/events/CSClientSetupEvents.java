@@ -57,6 +57,9 @@ import org.thecelestialworkshop.celestisynth.client.renderers.misc.tooltips.CSTo
 import org.thecelestialworkshop.celestisynth.client.renderers.misc.tooltips.CSTooltipRenderer.BorderRenderer;
 import org.thecelestialworkshop.celestisynth.client.renderers.misc.tooltips.CSTooltipRenderer.MenuData;
 import org.thecelestialworkshop.celestisynth.client.renderers.misc.tooltips.CSTooltipRenderer.MenuRenderer;
+import net.neoforged.neoforge.data.event.GatherDataEvent;
+import org.thecelestialworkshop.celestisynth.common.events.CSCommonSetupEvents.CSModSetupEvents;
+import org.thecelestialworkshop.celestisynth.datagen.providers.CSModelProvider;
 import org.thecelestialworkshop.celestisynth.common.registry.CSBlockEntityTypes;
 import org.thecelestialworkshop.celestisynth.common.registry.CSEntityTypes;
 import org.thecelestialworkshop.celestisynth.common.registry.CSGuiOverlays;
@@ -90,6 +93,13 @@ public class CSClientSetupEvents {
       event.registerEntityRenderer(CSEntityTypes.AQUAFLORA_CAMERA.get(), NullRenderer::new);
       event.registerBlockEntityRenderer(CSBlockEntityTypes.CELESTIAL_CRAFTING_TABLE_TILE.get(), CelestialCraftingTableBlockEntityRenderer::new);
       event.registerBlockEntityRenderer(CSBlockEntityTypes.STARLIT_FACTORY_TILE.get(), StarlitFactoryRenderer::new);
+   }
+
+   /** Client data run: models and item definitions, plus all server data so a single run generates everything. */
+   @SubscribeEvent
+   public static void onGatherClientData(GatherDataEvent.Client event) {
+      event.createProvider(CSModelProvider::new);
+      CSModSetupEvents.registerServerProviders(event);
    }
 
    @SubscribeEvent
