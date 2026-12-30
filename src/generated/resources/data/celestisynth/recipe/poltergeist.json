@@ -1,0 +1,13 @@
+{
+  "type": "celestisynth:starlit_factory",
+  "core_material": "celestisynth:eyebomination",
+  "extra_core_material": "celestisynth:supernal_netherite_ingot",
+  "forging_time": 700,
+  "result": {
+    "id": "celestisynth:poltergeist"
+  },
+  "supporting_core_material": "celestisynth:eyebomination",
+  "supporting_material_bottom": "minecraft:iron_axe",
+  "supporting_material_middle": "minecraft:anvil",
+  "supporting_material_top": "minecraft:anvil"
+}

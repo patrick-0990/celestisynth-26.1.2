@@ -1,0 +1,13 @@
+{
+  "type": "celestisynth:starlit_factory",
+  "core_material": "celestisynth:zephyr_deposit",
+  "extra_core_material": "celestisynth:supernal_netherite_ingot",
+  "forging_time": 700,
+  "result": {
+    "id": "celestisynth:breezebreaker"
+  },
+  "supporting_core_material": "celestisynth:zephyr_deposit",
+  "supporting_material_bottom": "minecraft:iron_ingot",
+  "supporting_material_middle": "minecraft:gold_ingot",
+  "supporting_material_top": "minecraft:ghast_tear"
+}

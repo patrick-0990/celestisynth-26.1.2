@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "g": "minecraft:gold_block",
+    "x": "celestisynth:lunar_stone"
+  },
+  "pattern": [
+    "x x",
+    "xgx"
+  ],
+  "result": {
+    "id": "celestisynth:lunar_stone_boots"
+  }
+}

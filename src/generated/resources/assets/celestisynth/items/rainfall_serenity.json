@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "celestisynth:item/rainfall_serenity",
+    "model": {
+      "type": "geckolib:geckolib"
+    }
+  }
+}

@@ -1,6 +1,5 @@
 {
   "credit": "Made with Blockbench",
-  "parent": "builtin/entity",
   "textures": {
     "particle": "celestisynth:block/starlit_factory"
   },

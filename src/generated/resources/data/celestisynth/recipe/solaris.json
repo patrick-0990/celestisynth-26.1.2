@@ -1,0 +1,13 @@
+{
+  "type": "celestisynth:starlit_factory",
+  "core_material": "celestisynth:solar_crystal",
+  "extra_core_material": "celestisynth:supernal_netherite_ingot",
+  "forging_time": 500,
+  "result": {
+    "id": "celestisynth:solaris"
+  },
+  "supporting_core_material": "celestisynth:solar_crystal",
+  "supporting_material_bottom": "minecraft:blaze_rod",
+  "supporting_material_middle": "minecraft:fire_charge",
+  "supporting_material_top": "minecraft:iron_sword"
+}

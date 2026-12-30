@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 1000,
+  "experience": 0.6,
+  "ingredient": "celestisynth:supernal_netherite_ingot",
+  "result": {
+    "id": "celestisynth:celestial_netherite_ingot"
+  }
+}

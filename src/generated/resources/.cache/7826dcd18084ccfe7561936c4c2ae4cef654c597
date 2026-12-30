@@ -1,0 +1,5 @@
+// 26.1.2	2026-12-30T02:40:32.7436493	Tags for minecraft:block mod id celestisynth
+edb717ba8ce70db0f1c3d09fbaab29aed6d4e5ff data/celestisynth/tags/block/incorrect_for_celestial_tool.json
+36271311fb4b9ada328ee3a9387560ad58b60bb5 data/minecraft/tags/block/mineable/pickaxe.json
+57d9894104c0b412cdea1fe39f2e9646cf7ebb50 data/minecraft/tags/block/needs_diamond_tool.json
+5d9d3bd7683d1c9133b942fe8e571e3b10f46029 data/neoforge/tags/block/needs_netherite_tool.json

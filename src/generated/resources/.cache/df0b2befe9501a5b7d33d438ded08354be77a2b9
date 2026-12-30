@@ -1,0 +1,16 @@
+// 26.1.2	2026-12-30T02:40:32.7436493	Tags for minecraft:item mod id celestisynth
+397f312555efd58cb12e2b47fb5f079b4dadca63 data/celestisynth/tags/item/blood_rune_activator.json
+2a5bd1645ec9b66c6bd0bbe216d860d4c14852d8 data/celestisynth/tags/item/celestial_core_bases.json
+2313ea2f61dbc7729a6406000c90999e24f02459 data/minecraft/tags/item/enchantable/bow.json
+5887a662ee151c651071139765063affd40d2bc8 data/minecraft/tags/item/enchantable/chest_armor.json
+2313ea2f61dbc7729a6406000c90999e24f02459 data/minecraft/tags/item/enchantable/crossbow.json
+485401af522f112f2d54550c91e1e22653db1e62 data/minecraft/tags/item/enchantable/durability.json
+16cccd27316fccd1e2d6443c6cad96ac4c059075 data/minecraft/tags/item/enchantable/equippable.json
+e21be63f8f8b118808bbc3e6dc73a1e3ed8f11d5 data/minecraft/tags/item/enchantable/foot_armor.json
+5488dacec8f9608dc8d5cd4402f1b9a9c86e1c96 data/minecraft/tags/item/enchantable/head_armor.json
+3a9f727c65d0f3a2857633d82844039b7d4e3740 data/minecraft/tags/item/enchantable/leg_armor.json
+6c6c5e597d75f0f99aa831e951b766be4dbd27f1 data/minecraft/tags/item/enchantable/melee_weapon.json
+9b9af873eedebbe1ac376fef7631a5ca1c767215 data/minecraft/tags/item/enchantable/mining.json
+9b9af873eedebbe1ac376fef7631a5ca1c767215 data/minecraft/tags/item/enchantable/mining_loot.json
+54b38784cfd13c604976d8784da20b4bf63e8a3a data/minecraft/tags/item/enchantable/sharp_weapon.json
+6c6c5e597d75f0f99aa831e951b766be4dbd27f1 data/minecraft/tags/item/enchantable/sweeping.json

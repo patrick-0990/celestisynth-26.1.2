@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "obtained_core": {
+      "conditions": {
+        "items": [
+          {
+            "items": "celestisynth:celestial_core"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "background": "celestisynth:block/zephyr_deposit",
+    "description": {
+      "translate": "advancement.celestisynth.obtain_celestial_core.description"
+    },
+    "icon": {
+      "id": "celestisynth:celestial_core"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "advancement.celestisynth.obtain_celestial_core.title"
+    }
+  },
+  "requirements": [
+    [
+      "obtained_core"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

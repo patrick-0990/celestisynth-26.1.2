@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "b": "minecraft:blast_furnace",
+    "c": "minecraft:crafting_table",
+    "i": "celestisynth:celestial_netherite_ingot",
+    "n": "minecraft:iron_block",
+    "o": "minecraft:obsidian",
+    "s": "minecraft:smithing_table"
+  },
+  "pattern": [
+    "ini",
+    "scb",
+    "ooo"
+  ],
+  "result": {
+    "id": "celestisynth:starlit_factory"
+  }
+}

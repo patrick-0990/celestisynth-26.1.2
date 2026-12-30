@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "celestisynth:celestial_core",
+  "base": "minecraft:netherite_ingot",
+  "result": {
+    "id": "celestisynth:supernal_netherite_ingot"
+  },
+  "template": "minecraft:netherite_upgrade_smithing_template"
+}

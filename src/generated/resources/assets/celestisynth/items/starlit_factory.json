@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "celestisynth:block/starlit_factory",
+    "model": {
+      "type": "geckolib:geckolib"
+    }
+  }
+}

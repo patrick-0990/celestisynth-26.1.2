@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "celestisynth:item/crescentia",
+    "model": {
+      "type": "geckolib:geckolib"
+    }
+  }
+}

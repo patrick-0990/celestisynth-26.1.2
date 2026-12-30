@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "g": "minecraft:gold_block",
+    "x": "celestisynth:solar_crystal"
+  },
+  "pattern": [
+    "x x",
+    "xgx",
+    "xxx"
+  ],
+  "result": {
+    "id": "celestisynth:solar_crystal_chestplate"
+  }
+}

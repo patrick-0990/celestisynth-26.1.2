@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "x": "minecraft:amethyst_shard",
+    "y": "celestisynth:celestial_core_heated"
+  },
+  "pattern": [
+    " x ",
+    "xyx",
+    " x "
+  ],
+  "result": {
+    "id": "celestisynth:celestial_core"
+  }
+}

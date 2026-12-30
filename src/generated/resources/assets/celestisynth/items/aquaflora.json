@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "celestisynth:item/aquaflora",
+    "model": {
+      "type": "geckolib:geckolib"
+    }
+  }
+}

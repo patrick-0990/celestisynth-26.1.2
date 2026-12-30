@@ -1,0 +1,13 @@
+{
+  "type": "celestisynth:starlit_factory",
+  "core_material": "celestisynth:starstruck_scrap",
+  "extra_core_material": "celestisynth:celestial_netherite_ingot",
+  "forging_time": 825,
+  "result": {
+    "id": "celestisynth:rainfall_serenity"
+  },
+  "supporting_core_material": "minecraft:bow",
+  "supporting_material_bottom": "celestisynth:starstruck_scrap",
+  "supporting_material_middle": "celestisynth:starstruck_feather",
+  "supporting_material_top": "celestisynth:starstruck_feather"
+}
