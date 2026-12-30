@@ -3,7 +3,7 @@ package org.thecelestialworkshop.celestisynth.common.recipe;
 import net.minecraft.advancements.Criterion;
 import net.minecraft.data.recipes.RecipeBuilder;
 import net.minecraft.data.recipes.RecipeOutput;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -55,7 +55,7 @@ public class StarlitFactoryRecipeBuilder implements RecipeBuilder {
       );
    }
 
-   public void save(RecipeOutput output, ResourceLocation pRecipeId) {
+   public void save(RecipeOutput output, Identifier pRecipeId) {
       output.accept(
          pRecipeId,
          new StarlitFactoryRecipe(

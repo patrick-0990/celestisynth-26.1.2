@@ -39,8 +39,8 @@ import org.thecelestialworkshop.celestisynth.common.registry.CSParticleTypes;
 import org.thecelestialworkshop.celestisynth.common.registry.CSPlayerAnimations;
 import org.thecelestialworkshop.celestisynth.common.registry.CSSoundEvents;
 import org.thecelestialworkshop.celestisynth.util.ParticleUtil;
-import software.bernie.geckolib.animatable.GeoAnimatable;
-import software.bernie.geckolib.animatable.SingletonGeoAnimatable;
+import com.geckolib.animatable.GeoAnimatable;
+import com.geckolib.animatable.SingletonGeoAnimatable;
 
 public class KeresItem extends SkilledSwordItem implements CSGeoItem {
    public static final String PASSIVE_STACK = "cs.keresStack";
@@ -107,7 +107,7 @@ public class KeresItem extends SkilledSwordItem implements CSGeoItem {
             if (pEntity instanceof Player player) {
                player.getCooldowns().addCooldown(this, 20);
                AnimationManager.playAnimation(pLevel, (PlayerAnimationContainer)CSPlayerAnimations.CLEAR.get());
-               if (pLevel.isClientSide) {
+               if (pLevel.isClientSide()) {
                   player.displayClientMessage(Component.translatable("item.celestisynth.keres.notice").withStyle(ChatFormatting.RED), true);
                }
             }
@@ -179,7 +179,7 @@ public class KeresItem extends SkilledSwordItem implements CSGeoItem {
             if (source.tickCount % 10 == 0) {
                if (!level.isClientSide()) {
                   KeresShadow shadow = new KeresShadow((EntityType<? extends ThrowableProjectile>)CSEntityTypes.KERES_SHADOW.get(), source, level);
-                  shadow.moveTo(source.getX(), shadow.getY() - 1.0, source.getZ());
+                  shadow.snapTo(source.getX(), shadow.getY() - 1.0, source.getZ());
                   LivingEntity observedLivingTarget = this.getLookedAtEntity(source, 128.0) instanceof LivingEntity observedLiving ? observedLiving : null;
                   if (observedLivingTarget != null) {
                      shadow.setHomingTarget(observedLivingTarget);

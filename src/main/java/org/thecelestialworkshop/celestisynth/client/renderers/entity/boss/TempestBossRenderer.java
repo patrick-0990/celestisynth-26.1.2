@@ -3,17 +3,17 @@ package org.thecelestialworkshop.celestisynth.client.renderers.entity.boss;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.thecelestialworkshop.celestisynth.Celestisynth;
 import org.thecelestialworkshop.celestisynth.client.models.entity.boss.TempestBossModel;
 import org.thecelestialworkshop.celestisynth.common.entity.tempestboss_scrapped.TempestBoss;
-import software.bernie.geckolib.cache.object.GeoBone;
-import software.bernie.geckolib.renderer.GeoEntityRenderer;
+import com.geckolib.cache.model.GeoBone;
+import com.geckolib.renderer.GeoEntityRenderer;
 
 public class TempestBossRenderer extends GeoEntityRenderer<TempestBoss> {
-   public static final ResourceLocation GLOW_LAYER = Celestisynth.prefix("textures/entity/tempestboss/tempest_glow.png");
+   public static final Identifier GLOW_LAYER = Celestisynth.prefix("textures/entity/tempestboss/tempest_glow.png");
 
    public TempestBossRenderer(Context renderManager) {
       super(renderManager, new TempestBossModel());

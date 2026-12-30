@@ -3,11 +3,11 @@ package org.thecelestialworkshop.celestisynth.client.renderers.entity.mob;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import org.joml.Vector3d;
@@ -15,12 +15,12 @@ import org.thecelestialworkshop.celestisynth.Celestisynth;
 import org.thecelestialworkshop.celestisynth.client.models.entity.mob.VeilguardModel;
 import org.thecelestialworkshop.celestisynth.common.entity.mob.natural.Veilguard;
 import org.thecelestialworkshop.celestisynth.common.registry.CSParticleTypes;
-import software.bernie.geckolib.cache.object.BakedGeoModel;
-import software.bernie.geckolib.cache.object.GeoBone;
-import software.bernie.geckolib.renderer.GeoEntityRenderer;
-import software.bernie.geckolib.renderer.GeoRenderer;
-import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
-import software.bernie.geckolib.util.Color;
+import com.geckolib.cache.model.BakedGeoModel;
+import com.geckolib.cache.model.GeoBone;
+import com.geckolib.renderer.GeoEntityRenderer;
+import com.geckolib.renderer.base.GeoRenderer;
+import com.geckolib.renderer.layer.GeoRenderLayer;
+import com.geckolib.util.Color;
 
 public class VeilguardRenderer extends GeoEntityRenderer<Veilguard> {
    public VeilguardRenderer(Context renderManager) {
@@ -100,7 +100,7 @@ public class VeilguardRenderer extends GeoEntityRenderer<Veilguard> {
    }
 
    public static class VeilguardGlowLayer extends GeoRenderLayer<Veilguard> {
-      public static final ResourceLocation GLOW = Celestisynth.prefix("textures/entity/mob/veilguard_glow.png");
+      public static final Identifier GLOW = Celestisynth.prefix("textures/entity/mob/veilguard_glow.png");
 
       public VeilguardGlowLayer(GeoRenderer<Veilguard> renderer) {
          super(renderer);

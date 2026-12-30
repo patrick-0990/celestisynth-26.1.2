@@ -19,8 +19,8 @@ import org.thecelestialworkshop.celestisynth.common.entity.helper.CSVisualType;
 import org.thecelestialworkshop.celestisynth.common.item.base.SkilledSwordItem;
 import org.thecelestialworkshop.celestisynth.common.registry.CSVisualTypes;
 import org.thecelestialworkshop.celestisynth.util.StackTagUtil;
-import software.bernie.geckolib.animatable.GeoAnimatable;
-import software.bernie.geckolib.animatable.SingletonGeoAnimatable;
+import com.geckolib.animatable.GeoAnimatable;
+import com.geckolib.animatable.SingletonGeoAnimatable;
 
 public class AquafloraItem extends SkilledSwordItem implements CSGeoItem {
    public AquafloraItem(Tier pTier, int pAttackDamageModifier, float pAttackSpeedModifier, Properties pProperties) {

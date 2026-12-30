@@ -27,8 +27,8 @@ import org.thecelestialworkshop.celestisynth.common.item.base.SkilledSwordItem;
 import org.thecelestialworkshop.celestisynth.common.registry.CSParticleTypes;
 import org.thecelestialworkshop.celestisynth.util.ParticleUtil;
 import org.thecelestialworkshop.celestisynth.util.StackTagUtil;
-import software.bernie.geckolib.animatable.GeoAnimatable;
-import software.bernie.geckolib.animatable.SingletonGeoAnimatable;
+import com.geckolib.animatable.GeoAnimatable;
+import com.geckolib.animatable.SingletonGeoAnimatable;
 
 public class BreezebreakerItem extends SkilledSwordItem implements CSGeoItem {
    public static final String BB_COMBO_POINTS = "cs.bbCombo";

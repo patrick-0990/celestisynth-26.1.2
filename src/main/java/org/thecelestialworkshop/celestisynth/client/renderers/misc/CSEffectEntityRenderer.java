@@ -5,10 +5,10 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import org.jetbrains.annotations.Nullable;
 import org.thecelestialworkshop.celestisynth.client.models.misc.CSEffectEntityModel;
@@ -16,8 +16,8 @@ import org.thecelestialworkshop.celestisynth.client.renderers.entity.projectile.
 import org.thecelestialworkshop.celestisynth.common.entity.base.CSEffectEntity;
 import org.thecelestialworkshop.celestisynth.common.entity.helper.CSVisualSpecialProperties;
 import org.thecelestialworkshop.celestisynth.manager.CSConfigManager;
-import software.bernie.geckolib.cache.object.BakedGeoModel;
-import software.bernie.geckolib.util.Color;
+import com.geckolib.cache.model.BakedGeoModel;
+import com.geckolib.util.Color;
 
 public class CSEffectEntityRenderer extends SilencedRotationProjectileRenderer<CSEffectEntity> {
    public CSEffectEntityRenderer(Context renderManager) {
@@ -88,7 +88,7 @@ public class CSEffectEntityRenderer extends SilencedRotationProjectileRenderer<C
       super.scaleModelForRender(widthScale * f, heightScale * f, poseStack, animatable, model, isReRender, partialTick, packedLight, packedOverlay);
    }
 
-   public RenderType getRenderType(CSEffectEntity animatable, ResourceLocation texture, @Nullable MultiBufferSource bufferSource, float partialTick) {
+   public RenderType getRenderType(CSEffectEntity animatable, Identifier texture, @Nullable MultiBufferSource bufferSource, float partialTick) {
       return RenderType.entityTranslucent(texture, false);
    }
 

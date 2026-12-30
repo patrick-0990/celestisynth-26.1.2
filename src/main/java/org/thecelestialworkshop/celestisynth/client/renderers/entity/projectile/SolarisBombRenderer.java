@@ -4,11 +4,11 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
 import org.thecelestialworkshop.celestisynth.Celestisynth;
 import org.thecelestialworkshop.celestisynth.client.models.entity.projectile.SolarisBombModel;
@@ -33,7 +33,7 @@ public class SolarisBombRenderer extends EntityRenderer<SolarisBomb> {
    }
 
    @NotNull
-   public ResourceLocation getTextureLocation(@NotNull SolarisBomb pEntity) {
+   public Identifier getTextureLocation(@NotNull SolarisBomb pEntity) {
       return Celestisynth.prefix("textures/entity/projectile/solaris_bomb.png");
    }
 }

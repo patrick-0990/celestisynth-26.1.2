@@ -3,12 +3,12 @@ package org.thecelestialworkshop.celestisynth.client.renderers.entity.projectile
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
 import org.thecelestialworkshop.celestisynth.client.models.entity.RainfallTurretModel;
 import org.thecelestialworkshop.celestisynth.common.entity.mob.misc.RainfallTurret;
-import software.bernie.geckolib.cache.object.GeoBone;
-import software.bernie.geckolib.renderer.GeoEntityRenderer;
+import com.geckolib.cache.model.GeoBone;
+import com.geckolib.renderer.GeoEntityRenderer;
 
 public class RainfallTurretRenderer extends GeoEntityRenderer<RainfallTurret> {
    public RainfallTurretRenderer(Context renderManager) {

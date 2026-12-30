@@ -51,12 +51,12 @@ import org.thecelestialworkshop.celestisynth.common.entity.goals.star_monolith.S
 import org.thecelestialworkshop.celestisynth.common.entity.helper.MonolithRunes;
 import org.thecelestialworkshop.celestisynth.common.registry.CSItems;
 import org.thecelestialworkshop.celestisynth.common.registry.CSTags.Structures;
-import software.bernie.geckolib.animatable.GeoEntity;
-import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animation.AnimationController;
-import software.bernie.geckolib.animation.RawAnimation;
-import software.bernie.geckolib.animation.AnimatableManager.ControllerRegistrar;
-import software.bernie.geckolib.util.GeckoLibUtil;
+import com.geckolib.animatable.GeoEntity;
+import com.geckolib.animatable.instance.AnimatableInstanceCache;
+import com.geckolib.animation.AnimationController;
+import com.geckolib.animation.RawAnimation;
+import com.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
+import com.geckolib.util.GeckoLibUtil;
 
 public class StarMonolith extends Mob implements GeoEntity, FixedMovesetEntity, CSWeaponUtil {
    private static final EntityDataAccessor<Integer> ACTION = SynchedEntityData.defineId(StarMonolith.class, EntityDataSerializers.INT);
@@ -190,7 +190,7 @@ public class StarMonolith extends Mob implements GeoEntity, FixedMovesetEntity, 
 
    public void onAddedToLevel() {
       super.onAddedToLevel();
-      this.moveTo(this.getFloorPositionUnderPlayer(this.level(), this.blockPosition()).above(), 0.0F, 0.0F);
+      this.snapTo(this.getFloorPositionUnderPlayer(this.level(), this.blockPosition()).above(), 0.0F, 0.0F);
    }
 
    protected InteractionResult mobInteract(Player pPlayer, InteractionHand pHand) {

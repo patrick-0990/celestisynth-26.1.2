@@ -17,8 +17,8 @@ import org.thecelestialworkshop.celestisynth.common.attack.poltergeist.Poltergei
 import org.thecelestialworkshop.celestisynth.common.attack.poltergeist.PoltergeistCosmicSteelAttack;
 import org.thecelestialworkshop.celestisynth.common.item.base.SkilledAxeItem;
 import org.thecelestialworkshop.celestisynth.util.StackTagUtil;
-import software.bernie.geckolib.animatable.GeoAnimatable;
-import software.bernie.geckolib.animatable.SingletonGeoAnimatable;
+import com.geckolib.animatable.GeoAnimatable;
+import com.geckolib.animatable.SingletonGeoAnimatable;
 
 public class PoltergeistItem extends SkilledAxeItem implements CSGeoItem {
    public PoltergeistItem(Tier tier, int attackDamage, float attackSpeed, Properties properties) {

@@ -67,7 +67,7 @@ public class BreezebreakerWhirlwindAttack extends BreezebreakerAttack {
             tornadoSkillCast.setAddAngleX((float)this.calculateXLook(this.player));
             tornadoSkillCast.setAddAngleY((float)this.calculateYLook(this.player));
             tornadoSkillCast.setAddAngleZ((float)this.calculateZLook(this.player));
-            tornadoSkillCast.moveTo(this.player.getX(), this.player.getY() + 1.0, this.player.getZ());
+            tornadoSkillCast.snapTo(this.player.getX(), this.player.getY() + 1.0, this.player.getZ());
             tornadoSkillCast.damage = this.calculateAttributeDependentDamage(this.player, this.stack, 0.1F);
             this.level.addFreshEntity(tornadoSkillCast);
          }

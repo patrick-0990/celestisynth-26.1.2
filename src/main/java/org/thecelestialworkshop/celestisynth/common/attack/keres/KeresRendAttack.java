@@ -14,7 +14,7 @@ import org.thecelestialworkshop.celestisynth.common.entity.projectile.KeresRend;
 import org.thecelestialworkshop.celestisynth.common.registry.CSEntityTypes;
 import org.thecelestialworkshop.celestisynth.common.registry.CSPlayerAnimations;
 import org.thecelestialworkshop.celestisynth.common.registry.CSSoundEvents;
-import software.bernie.geckolib.util.Color;
+import com.geckolib.util.Color;
 
 public class KeresRendAttack extends WeaponAttackInstance {
    public KeresRendAttack(Player player, ItemStack stack, int heldDuration) {
@@ -60,10 +60,10 @@ public class KeresRendAttack extends WeaponAttackInstance {
 
       if (this.getTimerProgress() == 25) {
          this.chantMessage(this.player, "keres2", 40, Color.RED.argbInt());
-         if (!this.level.isClientSide) {
+         if (!this.level.isClientSide()) {
             Vec3 lookAngleNormalized = this.player.getLookAngle().normalize();
             KeresRend rend = new KeresRend((EntityType<? extends ThrowableProjectile>)CSEntityTypes.KERES_REND.get(), this.player, this.level);
-            rend.moveTo(this.player.position().add(-lookAngleNormalized.x() * 9.0, -3.0, -lookAngleNormalized.z() * 9.0));
+            rend.snapTo(this.player.position().add(-lookAngleNormalized.x() * 9.0, -3.0, -lookAngleNormalized.z() * 9.0));
             Vec3 vec31 = this.player.getUpVector(1.0F);
             Quaternionf quaternionf = new Quaternionf().setAngleAxis(0.0, vec31.x, vec31.y, vec31.z);
             Vec3 vec3 = this.player.getViewVector(1.0F);

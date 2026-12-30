@@ -16,7 +16,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Entity.RemovalReason;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ThrowableProjectile;
-import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -30,12 +30,12 @@ import org.thecelestialworkshop.celestisynth.common.registry.CSMobEffects;
 import org.thecelestialworkshop.celestisynth.common.registry.CSParticleTypes;
 import org.thecelestialworkshop.celestisynth.manager.CSConfigManager;
 import org.thecelestialworkshop.celestisynth.util.ParticleUtil;
-import software.bernie.geckolib.animatable.GeoEntity;
-import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animation.AnimationController;
-import software.bernie.geckolib.animation.RawAnimation;
-import software.bernie.geckolib.animation.AnimatableManager.ControllerRegistrar;
-import software.bernie.geckolib.util.GeckoLibUtil;
+import com.geckolib.animatable.GeoEntity;
+import com.geckolib.animatable.instance.AnimatableInstanceCache;
+import com.geckolib.animation.AnimationController;
+import com.geckolib.animation.RawAnimation;
+import com.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
+import com.geckolib.util.GeckoLibUtil;
 
 public class KeresRend extends ThrowableProjectile implements GeoEntity, CSWeaponUtil {
    private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
@@ -121,7 +121,7 @@ public class KeresRend extends ThrowableProjectile implements GeoEntity, CSWeapo
                      && !blockstate.liquid()
                      && !blockstate.is(BlockTags.DRAGON_IMMUNE)
                      && (blockpos.getX() != this.getOwner().getBlockX() || blockpos.getZ() != this.getOwner().getBlockZ())) {
-                     if (!this.level().isClientSide) {
+                     if (!this.level().isClientSide()) {
                         if (yy == minY) {
                            this.level().setBlock(blockpos, Fluids.LAVA.defaultFluidState().createLegacyBlock(), 2);
                         } else {

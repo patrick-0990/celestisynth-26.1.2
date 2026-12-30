@@ -51,10 +51,10 @@ public class KeresSlashAttack extends WeaponAttackInstance {
    @Override
    public void startUsing() {
       this.player.playSound((SoundEvent)CSSoundEvents.SLASH_WATER.get(), 0.1F, (float)(1.5 + this.player.getRandom().nextDouble() * 0.5));
-      if (!this.level.isClientSide) {
+      if (!this.level.isClientSide()) {
          SkillCastKeresSlashWave wave = (SkillCastKeresSlashWave)((EntityType)CSEntityTypes.KERES_SLASH_WAVE.get()).create(this.level);
          wave.setOwner(this.player);
-         wave.moveTo(this.player.position());
+         wave.snapTo(this.player.position());
          wave.damage = this.calculateAttributeDependentDamage(this.player, this.stack, 0.1F);
          wave.lifespan = this.heldDuration / 6 + this.level.random.nextInt(3);
          if (EnchantmentUtil.level(this.stack, Enchantments.MULTISHOT) > 0) {

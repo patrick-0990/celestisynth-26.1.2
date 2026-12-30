@@ -9,7 +9,7 @@ import net.minecraft.data.tags.EntityTypeTagsProvider;
 import net.minecraft.data.tags.ItemTagsProvider;
 import net.minecraft.data.tags.StructureTagsProvider;
 import net.minecraft.data.tags.TagsProvider.TagLookup;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.DamageTypeTags;
@@ -94,9 +94,9 @@ public class CSTagsProvider {
       protected void addTags(Provider pProvider) {
          this.tag(EntityTypes.FROSTBOUND_SENSITIVE)
             .add(new EntityType[]{EntityType.BLAZE, EntityType.GHAST, EntityType.MAGMA_CUBE})
-            .addOptional(ResourceLocation.fromNamespaceAndPath("cataclysm", "ignited_revenant"))
-            .addOptional(ResourceLocation.fromNamespaceAndPath("cataclysm", "ignis"))
-            .addOptional(ResourceLocation.fromNamespaceAndPath("iceandfire", "fire_dragon"));
+            .addOptional(Identifier.fromNamespaceAndPath("cataclysm", "ignited_revenant"))
+            .addOptional(Identifier.fromNamespaceAndPath("cataclysm", "ignis"))
+            .addOptional(Identifier.fromNamespaceAndPath("iceandfire", "fire_dragon"));
       }
    }
 
@@ -153,7 +153,7 @@ public class CSTagsProvider {
       protected void addTags(Provider pProvider) {
          this.tag(Structures.NETHER_MONOLITH_SPAWN)
             .add(BuiltinStructures.FORTRESS)
-            .addOptionalTag(ResourceLocation.fromNamespaceAndPath("betterfortresses", "better_fortresses"));
+            .addOptionalTag(Identifier.fromNamespaceAndPath("betterfortresses", "better_fortresses"));
       }
    }
 }

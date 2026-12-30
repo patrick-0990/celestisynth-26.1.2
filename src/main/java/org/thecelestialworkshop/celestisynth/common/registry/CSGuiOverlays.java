@@ -2,11 +2,11 @@ package org.thecelestialworkshop.celestisynth.common.registry;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
-import net.minecraft.Util;
+import net.minecraft.util.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.LayeredDraw.Layer;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import org.thecelestialworkshop.celestisynth.Celestisynth;
 import org.thecelestialworkshop.celestisynth.api.mixin.PlayerMixinSupport;
@@ -25,10 +25,10 @@ public class CSGuiOverlays {
          int screenWidth = guiGraphics.guiWidth();
          int screenHeight = guiGraphics.guiHeight();
          float lerp = Mth.lerp(mixinPlayer.getTexturePulseMark() / 20.0F, 0.5F, 0.0F);
-         ResourceLocation location = Celestisynth.prefix("textures/misc/" + mixinPlayer.getTexturePulseImage() + ".png");
+         Identifier location = Celestisynth.prefix("textures/misc/" + mixinPlayer.getTexturePulseImage() + ".png");
          if (WHITELISTED_OVERLAY_FRAMES.contains(mixinPlayer.getTexturePulseImage())) {
             renderStandardTextureOverlay(
-               guiGraphics, ResourceLocation.withDefaultNamespace("textures/misc/vignette.png"), 0.0F, 0.0F, 0.0F, lerp * 0.5F, screenWidth, screenHeight
+               guiGraphics, Identifier.withDefaultNamespace("textures/misc/vignette.png"), 0.0F, 0.0F, 0.0F, lerp * 0.5F, screenWidth, screenHeight
             );
          }
 
@@ -37,7 +37,7 @@ public class CSGuiOverlays {
    };
 
    public static void renderStandardTextureOverlay(
-      GuiGraphics guiGraphics, ResourceLocation texLoc, float r, float g, float b, float texAlpha, int screenWidth, int screenHeight
+      GuiGraphics guiGraphics, Identifier texLoc, float r, float g, float b, float texAlpha, int screenWidth, int screenHeight
    ) {
       RenderSystem.disableDepthTest();
       RenderSystem.depthMask(false);

@@ -62,7 +62,7 @@ public class SkillCastFrostboundIceCast extends EffectControllerEntity {
          frostboundIceCast.setCastLevel(this.getCastLevel() - 1);
          frostboundIceCast.setAngleX(aX);
          frostboundIceCast.setAngleZ(aZ);
-         frostboundIceCast.moveTo(this.getX() + aX, floorPos + 2, this.getZ() + aZ);
+         frostboundIceCast.snapTo(this.getX() + aX, floorPos + 2, this.getZ() + aZ);
          frostboundIceCast.damage = this.damage;
          this.level().addFreshEntity(frostboundIceCast);
       }

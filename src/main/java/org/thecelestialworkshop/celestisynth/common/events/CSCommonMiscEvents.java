@@ -177,7 +177,7 @@ public class CSCommonMiscEvents {
                   SkillCastPoltergeistWard poltergeistProjectile = (SkillCastPoltergeistWard)((EntityType)CSEntityTypes.POLTERGEIST_WARD.get())
                      .create(event.getEntity().level());
                   poltergeistProjectile.setOwnerUUID(playerx.getUUID());
-                  poltergeistProjectile.moveTo(event.getEntity().getX(), event.getEntity().getY(), event.getEntity().getZ());
+                  poltergeistProjectile.snapTo(event.getEntity().getX(), event.getEntity().getY(), event.getEntity().getZ());
                   event.getEntity().level().addFreshEntity(poltergeistProjectile);
                }
             }

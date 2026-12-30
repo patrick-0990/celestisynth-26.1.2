@@ -146,7 +146,7 @@ public interface CSWeaponUtil {
    }
 
    default void useAndDamageItem(ItemStack pStack, Level pLevel, LivingEntity targetOwnerEntity, int damageAmount) {
-      if (!pLevel.isClientSide) {
+      if (!pLevel.isClientSide()) {
          pStack.hurtAndBreak(damageAmount, targetOwnerEntity, targetOwnerEntity.getOffhandItem() == pStack ? EquipmentSlot.OFFHAND : EquipmentSlot.MAINHAND);
       }
 
@@ -342,7 +342,7 @@ public interface CSWeaponUtil {
    }
 
    default void chantMessage(Entity player, String id, int time, int color) {
-      if (player instanceof PlayerMixinSupport mixinPlayer && player.level().isClientSide) {
+      if (player instanceof PlayerMixinSupport mixinPlayer && player.level().isClientSide()) {
          mixinPlayer.setChantMark(-time);
          mixinPlayer.setChantColor(color);
          mixinPlayer.setChantMessage("chant.celestisynth." + id);
@@ -350,14 +350,14 @@ public interface CSWeaponUtil {
    }
 
    default void flashScreen(Entity player, int pulseScale, int speed) {
-      if (player instanceof PlayerMixinSupport mixinPlayer && player.level().isClientSide) {
+      if (player instanceof PlayerMixinSupport mixinPlayer && player.level().isClientSide()) {
          mixinPlayer.setPulseScale(pulseScale);
          mixinPlayer.setPulseTimeSpeed(speed);
       }
    }
 
    default void pulseImageOnUI(Entity player, String textureName, int time) {
-      if (player instanceof PlayerMixinSupport mixinPlayer && player.level().isClientSide) {
+      if (player instanceof PlayerMixinSupport mixinPlayer && player.level().isClientSide()) {
          mixinPlayer.setTexturePulseMark(time);
          mixinPlayer.setTexturePulseImage(textureName);
       }

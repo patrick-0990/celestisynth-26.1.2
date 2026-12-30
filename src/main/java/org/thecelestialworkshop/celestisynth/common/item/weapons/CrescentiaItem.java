@@ -22,8 +22,8 @@ import org.thecelestialworkshop.celestisynth.common.attack.cresentia.CrescentiaD
 import org.thecelestialworkshop.celestisynth.common.item.base.SkilledSwordItem;
 import org.thecelestialworkshop.celestisynth.common.registry.CSParticleTypes;
 import org.thecelestialworkshop.celestisynth.util.ParticleUtil;
-import software.bernie.geckolib.animatable.GeoAnimatable;
-import software.bernie.geckolib.animatable.SingletonGeoAnimatable;
+import com.geckolib.animatable.GeoAnimatable;
+import com.geckolib.animatable.SingletonGeoAnimatable;
 
 public class CrescentiaItem extends SkilledSwordItem implements CSGeoItem {
    public CrescentiaItem(Tier pTier, int pAttackDamageModifier, float pAttackSpeedModifier, Properties pProperties) {

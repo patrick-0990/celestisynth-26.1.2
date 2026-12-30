@@ -6,10 +6,10 @@ import net.bettercombat.api.MinecraftClient_BetterCombat;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -29,8 +29,8 @@ import org.thecelestialworkshop.celestisynth.common.network.c2s.UpdateParticlePa
 import org.thecelestialworkshop.celestisynth.manager.CSIntegrationManager;
 import org.thecelestialworkshop.celestisynth.manager.CSNetworkManager;
 import org.thecelestialworkshop.celestisynth.util.StackTagUtil;
-import software.bernie.geckolib.cache.object.GeoBone;
-import software.bernie.geckolib.renderer.GeoItemRenderer;
+import com.geckolib.cache.model.GeoBone;
+import com.geckolib.renderer.GeoItemRenderer;
 
 public class CSGeoWeaponRenderer<T extends Item & CSGeoItem> extends GeoItemRenderer<T> {
    public CSGeoWeaponRenderer() {
@@ -39,7 +39,7 @@ public class CSGeoWeaponRenderer<T extends Item & CSGeoItem> extends GeoItemRend
       this.addRenderLayer(new CSGeoWeaponLayer(this));
    }
 
-   public RenderType getRenderType(T animatable, ResourceLocation texture, @Nullable MultiBufferSource bufferSource, float partialTick) {
+   public RenderType getRenderType(T animatable, Identifier texture, @Nullable MultiBufferSource bufferSource, float partialTick) {
       return RenderType.entityCutout(texture);
    }
 

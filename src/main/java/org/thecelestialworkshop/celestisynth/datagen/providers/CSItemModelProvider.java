@@ -5,7 +5,7 @@ import java.util.Collection;
 import java.util.List;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DiggerItem;
 import net.minecraft.world.item.Item;
@@ -64,7 +64,7 @@ public class CSItemModelProvider extends ItemModelProvider {
 
          String name = item.getId().getPath();
          Item getItem = (Item)item.get();
-         ResourceLocation datagenLoc = Celestisynth.prefix("item/" + name);
+         Identifier datagenLoc = Celestisynth.prefix("item/" + name);
          ExistingModelFile modelType = !(getItem instanceof DiggerItem) && !(getItem instanceof SwordItem)
             ? this.getMcLoc("item/generated")
             : this.getMcLoc("item/handheld");
@@ -107,7 +107,7 @@ public class CSItemModelProvider extends ItemModelProvider {
       ((ItemModelBuilder)((ItemModelBuilder)this.getBuilder(name)).parent(modelType)).texture("layer0", "item/" + name);
    }
 
-   public void csSinglePredicatedModel(DeferredItem<Item> item, String modelPath, ResourceLocation predicate, String predicatedModelPath) {
+   public void csSinglePredicatedModel(DeferredItem<Item> item, String modelPath, Identifier predicate, String predicatedModelPath) {
       String name = item.getId().getPath();
       ExistingModelFile modelType = this.getCSLoc(modelPath);
       ExistingModelFile predModelType = this.getCSLoc(predicatedModelPath);
@@ -127,7 +127,7 @@ public class CSItemModelProvider extends ItemModelProvider {
       return this.getExistingFile(this.csLoc(csModel));
    }
 
-   public ResourceLocation csLoc(String name) {
+   public Identifier csLoc(String name) {
       return Celestisynth.prefix(name);
    }
 }

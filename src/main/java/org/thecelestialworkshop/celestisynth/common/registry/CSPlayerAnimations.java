@@ -2,7 +2,7 @@ package org.thecelestialworkshop.celestisynth.common.registry;
 
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.RegistryBuilder;
@@ -64,7 +64,7 @@ public class CSPlayerAnimations {
       return addAnimation(Celestisynth.prefix(id));
    }
 
-   public static DeferredHolder<PlayerAnimationContainer, PlayerAnimationContainer> addAnimation(ResourceLocation id) {
+   public static DeferredHolder<PlayerAnimationContainer, PlayerAnimationContainer> addAnimation(Identifier id) {
       return ANIMATIONS.register(id.getPath(), () -> new PlayerAnimationContainer(id));
    }
 }

@@ -2,7 +2,7 @@ package org.thecelestialworkshop.celestisynth.datagen.providers;
 
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.advancements.Criterion;
-import net.minecraft.advancements.critereon.InventoryChangeTrigger.TriggerInstance;
+import net.minecraft.advancements.criterion.InventoryChangeTrigger.TriggerInstance;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
@@ -12,7 +12,7 @@ import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.data.recipes.SmithingTransformRecipeBuilder;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -37,7 +37,7 @@ public class CSRecipeProvider extends RecipeProvider {
       return has(item);
    }
 
-   public ResourceLocation modLoc(String path) {
+   public Identifier modLoc(String path) {
       return Celestisynth.prefix(path);
    }
 
@@ -288,6 +288,6 @@ public class CSRecipeProvider extends RecipeProvider {
    }
 
    public TagKey<Item> csItemTag(String name) {
-      return ItemTags.create(ResourceLocation.fromNamespaceAndPath("celestisynth", name));
+      return ItemTags.create(Identifier.fromNamespaceAndPath("celestisynth", name));
    }
 }

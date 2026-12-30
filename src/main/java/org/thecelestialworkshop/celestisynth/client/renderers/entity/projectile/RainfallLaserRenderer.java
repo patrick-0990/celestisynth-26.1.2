@@ -4,20 +4,20 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.thecelestialworkshop.celestisynth.Celestisynth;
 import org.thecelestialworkshop.celestisynth.client.models.entity.projectile.RainfallLaserModel;
 import org.thecelestialworkshop.celestisynth.common.entity.projectile.RainfallArrow;
-import software.bernie.geckolib.util.Color;
+import com.geckolib.util.Color;
 
 public class RainfallLaserRenderer extends EntityRenderer<RainfallArrow> {
-   private static final ResourceLocation ARROW_TEXTURE = Celestisynth.prefix("textures/entity/projectile/rainfall_arrow.png");
+   private static final Identifier ARROW_TEXTURE = Celestisynth.prefix("textures/entity/projectile/rainfall_arrow.png");
    private final RainfallLaserModel<RainfallArrow> model;
 
    public RainfallLaserRenderer(Context context) {
@@ -63,7 +63,7 @@ public class RainfallLaserRenderer extends EntityRenderer<RainfallArrow> {
       return 15;
    }
 
-   public ResourceLocation getTextureLocation(RainfallArrow entity) {
+   public Identifier getTextureLocation(RainfallArrow entity) {
       return ARROW_TEXTURE;
    }
 }

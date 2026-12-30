@@ -40,12 +40,12 @@ import org.thecelestialworkshop.celestisynth.common.registry.CSEntityTypes;
 import org.thecelestialworkshop.celestisynth.common.registry.CSParticleTypes;
 import org.thecelestialworkshop.celestisynth.common.registry.CSSoundEvents;
 import org.thecelestialworkshop.celestisynth.util.ParticleUtil;
-import software.bernie.geckolib.animatable.GeoEntity;
-import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animation.AnimationController;
-import software.bernie.geckolib.animation.RawAnimation;
-import software.bernie.geckolib.animation.AnimatableManager.ControllerRegistrar;
-import software.bernie.geckolib.util.GeckoLibUtil;
+import com.geckolib.animatable.GeoEntity;
+import com.geckolib.animatable.instance.AnimatableInstanceCache;
+import com.geckolib.animation.AnimationController;
+import com.geckolib.animation.RawAnimation;
+import com.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
+import com.geckolib.util.GeckoLibUtil;
 
 public class Traverser extends Monster implements GeoEntity, FixedMovesetEntity, MonolithSummonedEntity {
    private static final EntityDataAccessor<Integer> ACTION = SynchedEntityData.defineId(Traverser.class, EntityDataSerializers.INT);
@@ -304,7 +304,7 @@ public class Traverser extends Monster implements GeoEntity, FixedMovesetEntity,
       if (this.getTarget() != null) {
          this.playSound((SoundEvent)CSSoundEvents.SLASH_WATER.get(), 0.2F, 1.0F);
          KeresSlash slash = new KeresSlash((EntityType<? extends ThrowableProjectile>)CSEntityTypes.KERES_SLASH.get(), this, this.level());
-         slash.moveTo(this.position().add(0.0, 0.5, 0.0));
+         slash.snapTo(this.position().add(0.0, 0.5, 0.0));
          slash.baseDamage = 0.2F;
          slash.setRoll((float)(this.getRandom().nextGaussian() * 360.0));
          slash.shoot(this.getTarget().getX() - this.getX(), this.getTarget().getY() - this.getY(), this.getTarget().getZ() - this.getZ(), 2.0F, 3.0F);

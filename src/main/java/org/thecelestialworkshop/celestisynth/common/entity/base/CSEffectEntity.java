@@ -18,12 +18,12 @@ import org.thecelestialworkshop.celestisynth.Celestisynth;
 import org.thecelestialworkshop.celestisynth.common.entity.helper.CSVisualType;
 import org.thecelestialworkshop.celestisynth.common.registry.CSEntityTypes;
 import org.thecelestialworkshop.celestisynth.common.registry.CSVisualTypes;
-import software.bernie.geckolib.animatable.GeoEntity;
-import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animation.AnimationController;
-import software.bernie.geckolib.animation.RawAnimation;
-import software.bernie.geckolib.animation.AnimatableManager.ControllerRegistrar;
-import software.bernie.geckolib.util.GeckoLibUtil;
+import com.geckolib.animatable.GeoEntity;
+import com.geckolib.animatable.instance.AnimatableInstanceCache;
+import com.geckolib.animation.AnimationController;
+import com.geckolib.animation.RawAnimation;
+import com.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
+import com.geckolib.util.GeckoLibUtil;
 
 public class CSEffectEntity extends Entity implements GeoEntity {
    private static final EntityDataAccessor<Optional<UUID>> OWNER_UUID = SynchedEntityData.defineId(CSEffectEntity.class, EntityDataSerializers.OPTIONAL_UUID);
@@ -56,9 +56,9 @@ public class CSEffectEntity extends Entity implements GeoEntity {
       slash.setVisualID(visual.getName());
       slash.setAnimationID(visual.getAnimation().getAnimName());
       if (toFollow != null) {
-         slash.moveTo(toFollow.getX() + offsetX, toFollow.getY() - 1.5 + offsetY, toFollow.getZ() + offsetZ);
+         slash.snapTo(toFollow.getX() + offsetX, toFollow.getY() - 1.5 + offsetY, toFollow.getZ() + offsetZ);
       } else {
-         slash.moveTo(owner.getX() + offsetX, owner.getY() - 1.5 + offsetY, owner.getZ() + offsetZ);
+         slash.snapTo(owner.getX() + offsetX, owner.getY() - 1.5 + offsetY, owner.getZ() + offsetZ);
       }
 
       slash.setOwnerUuid(owner.getUUID());
@@ -86,7 +86,7 @@ public class CSEffectEntity extends Entity implements GeoEntity {
    public static void createInstanceLockedPos(LivingEntity owner, @Nullable Entity toFollow, CSVisualType effectTypes, double x, double y, double z) {
       if (owner != null) {
          CSEffectEntity slash = getEffectInstance(owner, toFollow, effectTypes, x, y, z);
-         slash.moveTo(x, y, z);
+         slash.snapTo(x, y, z);
          owner.level().addFreshEntity(slash);
       }
    }
@@ -220,7 +220,7 @@ public class CSEffectEntity extends Entity implements GeoEntity {
          if (this.getVisualType() == CSVisualTypes.AQUAFLORA_FLOWER_BIND.get()) {
             this.calculateCustomizableSize((float)(this.toFollow.getBbWidth() - this.toFollow.getBbWidth() / 4.5), -this.getCustomizableSize());
          } else {
-            this.moveTo(this.toFollow.getX(), this.getY(), this.toFollow.getZ());
+            this.snapTo(this.toFollow.getX(), this.getY(), this.toFollow.getZ());
          }
       }
 
@@ -238,7 +238,7 @@ public class CSEffectEntity extends Entity implements GeoEntity {
       this.yRotO = this.getYRot();
       this.setRot(this.getYRot(), this.getXRot());
       this.setCustomizableSize(size);
-      this.moveTo(this.toFollow.getX(), this.toFollow.getY() + yOff, this.toFollow.getZ());
+      this.snapTo(this.toFollow.getX(), this.toFollow.getY() + yOff, this.toFollow.getZ());
    }
 
    protected void defineSynchedData(Builder builder) {

@@ -19,7 +19,7 @@ import org.thecelestialworkshop.celestisynth.common.registry.CSEntityTypes;
 import org.thecelestialworkshop.celestisynth.common.registry.CSPlayerAnimations;
 import org.thecelestialworkshop.celestisynth.common.registry.CSSoundEvents;
 import org.thecelestialworkshop.celestisynth.util.EnchantmentUtil;
-import software.bernie.geckolib.util.Color;
+import com.geckolib.util.Color;
 
 public class CrescentiaDragonAttack extends WeaponAttackInstance {
    public CrescentiaDragonAttack(Player player, ItemStack stack) {
@@ -76,7 +76,7 @@ public class CrescentiaDragonAttack extends WeaponAttackInstance {
             CrescentiaDragon dragon = new CrescentiaDragon(
                (EntityType<? extends ThrowableProjectile>)CSEntityTypes.CRESCENTIA_DRAGON.get(), this.player, this.level
             );
-            dragon.moveTo(this.player.getX(), dragon.getY(), this.player.getZ());
+            dragon.snapTo(this.player.getX(), dragon.getY(), this.player.getZ());
             Vec3 vec31 = this.player.getUpVector(1.0F);
             Quaternionf quaternionf = new Quaternionf().setAngleAxis(i * (float) (Math.PI / 180.0), vec31.x, vec31.y, vec31.z);
             Vec3 vec3 = this.player.getViewVector(1.0F);

@@ -27,16 +27,16 @@ public class CelestialDebuggerItem extends Item implements CSWeaponUtil {
       DoubleArrayList angles = new DoubleArrayList();
       angles.add(0.0);
       if (!pPlayer.isShiftKeyDown()) {
-         if (!pLevel.isClientSide) {
+         if (!pLevel.isClientSide()) {
             StarMonolith monolith = (StarMonolith)((EntityType)CSEntityTypes.STAR_MONOLITH.get()).create(pLevel);
             monolith.setRune(MonolithRunes.APOCALYPTIC_RUNE);
-            monolith.moveTo(pPlayer.position());
+            monolith.snapTo(pPlayer.position());
             pLevel.addFreshEntity(monolith);
          }
       } else if (!pLevel.isClientSide()) {
          for (int i = 0; i < 360; i += 40) {
             RainfallTurret turret = new RainfallTurret((EntityType<? extends Mob>)CSEntityTypes.RAINFALL_TURRET.get(), pLevel);
-            turret.moveTo(pPlayer.getX() + Mth.sin(i) * 30.0F, pPlayer.getY(), pPlayer.getZ() + Mth.cos(i) * 30.0F);
+            turret.snapTo(pPlayer.getX() + Mth.sin(i) * 30.0F, pPlayer.getY(), pPlayer.getZ() + Mth.cos(i) * 30.0F);
             turret.setOwnerUUID(pPlayer.getUUID());
             pLevel.addFreshEntity(turret);
          }

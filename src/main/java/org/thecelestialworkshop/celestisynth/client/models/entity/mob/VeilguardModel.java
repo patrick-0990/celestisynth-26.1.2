@@ -1,22 +1,22 @@
 package org.thecelestialworkshop.celestisynth.client.models.entity.mob;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import org.thecelestialworkshop.celestisynth.Celestisynth;
 import org.thecelestialworkshop.celestisynth.common.entity.mob.natural.Veilguard;
-import software.bernie.geckolib.animation.AnimationState;
-import software.bernie.geckolib.model.GeoModel;
+import com.geckolib.animation.AnimationState;
+import com.geckolib.model.GeoModel;
 
 public class VeilguardModel extends GeoModel<Veilguard> {
-   public ResourceLocation getModelResource(Veilguard animatable) {
+   public Identifier getModelResource(Veilguard animatable) {
       return Celestisynth.prefix("geo/mob/veilguard.geo.json");
    }
 
-   public ResourceLocation getTextureResource(Veilguard animatable) {
+   public Identifier getTextureResource(Veilguard animatable) {
       return Celestisynth.prefix("textures/entity/mob/veilguard.png");
    }
 
-   public ResourceLocation getAnimationResource(Veilguard animatable) {
+   public Identifier getAnimationResource(Veilguard animatable) {
       return Celestisynth.prefix("animations/mob/veilguard.animation.json");
    }
 

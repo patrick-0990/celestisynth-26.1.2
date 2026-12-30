@@ -100,7 +100,7 @@ public class KeresShadow extends ThrowableProjectile implements CSWeaponUtil {
             double d1 = target.getY() - owner.getY();
             double d2 = target.getZ() - owner.getZ();
             slash.setRoll((float)(this.random.nextGaussian() * 360.0));
-            slash.moveTo(owner.position());
+            slash.snapTo(owner.position());
             slash.baseDamage = this.damage / 2.0F;
             slash.shoot(d0, d1, d2, 2.0F, 0.0F);
             this.level().addFreshEntity(slash);

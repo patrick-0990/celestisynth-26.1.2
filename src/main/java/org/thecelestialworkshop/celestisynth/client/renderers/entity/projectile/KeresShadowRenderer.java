@@ -8,7 +8,7 @@ import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
@@ -37,7 +37,7 @@ public class KeresShadowRenderer extends EntityRenderer<KeresShadow> {
       super.render(entity, entityYaw, partialTicks, poseStack, buffer, light);
    }
 
-   public ResourceLocation getTextureLocation(KeresShadow pEntity) {
+   public Identifier getTextureLocation(KeresShadow pEntity) {
       return null;
    }
 }

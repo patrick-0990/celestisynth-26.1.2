@@ -14,7 +14,7 @@ import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import org.joml.Matrix4f;
 import org.thecelestialworkshop.celestisynth.Celestisynth;
 import org.thecelestialworkshop.celestisynth.util.ExtraUtil;
-import software.bernie.geckolib.util.Color;
+import com.geckolib.util.Color;
 
 public class PassiveComponent {
    public record Data(String itemName, int totalPassiveAmount, int highlightedPassiveIndex) implements TooltipComponent {

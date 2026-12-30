@@ -24,7 +24,7 @@ import org.thecelestialworkshop.celestisynth.common.compat.jei.CSCompatJEI;
 import org.thecelestialworkshop.celestisynth.common.compat.jei.drawable.StarlitFactoryDrawable;
 import org.thecelestialworkshop.celestisynth.common.recipe.StarlitFactoryRecipe;
 import org.thecelestialworkshop.celestisynth.common.registry.CSBlocks;
-import software.bernie.geckolib.util.Color;
+import com.geckolib.util.Color;
 
 public class StarlitFactoryRecipeCategory implements IRecipeCategory<StarlitFactoryRecipe> {
    private final IDrawable background = new StarlitFactoryDrawable();

@@ -15,7 +15,7 @@ public class SkillCastAquafloraCamera extends Projectile {
    public void tick() {
       super.tick();
       if (!this.isRemoved() && this.getOwner() != null) {
-         this.moveTo(this.position().add(0.0, 0.1, 0.0));
+         this.snapTo(this.position().add(0.0, 0.1, 0.0));
       }
 
       if (this.tickCount >= 120) {

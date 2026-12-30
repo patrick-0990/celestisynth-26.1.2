@@ -11,7 +11,7 @@ import net.minecraft.client.renderer.MultiBufferSource.BufferSource;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
 import net.minecraft.network.chat.Style;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.util.FormattedCharSequence;
@@ -20,7 +20,7 @@ import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import org.joml.Matrix4f;
 import org.thecelestialworkshop.celestisynth.Celestisynth;
 import org.thecelestialworkshop.celestisynth.util.ExtraUtil;
-import software.bernie.geckolib.util.Color;
+import com.geckolib.util.Color;
 
 public class AbilityComponent {
    public record Data(String itemName, int totalAbilityAmount, int highlightedAbilityIndex, AbilityComponent.Side side) implements TooltipComponent {
@@ -71,10 +71,10 @@ public class AbilityComponent {
             }
 
             pGuiGraphics.pose().translate(-pX + order, -pY, 0.0F);
-            ResourceLocation icon = Celestisynth.prefix(
+            Identifier icon = Celestisynth.prefix(
                "textures/abilityicon/" + this.data.side().getAsText() + "/" + this.data.itemName() + "_" + this.data.side().getAsText() + "_icon_" + i + ".png"
             );
-            ResourceLocation substituteIcon = Celestisynth.prefix("textures/abilityicon/default_ability_icon.png");
+            Identifier substituteIcon = Celestisynth.prefix("textures/abilityicon/default_ability_icon.png");
             pGuiGraphics.blit(this.checkIcon(icon) ? icon : substituteIcon, pX + order, pY - 4, 0.0F, 0.0F, 32, 32, 32, 32);
             pGuiGraphics.pose().popPose();
             pGuiGraphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
@@ -93,7 +93,7 @@ public class AbilityComponent {
          );
       }
 
-      public boolean checkIcon(ResourceLocation icon) {
+      public boolean checkIcon(Identifier icon) {
          ResourceManager resourceManager = Minecraft.getInstance().getResourceManager();
          Optional<Resource> resource = resourceManager.getResource(icon);
          return resource.isPresent();

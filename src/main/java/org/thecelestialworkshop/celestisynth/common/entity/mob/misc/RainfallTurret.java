@@ -27,7 +27,7 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.AbstractArrow.Pickup;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow.Pickup;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
@@ -54,12 +54,12 @@ import org.thecelestialworkshop.celestisynth.common.registry.CSVisualTypes;
 import org.thecelestialworkshop.celestisynth.util.EnchantmentUtil;
 import org.thecelestialworkshop.celestisynth.util.EntityUtil;
 import org.thecelestialworkshop.celestisynth.util.ParticleUtil;
-import software.bernie.geckolib.animatable.GeoEntity;
-import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animation.AnimationController;
-import software.bernie.geckolib.animation.RawAnimation;
-import software.bernie.geckolib.animation.AnimatableManager.ControllerRegistrar;
-import software.bernie.geckolib.util.GeckoLibUtil;
+import com.geckolib.animatable.GeoEntity;
+import com.geckolib.animatable.instance.AnimatableInstanceCache;
+import com.geckolib.animation.AnimationController;
+import com.geckolib.animation.RawAnimation;
+import com.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
+import com.geckolib.util.GeckoLibUtil;
 
 public class RainfallTurret extends SummonableEntity implements GeoEntity {
    private static final EntityDataAccessor<Boolean> SHOOTING = SynchedEntityData.defineId(RainfallTurret.class, EntityDataSerializers.BOOLEAN);
@@ -74,7 +74,7 @@ public class RainfallTurret extends SummonableEntity implements GeoEntity {
 
    public void tick() {
       super.tick();
-      if (!this.level().isClientSide) {
+      if (!this.level().isClientSide()) {
          this.setXSyncedRot(this.getXRot());
       }
 
@@ -130,7 +130,7 @@ public class RainfallTurret extends SummonableEntity implements GeoEntity {
 
             while (var15.hasNext()) {
                float angle = (Float)var15.next();
-               if (!this.level().isClientSide) {
+               if (!this.level().isClientSide()) {
                   RainfallArrow rainfallArrow = new RainfallArrow(this.level(), this);
                   Vec3 vec31 = this.getUpVector(1.0F);
                   Quaternionf quaternionf = new Quaternionf().setAngleAxis(angle * (float) (Math.PI / 180.0), vec31.x, vec31.y, vec31.z);
@@ -138,7 +138,7 @@ public class RainfallTurret extends SummonableEntity implements GeoEntity {
                   Vector3f vector3f = vec3.toVector3f().rotate(quaternionf);
                   rainfallArrow.setOwner(this);
                   rainfallArrow.turretSource = this;
-                  rainfallArrow.moveTo(this.position().add(0.0, 1.0, 0.0));
+                  rainfallArrow.snapTo(this.position().add(0.0, 1.0, 0.0));
                   rainfallArrow.pickup = Pickup.CREATIVE_ONLY;
                   rainfallArrow.setOrigin(rainfallArrow.position().add(0.0, 0.5, 0.0));
                   rainfallArrow.setPierceLevel((byte)3);
@@ -218,7 +218,7 @@ public class RainfallTurret extends SummonableEntity implements GeoEntity {
    }
 
    public void destroy() {
-      if (!this.level().isClientSide) {
+      if (!this.level().isClientSide()) {
          this.level().playSound(null, this.getX(), this.getY(), this.getZ(), this.getDeathSound(), this.getSoundSource(), 1.0F, 2.0F);
          ((ServerLevel)this.level())
             .sendParticles(
@@ -242,7 +242,7 @@ public class RainfallTurret extends SummonableEntity implements GeoEntity {
    }
 
    public boolean hurt(DamageSource pSource, float pAmount) {
-      if (!this.level().isClientSide) {
+      if (!this.level().isClientSide()) {
          ((ServerLevel)this.level())
             .sendParticles(
                new BlockParticleOption(ParticleTypes.BLOCK, Blocks.ANDESITE.defaultBlockState()),

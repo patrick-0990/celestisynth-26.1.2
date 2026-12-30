@@ -11,7 +11,7 @@ import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -51,13 +51,13 @@ import org.thecelestialworkshop.celestisynth.common.registry.CSParticleTypes;
 import org.thecelestialworkshop.celestisynth.common.registry.CSRecipeTypes;
 import org.thecelestialworkshop.celestisynth.manager.CSNetworkManager;
 import org.thecelestialworkshop.celestisynth.util.ParticleUtil;
-import software.bernie.geckolib.animatable.GeoBlockEntity;
-import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animation.AnimationController;
-import software.bernie.geckolib.animation.PlayState;
-import software.bernie.geckolib.animation.RawAnimation;
-import software.bernie.geckolib.animation.AnimatableManager.ControllerRegistrar;
-import software.bernie.geckolib.util.GeckoLibUtil;
+import com.geckolib.animatable.GeoBlockEntity;
+import com.geckolib.animatable.instance.AnimatableInstanceCache;
+import com.geckolib.animation.AnimationController;
+import com.geckolib.animation.object.PlayState;
+import com.geckolib.animation.RawAnimation;
+import com.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
+import com.geckolib.util.GeckoLibUtil;
 
 public class StarlitFactoryBlockEntity
    extends BaseContainerBlockEntity
@@ -112,7 +112,7 @@ public class StarlitFactoryBlockEntity
          return 6;
       }
    };
-   private final Object2IntOpenHashMap<ResourceLocation> recipesUsed = new Object2IntOpenHashMap();
+   private final Object2IntOpenHashMap<Identifier> recipesUsed = new Object2IntOpenHashMap();
    private final CachedCheck<StarlitFactoryInput, StarlitFactoryRecipe> quickCheck;
    int tickCount;
    private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
@@ -299,7 +299,7 @@ public class StarlitFactoryBlockEntity
       CompoundTag compoundtag = pTag.getCompound("RecipesUsed");
 
       for (String s : compoundtag.getAllKeys()) {
-         this.recipesUsed.put(ResourceLocation.parse(s), compoundtag.getInt(s));
+         this.recipesUsed.put(Identifier.parse(s), compoundtag.getInt(s));
       }
    }
 

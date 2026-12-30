@@ -1,9 +1,9 @@
 package org.thecelestialworkshop.celestisynth.client.models.entity.projectile;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.thecelestialworkshop.celestisynth.Celestisynth;
-import software.bernie.geckolib.animatable.GeoEntity;
-import software.bernie.geckolib.model.GeoModel;
+import com.geckolib.animatable.GeoEntity;
+import com.geckolib.model.GeoModel;
 
 public class SimpleGeoModel<T extends GeoEntity> extends GeoModel<T> {
    public final String modelIdentifier;
@@ -18,15 +18,15 @@ public class SimpleGeoModel<T extends GeoEntity> extends GeoModel<T> {
       this(modelIdentifier, "/");
    }
 
-   public ResourceLocation getModelResource(T animatable) {
+   public Identifier getModelResource(T animatable) {
       return Celestisynth.prefix("geo/" + this.modelExtension + this.modelIdentifier + ".geo.json");
    }
 
-   public ResourceLocation getTextureResource(T animatable) {
+   public Identifier getTextureResource(T animatable) {
       return Celestisynth.prefix("textures/entity/" + this.modelExtension + this.modelIdentifier + ".png");
    }
 
-   public ResourceLocation getAnimationResource(T animatable) {
+   public Identifier getAnimationResource(T animatable) {
       return Celestisynth.prefix("animations/" + this.modelIdentifier + ".animation.json");
    }
 }

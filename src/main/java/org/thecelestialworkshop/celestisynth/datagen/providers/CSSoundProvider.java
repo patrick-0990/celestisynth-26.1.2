@@ -1,7 +1,7 @@
 package org.thecelestialworkshop.celestisynth.datagen.providers;
 
 import net.minecraft.data.PackOutput;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.common.data.SoundDefinitionsProvider;
 import net.neoforged.neoforge.common.data.SoundDefinition.Sound;
@@ -18,6 +18,6 @@ public class CSSoundProvider extends SoundDefinitionsProvider {
    }
 
    private Sound simpleSound(String name) {
-      return sound(ResourceLocation.fromNamespaceAndPath("celestisynth", name), SoundType.SOUND);
+      return sound(Identifier.fromNamespaceAndPath("celestisynth", name), SoundType.SOUND);
    }
 }

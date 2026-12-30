@@ -62,7 +62,7 @@ public class StarlitFactoryBlock extends BaseEntityBlock {
    }
 
    public InteractionResult useWithoutItem(BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, BlockHitResult pHit) {
-      if (pLevel.isClientSide) {
+      if (pLevel.isClientSide()) {
          return InteractionResult.SUCCESS;
       }
 
@@ -81,7 +81,7 @@ public class StarlitFactoryBlock extends BaseEntityBlock {
    }
 
    public BlockState playerWillDestroy(Level pLevel, BlockPos pPos, BlockState pState, Player pPlayer) {
-      if (!pLevel.isClientSide) {
+      if (!pLevel.isClientSide()) {
          Direction direction = (Direction)pState.getValue(FACING);
          switch ((TriPart)pState.getValue(TRI_PART)) {
             case LEFT:
@@ -117,7 +117,7 @@ public class StarlitFactoryBlock extends BaseEntityBlock {
 
    public void setPlacedBy(Level pLevel, BlockPos pPos, BlockState pState, @Nullable LivingEntity pPlacer, ItemStack pStack) {
       super.setPlacedBy(pLevel, pPos, pState, pPlacer, pStack);
-      if (!pLevel.isClientSide) {
+      if (!pLevel.isClientSide()) {
          Direction direction = (Direction)pState.getValue(FACING);
          pLevel.setBlock(pPos, (BlockState)pState.setValue(TRI_PART, TriPart.MIDDLE), 3);
          BlockPos left = pPos.relative(direction.getClockWise());
@@ -143,7 +143,7 @@ public class StarlitFactoryBlock extends BaseEntityBlock {
 
    @Nullable
    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level pLevel, BlockState pState, BlockEntityType<T> pBlockEntityType) {
-      return pLevel.isClientSide
+      return pLevel.isClientSide()
          ? null
          : createTickerHelper(
             pBlockEntityType,

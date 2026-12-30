@@ -6,7 +6,7 @@ import java.util.function.BiConsumer;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.SimpleParticleType;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
@@ -27,14 +27,14 @@ import org.thecelestialworkshop.celestisynth.common.registry.CSTags.Items;
 import org.thecelestialworkshop.celestisynth.util.ParticleUtil;
 
 public enum MonolithRunes {
-   NO_RUNE((ResourceLocation)null, 0, 0, 0, 0, MonolithRunes::noRuneTick, MonolithRunes::noRuneConsume),
+   NO_RUNE((Identifier)null, 0, 0, 0, 0, MonolithRunes::noRuneTick, MonolithRunes::noRuneConsume),
    BLOOD_RUNE("blood", 400, 1, 10, 3, MonolithRunes::bloodRuneTick, MonolithRunes::bloodRuneConsume),
    AQUA_RUNE("aqua", 0, 0, 0, 0, MonolithRunes::noRuneTick, MonolithRunes::noRuneConsume),
    APOCALYPTIC_RUNE("apocalyptic", 500, 20, 10, Integer.MAX_VALUE, MonolithRunes::noRuneTick, MonolithRunes::apocalypticRuneConsume);
 
    public static final HashMap<TagKey<Item>, MonolithRunes> ACTIVATORS_LIST = new HashMap();
    @Nullable
-   public final ResourceLocation runeTexture;
+   public final Identifier runeTexture;
    public final int summonInterval;
    public final int summonClusterSize;
    public final int summonRange;
@@ -43,7 +43,7 @@ public enum MonolithRunes {
    public final TriConsumer<StarMonolith, BlockPos, ServerLevel> summonAction;
 
    MonolithRunes(
-      @Nullable ResourceLocation runeTexture,
+      @Nullable Identifier runeTexture,
       int summonInterval,
       int summonClusterSize,
       int summonRange,
@@ -93,7 +93,7 @@ public enum MonolithRunes {
 
    public static void bloodRuneConsume(StarMonolith monolith, BlockPos summonPosition, ServerLevel level) {
       Traverser traverser = (Traverser)((EntityType)CSEntityTypes.TRAVERSER.get()).create(level);
-      traverser.moveTo(summonPosition, 0.0F, 0.0F);
+      traverser.snapTo(summonPosition, 0.0F, 0.0F);
       traverser.setMonolith(monolith);
       traverser.setAction(6);
       level.addFreshEntity(traverser);
@@ -113,7 +113,7 @@ public enum MonolithRunes {
          EntityType.ZOMBIE, EntityType.RAVAGER, EntityType.VINDICATOR, EntityType.SKELETON, EntityType.WITHER_SKELETON
       );
       Mob chosenMob = (Mob)((EntityType)hostilesList.get(level.random.nextInt(hostilesList.size()))).create(level);
-      chosenMob.moveTo(summonPosition, 0.0F, 0.0F);
+      chosenMob.snapTo(summonPosition, 0.0F, 0.0F);
       chosenMob.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1024.0);
       chosenMob.setHealth(chosenMob.getMaxHealth());
       List<LivingEntity> entities = level.getEntitiesOfClass(LivingEntity.class, monolith.getBoundingBox().inflate(128.0))

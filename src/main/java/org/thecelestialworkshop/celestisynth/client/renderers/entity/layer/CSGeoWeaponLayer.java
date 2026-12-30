@@ -5,22 +5,22 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.VertexFormat.Mode;
 import java.util.function.Function;
-import net.minecraft.Util;
+import net.minecraft.util.Util;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderStateShard;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.RenderStateShard.TextureStateShard;
-import net.minecraft.client.renderer.RenderType.CompositeState;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.client.renderer.rendertype.RenderType.CompositeState;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import org.thecelestialworkshop.celestisynth.api.item.CSGeoItem;
-import software.bernie.geckolib.cache.object.BakedGeoModel;
-import software.bernie.geckolib.renderer.GeoItemRenderer;
-import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
-import software.bernie.geckolib.util.Color;
+import com.geckolib.cache.model.BakedGeoModel;
+import com.geckolib.renderer.GeoItemRenderer;
+import com.geckolib.renderer.layer.GeoRenderLayer;
+import com.geckolib.util.Color;
 
 public class CSGeoWeaponLayer<T extends Item & CSGeoItem> extends GeoRenderLayer<T> {
-   private static final Function<ResourceLocation, RenderType> EMISSIVE = Util.memoize(
+   private static final Function<Identifier, RenderType> EMISSIVE = Util.memoize(
       tex -> RenderType.create(
          "celestisynth_weapon_emissive",
          DefaultVertexFormat.NEW_ENTITY,

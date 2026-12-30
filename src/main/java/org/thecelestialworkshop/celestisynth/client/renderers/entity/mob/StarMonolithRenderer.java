@@ -5,7 +5,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import org.thecelestialworkshop.celestisynth.client.models.entity.mob.StarMonolithModel;
 import org.thecelestialworkshop.celestisynth.client.renderers.entity.layer.StarMonolithRuneLayer;
 import org.thecelestialworkshop.celestisynth.common.entity.mob.misc.StarMonolith;
-import software.bernie.geckolib.renderer.GeoEntityRenderer;
+import com.geckolib.renderer.GeoEntityRenderer;
 
 public class StarMonolithRenderer extends GeoEntityRenderer<StarMonolith> {
    public StarMonolithRenderer(Context renderManager) {

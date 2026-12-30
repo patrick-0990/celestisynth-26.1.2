@@ -11,7 +11,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
 import net.minecraft.network.chat.Style;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.event.RenderTooltipEvent.Color;
@@ -25,7 +25,7 @@ import org.thecelestialworkshop.celestisynth.common.registry.CSRarityTypes;
 import org.thecelestialworkshop.celestisynth.util.ExtraUtil;
 
 public class CSTooltipRenderer {
-   public static final ResourceLocation TOOLTIP_EXTRAS = Celestisynth.prefix("textures/gui/tooltip_extras.png");
+   public static final Identifier TOOLTIP_EXTRAS = Celestisynth.prefix("textures/gui/tooltip_extras.png");
    public static int menu;
    public static int scroll;
 

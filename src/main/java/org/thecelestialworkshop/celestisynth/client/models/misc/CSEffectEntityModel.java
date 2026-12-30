@@ -1,16 +1,16 @@
 package org.thecelestialworkshop.celestisynth.client.models.misc;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.thecelestialworkshop.celestisynth.Celestisynth;
 import org.thecelestialworkshop.celestisynth.common.entity.base.CSEffectEntity;
-import software.bernie.geckolib.model.GeoModel;
+import com.geckolib.model.GeoModel;
 
 public class CSEffectEntityModel extends GeoModel<CSEffectEntity> {
-   public ResourceLocation getModelResource(CSEffectEntity animatable) {
+   public Identifier getModelResource(CSEffectEntity animatable) {
       return Celestisynth.prefix("geo/" + animatable.getVisualType().getModel().getModelName() + ".geo.json");
    }
 
-   public ResourceLocation getTextureResource(CSEffectEntity animatable) {
+   public Identifier getTextureResource(CSEffectEntity animatable) {
       return animatable.getVisualType().getFrames() > 0
          ? Celestisynth.prefix(
             "textures/entity/visuals/"
@@ -23,7 +23,7 @@ public class CSEffectEntityModel extends GeoModel<CSEffectEntity> {
          : Celestisynth.prefix("textures/entity/visuals/" + animatable.getVisualType().getTexture() + ".png");
    }
 
-   public ResourceLocation getAnimationResource(CSEffectEntity animatable) {
+   public Identifier getAnimationResource(CSEffectEntity animatable) {
       return Celestisynth.prefix("animations/cs_effect.animation.json");
    }
 }

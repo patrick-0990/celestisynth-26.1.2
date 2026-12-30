@@ -15,8 +15,8 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Entity.RemovalReason;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.AbstractArrow;
-import net.minecraft.world.entity.projectile.AbstractArrow.Pickup;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow.Pickup;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
@@ -107,7 +107,7 @@ public class RainfallArrow extends AbstractArrow implements CSWeaponUtil {
                   SkillCastRainfallRain projectile = (SkillCastRainfallRain)((EntityType)CSEntityTypes.RAINFALL_RAIN.get()).create(player.level());
                   projectile.targetPos = new BlockPos(ehr.getEntity().blockPosition());
                   projectile.setOwnerUUID(player.getUUID());
-                  projectile.moveTo(ehr.getEntity().getX(), ehr.getEntity().getY() + 15.0, ehr.getEntity().getZ());
+                  projectile.snapTo(ehr.getEntity().getX(), ehr.getEntity().getY() + 15.0, ehr.getEntity().getZ());
                   projectile.baseDamage = this.getBaseDamage() * 0.25;
                   projectile.isMultishot = this.isMultishot;
                   player.level().addFreshEntity(projectile);
@@ -124,7 +124,7 @@ public class RainfallArrow extends AbstractArrow implements CSWeaponUtil {
                                  if (!this.level().isClientSide()) {
                                     RainfallArrow rainfallArrow = new RainfallArrow(this.level(), player);
                                     rainfallArrow.setOwner(player);
-                                    rainfallArrow.moveTo(imbueSource.position());
+                                    rainfallArrow.snapTo(imbueSource.position());
                                     rainfallArrow.pickup = Pickup.CREATIVE_ONLY;
                                     rainfallArrow.setOrigin(imbueSource.getEyePosition());
                                     rainfallArrow.setPierceLevel((byte)3);

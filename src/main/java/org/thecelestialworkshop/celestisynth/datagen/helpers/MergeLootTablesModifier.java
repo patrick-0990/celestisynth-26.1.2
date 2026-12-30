@@ -7,7 +7,7 @@ import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -20,13 +20,13 @@ public class MergeLootTablesModifier extends LootModifier {
    public static final Supplier<MapCodec<MergeLootTablesModifier>> CODEC = Suppliers.memoize(
       () -> RecordCodecBuilder.mapCodec(
          inst -> codecStart(inst)
-            .and(ResourceLocation.CODEC.fieldOf("loot_table").forGetter(m -> m.lootTableLocation))
+            .and(Identifier.CODEC.fieldOf("loot_table").forGetter(m -> m.lootTableLocation))
             .apply(inst, MergeLootTablesModifier::new)
       )
    );
-   private final ResourceLocation lootTableLocation;
+   private final Identifier lootTableLocation;
 
-   public MergeLootTablesModifier(LootItemCondition[] conditions, ResourceLocation lootTableLocation) {
+   public MergeLootTablesModifier(LootItemCondition[] conditions, Identifier lootTableLocation) {
       super(conditions);
       this.lootTableLocation = lootTableLocation;
    }

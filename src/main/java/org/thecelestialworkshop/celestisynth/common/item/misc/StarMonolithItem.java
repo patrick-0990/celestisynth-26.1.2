@@ -18,10 +18,10 @@ public class StarMonolithItem extends Item {
    }
 
    public InteractionResult useOn(UseOnContext pContext) {
-      if (!pContext.getLevel().isClientSide) {
+      if (!pContext.getLevel().isClientSide()) {
          StarMonolith monolith = (StarMonolith)((EntityType)CSEntityTypes.STAR_MONOLITH.get()).create(pContext.getLevel());
          monolith.setRune(this.rune);
-         monolith.moveTo(pContext.getClickedPos().above(), 0.0F, 0.0F);
+         monolith.snapTo(pContext.getClickedPos().above(), 0.0F, 0.0F);
          pContext.getLevel().addFreshEntity(monolith);
       }
 

@@ -1,16 +1,16 @@
 package org.thecelestialworkshop.celestisynth.client.models.entity.mob;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.thecelestialworkshop.celestisynth.Celestisynth;
 import org.thecelestialworkshop.celestisynth.common.entity.mob.misc.StarMonolith;
-import software.bernie.geckolib.model.GeoModel;
+import com.geckolib.model.GeoModel;
 
 public class StarMonolithModel extends GeoModel<StarMonolith> {
-   public ResourceLocation getModelResource(StarMonolith animatable) {
+   public Identifier getModelResource(StarMonolith animatable) {
       return Celestisynth.prefix("geo/mob/star_monolith.geo.json");
    }
 
-   public ResourceLocation getTextureResource(StarMonolith animatable) {
+   public Identifier getTextureResource(StarMonolith animatable) {
       if (animatable.getVariant() == 2) {
          return Celestisynth.prefix("textures/entity/mob/star_monolith/star_monolith_end.png");
       } else {
@@ -20,7 +20,7 @@ public class StarMonolithModel extends GeoModel<StarMonolith> {
       }
    }
 
-   public ResourceLocation getAnimationResource(StarMonolith animatable) {
+   public Identifier getAnimationResource(StarMonolith animatable) {
       return Celestisynth.prefix("animations/mob/star_monolith.animation.json");
    }
 }

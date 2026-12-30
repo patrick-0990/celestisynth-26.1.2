@@ -21,7 +21,7 @@ import org.thecelestialworkshop.celestisynth.common.item.weapons.CrescentiaItem;
 import org.thecelestialworkshop.celestisynth.common.registry.CSPlayerAnimations;
 import org.thecelestialworkshop.celestisynth.common.registry.CSSoundEvents;
 import org.thecelestialworkshop.celestisynth.common.registry.CSVisualTypes;
-import software.bernie.geckolib.util.Color;
+import com.geckolib.util.Color;
 
 public class CrescentiaBarrageAttack extends WeaponAttackInstance {
    public CrescentiaBarrageAttack(Player player, ItemStack stack) {

@@ -11,7 +11,7 @@ import net.neoforged.neoforge.client.event.RenderGuiEvent;
 import org.joml.Matrix4f;
 import org.thecelestialworkshop.celestisynth.api.mixin.PlayerMixinSupport;
 import org.thecelestialworkshop.celestisynth.manager.CSConfigManager;
-import software.bernie.geckolib.util.Color;
+import com.geckolib.util.Color;
 
 public class CSGuiRenderer {
    public RenderGuiEvent event;

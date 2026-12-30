@@ -33,8 +33,8 @@ import org.thecelestialworkshop.celestisynth.common.entity.projectile.Frostbound
 import org.thecelestialworkshop.celestisynth.common.item.base.SkilledSwordItem;
 import org.thecelestialworkshop.celestisynth.common.registry.CSEntityTypes;
 import org.thecelestialworkshop.celestisynth.common.registry.CSItems;
-import software.bernie.geckolib.animatable.GeoAnimatable;
-import software.bernie.geckolib.animatable.SingletonGeoAnimatable;
+import com.geckolib.animatable.GeoAnimatable;
+import com.geckolib.animatable.SingletonGeoAnimatable;
 
 public class FrostboundItem extends SkilledSwordItem implements CSGeoItem {
    public static CSVisualAnimation SPECIAL_ICE_CAST = new CSVisualAnimation("animation.cs_effect.special_ice_cast", 40);
@@ -132,7 +132,7 @@ public class FrostboundItem extends SkilledSwordItem implements CSGeoItem {
 
          if (target != null) {
             FrostboundShard shard = new FrostboundShard((EntityType<? extends ThrowableProjectile>)CSEntityTypes.FROSTBOUND_SHARD.get(), player, level);
-            shard.moveTo(player.getX() + xx, shard.getY() + yy, player.getZ() + zz);
+            shard.snapTo(player.getX() + xx, shard.getY() + yy, player.getZ() + zz);
             CSEffectEntity.createInstance(player, null, skinSet.frozenShardPulseEffect(), xx, yy + 3.0, zz);
             double d0 = target.getX() - (player.getX() + xx);
             double d1 = target.getY(0.33333334F) - (shard.getY() + yy);

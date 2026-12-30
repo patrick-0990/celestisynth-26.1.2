@@ -45,7 +45,7 @@ public class FrostboundCryogenesisAttack extends FrostboundAttack {
          frostboundIceCast.setCastLevel(5);
          frostboundIceCast.setAngleX((float)(this.calculateXLook(this.player) * 3.0));
          frostboundIceCast.setAngleZ((float)(this.calculateZLook(this.player) * 3.0));
-         frostboundIceCast.moveTo(this.player.getX() + offX, floorPos + 2, this.player.getZ() + offZ);
+         frostboundIceCast.snapTo(this.player.getX() + offX, floorPos + 2, this.player.getZ() + offZ);
          frostboundIceCast.damage = this.calculateAttributeDependentDamage(this.player, this.stack, 1.2F);
          this.level.addFreshEntity(frostboundIceCast);
       }

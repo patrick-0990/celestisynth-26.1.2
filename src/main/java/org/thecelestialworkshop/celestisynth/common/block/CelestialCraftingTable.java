@@ -23,7 +23,7 @@ public class CelestialCraftingTable extends Block implements EntityBlock {
    }
 
    public InteractionResult useWithoutItem(BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, BlockHitResult pHit) {
-      if (pLevel.isClientSide) {
+      if (pLevel.isClientSide()) {
          pPlayer.displayClientMessage(Component.translatable("block.celestisynth.no_more_celestial_workbench").withStyle(ChatFormatting.RED), false);
          return InteractionResult.sidedSuccess(true);
       } else {

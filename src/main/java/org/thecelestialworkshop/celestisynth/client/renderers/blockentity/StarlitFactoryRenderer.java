@@ -5,24 +5,24 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import org.thecelestialworkshop.celestisynth.Celestisynth;
 import org.thecelestialworkshop.celestisynth.client.models.blockentity.StarlitFactoryModel;
 import org.thecelestialworkshop.celestisynth.common.block.StarlitFactoryBlockEntity;
-import software.bernie.geckolib.cache.object.BakedGeoModel;
-import software.bernie.geckolib.cache.object.GeoBone;
-import software.bernie.geckolib.renderer.GeoBlockRenderer;
-import software.bernie.geckolib.util.Color;
+import com.geckolib.cache.model.BakedGeoModel;
+import com.geckolib.cache.model.GeoBone;
+import com.geckolib.renderer.GeoBlockRenderer;
+import com.geckolib.util.Color;
 
 public class StarlitFactoryRenderer extends GeoBlockRenderer<StarlitFactoryBlockEntity> {
-   private static final ResourceLocation GLOW_LAYER = Celestisynth.prefix("textures/block/starlit_factory_glow.png");
+   private static final Identifier GLOW_LAYER = Celestisynth.prefix("textures/block/starlit_factory_glow.png");
 
    public StarlitFactoryRenderer() {
       super(new StarlitFactoryModel());

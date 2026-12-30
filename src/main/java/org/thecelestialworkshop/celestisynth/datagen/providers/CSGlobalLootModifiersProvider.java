@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.loot.predicates.AnyOfCondition;
 import net.minecraft.world.level.storage.loot.predicates.LocationCheck;
@@ -70,10 +70,10 @@ public class CSGlobalLootModifiersProvider extends GlobalLootModifierProvider {
    }
 
    public Builder lootId(String location) {
-      return LootTableIdCondition.builder(ResourceLocation.parse(location));
+      return LootTableIdCondition.builder(Identifier.parse(location));
    }
 
    public Builder lootId(String modid, String location) {
-      return LootTableIdCondition.builder(ResourceLocation.fromNamespaceAndPath(modid, location));
+      return LootTableIdCondition.builder(Identifier.fromNamespaceAndPath(modid, location));
    }
 }

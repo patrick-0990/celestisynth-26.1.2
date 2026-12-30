@@ -27,8 +27,8 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.AbstractArrow;
-import net.minecraft.world.entity.projectile.AbstractArrow.Pickup;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow.Pickup;
 import net.minecraft.world.item.ArrowItem;
 import net.minecraft.world.item.BowItem;
 import net.minecraft.world.item.ItemStack;
@@ -63,8 +63,8 @@ import org.thecelestialworkshop.celestisynth.manager.CSIntegrationManager;
 import org.thecelestialworkshop.celestisynth.util.EnchantmentUtil;
 import org.thecelestialworkshop.celestisynth.util.ParticleUtil;
 import org.thecelestialworkshop.celestisynth.util.StackTagUtil;
-import software.bernie.geckolib.animatable.GeoAnimatable;
-import software.bernie.geckolib.animatable.SingletonGeoAnimatable;
+import com.geckolib.animatable.GeoAnimatable;
+import com.geckolib.animatable.SingletonGeoAnimatable;
 
 public class RainfallSerenityItem extends BowItem implements CSWeapon, CSGeoItem {
    public static CSVisualAnimation SPECIAL_RAINFALL = new CSVisualAnimation("animation.cs_effect.special_rainfall", 50);
@@ -323,9 +323,9 @@ public class RainfallSerenityItem extends BowItem implements CSWeapon, CSGeoItem
       Entity owner = entity.level().getEntity(this.attackExtras(stack).getInt("ownerRF"));
       if (entity.onGround() && owner != null && stack.getDamageValue() < stack.getMaxDamage() - 1) {
          entity.playSound(SoundEvents.ENDER_EYE_DEATH);
-         if (!entity.level().isClientSide && owner instanceof Player player) {
+         if (!entity.level().isClientSide() && owner instanceof Player player) {
             RainfallTurret turret = (RainfallTurret)((EntityType)CSEntityTypes.RAINFALL_TURRET.get()).create(entity.level());
-            turret.moveTo(entity.position());
+            turret.snapTo(entity.position());
             turret.setOwner(player);
             double healthAdd = turret.getMaxHealth() + EnchantmentUtil.level(stack, Enchantments.UNBREAKING) * 50;
             turret.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(healthAdd);

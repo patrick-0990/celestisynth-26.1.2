@@ -80,7 +80,7 @@ public class BreezebreakerWindRoarAttack extends BreezebreakerAttack {
 
          Vec3 delta = new Vec3(this.calculateXLook(this.player) * speed, 0.0, this.calculateZLook(this.player) * speed);
          this.player
-            .moveTo(
+            .snapTo(
                this.player.getX() + this.calculateXLook(this.player) * speed, this.player.getY(), this.player.getZ() + this.calculateZLook(this.player) * speed
             );
          double[] multipliers = new double[]{2.0, 1.5, 1.0, 0.5, 0.0};

@@ -63,11 +63,11 @@ public class AquafloraSlashFrenzyAttack extends AquafloraAttack {
    public void startUsing() {
       this.getTagController().putBoolean("cs.atkOngoing", true);
       this.getTagController().putFloat("cs.initViewAngle", this.player.getXRot());
-      if (!this.level.isClientSide) {
+      if (!this.level.isClientSide()) {
          SkillCastAquafloraCamera camera = (SkillCastAquafloraCamera)((EntityType)CSEntityTypes.AQUAFLORA_CAMERA.get()).create(this.level);
          camera.setOwner(this.player);
          camera.setXRot(-180.0F);
-         camera.moveTo(this.player.getEyePosition().add(0.0, 15.0, 0.0));
+         camera.snapTo(this.player.getEyePosition().add(0.0, 15.0, 0.0));
          this.level.addFreshEntity(camera);
          ((ServerPlayer)this.player).connection.send(new ClientboundSetCameraPacket(camera));
       }
@@ -126,7 +126,7 @@ public class AquafloraSlashFrenzyAttack extends AquafloraAttack {
       this.getTagController().putBoolean("cs.atkOngoing", false);
       this.player.setXRot(this.getTagController().getFloat("cs.initViewAngle"));
       this.setCameraAngle(this.player, this.getTagController().getInt("cs.initPerspective"));
-      if (!this.level.isClientSide) {
+      if (!this.level.isClientSide()) {
          ((ServerPlayer)this.player).connection.send(new ClientboundSetCameraPacket(this.player));
       } else {
          Minecraft.getInstance().setCameraEntity(this.player);

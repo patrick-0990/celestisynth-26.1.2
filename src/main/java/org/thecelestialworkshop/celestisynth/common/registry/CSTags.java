@@ -1,7 +1,7 @@
 package org.thecelestialworkshop.celestisynth.common.registry;
 
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.EntityType;
@@ -27,7 +27,7 @@ public class CSTags {
       }
 
       private static TagKey<Biome> tag(String name) {
-         return TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("celestisynth", name));
+         return TagKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("celestisynth", name));
       }
    }
 
@@ -39,7 +39,7 @@ public class CSTags {
       }
 
       private static TagKey<Block> tag(String name) {
-         return TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("celestisynth", name));
+         return TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("celestisynth", name));
       }
    }
 
@@ -51,7 +51,7 @@ public class CSTags {
       }
 
       private static TagKey<DamageType> tag(String name) {
-         return TagKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath("celestisynth", name));
+         return TagKey.create(Registries.DAMAGE_TYPE, Identifier.fromNamespaceAndPath("celestisynth", name));
       }
    }
 
@@ -62,7 +62,7 @@ public class CSTags {
       }
 
       private static TagKey<EntityType<?>> tag(String name) {
-         return TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("celestisynth", name));
+         return TagKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath("celestisynth", name));
       }
    }
 
@@ -74,7 +74,7 @@ public class CSTags {
       }
 
       private static TagKey<Item> tag(String name) {
-         return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("celestisynth", name));
+         return TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("celestisynth", name));
       }
    }
 
@@ -85,7 +85,7 @@ public class CSTags {
       }
 
       private static TagKey<Structure> tag(String name) {
-         return TagKey.create(Registries.STRUCTURE, ResourceLocation.fromNamespaceAndPath("celestisynth", name));
+         return TagKey.create(Registries.STRUCTURE, Identifier.fromNamespaceAndPath("celestisynth", name));
       }
    }
 }

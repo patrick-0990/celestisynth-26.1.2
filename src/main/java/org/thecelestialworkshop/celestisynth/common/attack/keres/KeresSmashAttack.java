@@ -85,7 +85,7 @@ public class KeresSmashAttack extends WeaponAttackInstance {
          if (!this.level.isClientSide()) {
             SkillCastKeresSmash smash = (SkillCastKeresSmash)((EntityType)CSEntityTypes.KERES_SMASH.get()).create(this.level);
             smash.setOwnerUUID(this.player.getUUID());
-            smash.moveTo(this.player.position());
+            smash.snapTo(this.player.position());
             smash.damage = this.calculateAttributeDependentDamage(this.player, this.stack, 1.5F);
             this.level.addFreshEntity(smash);
          }

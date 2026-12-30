@@ -12,7 +12,7 @@ import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.registration.IRecipeTransferRegistration;
 import net.minecraft.client.Minecraft;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -31,10 +31,10 @@ import org.thecelestialworkshop.celestisynth.common.registry.CSRecipeTypes;
 @JeiPlugin
 public class CSCompatJEI implements IModPlugin {
    public static final RecipeType<StarlitFactoryRecipe> STARLIT_FACTORY = RecipeType.create("celestisynth", "starlit_factory", StarlitFactoryRecipe.class);
-   private static final ResourceLocation ID = Celestisynth.prefix("plugin");
+   private static final Identifier ID = Celestisynth.prefix("plugin");
 
    @NotNull
-   public ResourceLocation getPluginUid() {
+   public Identifier getPluginUid() {
       return ID;
    }
 

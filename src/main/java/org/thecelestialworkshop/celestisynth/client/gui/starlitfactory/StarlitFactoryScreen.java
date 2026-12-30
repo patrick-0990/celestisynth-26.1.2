@@ -9,7 +9,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -20,10 +20,10 @@ import net.neoforged.neoforge.client.event.ScreenEvent.BackgroundRendered;
 import net.neoforged.neoforge.common.NeoForge;
 import org.thecelestialworkshop.celestisynth.Celestisynth;
 import org.thecelestialworkshop.celestisynth.common.registry.CSBlocks;
-import software.bernie.geckolib.util.Color;
+import com.geckolib.util.Color;
 
 public class StarlitFactoryScreen extends AbstractContainerScreen<StarlitFactoryMenu> {
-   public static final ResourceLocation FACTORY_GUI = Celestisynth.prefix("textures/gui/starlit_factory.png");
+   public static final Identifier FACTORY_GUI = Celestisynth.prefix("textures/gui/starlit_factory.png");
    private final ArrayList<StarlitFactoryScreen.FactoryStar> stars = new ArrayList();
    private int usedProTip;
 

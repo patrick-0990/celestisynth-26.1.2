@@ -1,24 +1,24 @@
 package org.thecelestialworkshop.celestisynth.client.models.entity;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.thecelestialworkshop.celestisynth.Celestisynth;
 import org.thecelestialworkshop.celestisynth.common.entity.mob.misc.RainfallTurret;
-import software.bernie.geckolib.animation.AnimationState;
-import software.bernie.geckolib.cache.object.GeoBone;
-import software.bernie.geckolib.constant.DataTickets;
-import software.bernie.geckolib.model.GeoModel;
-import software.bernie.geckolib.model.data.EntityModelData;
+import com.geckolib.animation.AnimationState;
+import com.geckolib.cache.model.GeoBone;
+import com.geckolib.constant.DataTickets;
+import com.geckolib.model.GeoModel;
+import com.geckolib.model.data.EntityModelData;
 
 public class RainfallTurretModel extends GeoModel<RainfallTurret> {
-   public ResourceLocation getModelResource(RainfallTurret animatable) {
+   public Identifier getModelResource(RainfallTurret animatable) {
       return Celestisynth.prefix("geo/rainfall_turret.geo.json");
    }
 
-   public ResourceLocation getTextureResource(RainfallTurret animatable) {
+   public Identifier getTextureResource(RainfallTurret animatable) {
       return Celestisynth.prefix("textures/entity/rainfall_turret.png");
    }
 
-   public ResourceLocation getAnimationResource(RainfallTurret animatable) {
+   public Identifier getAnimationResource(RainfallTurret animatable) {
       return Celestisynth.prefix("animations/rainfall_turret.animation.json");
    }
 

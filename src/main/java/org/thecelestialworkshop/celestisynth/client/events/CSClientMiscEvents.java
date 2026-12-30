@@ -21,7 +21,7 @@ import org.thecelestialworkshop.celestisynth.client.renderers.misc.tooltips.CSTo
 import org.thecelestialworkshop.celestisynth.common.capabilities.CSEntityCapabilityProvider;
 import org.thecelestialworkshop.celestisynth.common.item.weapons.AquafloraItem;
 import org.thecelestialworkshop.celestisynth.util.StackTagUtil;
-import software.bernie.geckolib.event.GeoRenderEvent.Entity.CompileRenderLayers;
+import com.geckolib.event.GeoRenderEvent.Entity.CompileRenderLayers;
 
 public class CSClientMiscEvents {
    @SubscribeEvent

@@ -3,24 +3,24 @@ package org.thecelestialworkshop.celestisynth.client.renderers.entity.projectile
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import org.jetbrains.annotations.Nullable;
 import org.thecelestialworkshop.celestisynth.client.models.entity.projectile.SimpleGeoModel;
 import org.thecelestialworkshop.celestisynth.common.entity.projectile.KeresRend;
 import org.thecelestialworkshop.celestisynth.manager.CSConfigManager;
-import software.bernie.geckolib.renderer.GeoEntityRenderer;
-import software.bernie.geckolib.util.Color;
+import com.geckolib.renderer.GeoEntityRenderer;
+import com.geckolib.util.Color;
 
 public class KeresRendRenderer extends GeoEntityRenderer<KeresRend> {
    public KeresRendRenderer(Context renderManager) {
       super(renderManager, new SimpleGeoModel("keres_rend", "projectile/"));
    }
 
-   public RenderType getRenderType(KeresRend animatable, ResourceLocation texture, @Nullable MultiBufferSource bufferSource, float partialTick) {
+   public RenderType getRenderType(KeresRend animatable, Identifier texture, @Nullable MultiBufferSource bufferSource, float partialTick) {
       return RenderType.entityTranslucent(texture);
    }
 

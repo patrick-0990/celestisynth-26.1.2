@@ -36,7 +36,7 @@ public class SkillCastKeresSlashWave extends EffectControllerEntity {
       if (player == null) {
          this.remove(RemovalReason.DISCARDED);
       } else {
-         this.moveTo(player.position());
+         this.snapTo(player.position());
          if (this.lifespan > 0) {
             player.playSound((SoundEvent)CSSoundEvents.SLASH_WATER.get(), 0.1F, (float)(1.5 + player.getRandom().nextDouble() * 0.5));
          }
@@ -49,7 +49,7 @@ public class SkillCastKeresSlashWave extends EffectControllerEntity {
             );
          }
 
-         if (!this.level().isClientSide) {
+         if (!this.level().isClientSide()) {
             List<Float> angles = new ArrayList();
             angles.add(0.0F);
             if (this.hasMultishot) {
@@ -64,7 +64,7 @@ public class SkillCastKeresSlashWave extends EffectControllerEntity {
                Vec3 vec3 = player.getViewVector(1.0F);
                Vector3f shootAngle = vec3.toVector3f().rotate(quaternionf);
                slash.setRoll((float)(this.random.nextGaussian() * 360.0));
-               slash.moveTo(this.position().add(0.0, 1.0, 0.0));
+               slash.snapTo(this.position().add(0.0, 1.0, 0.0));
                slash.baseDamage = this.damage;
                slash.shoot(shootAngle.x, shootAngle.y, shootAngle.z, 6.0F, 0.0F);
                this.level().addFreshEntity(slash);
@@ -72,7 +72,7 @@ public class SkillCastKeresSlashWave extends EffectControllerEntity {
 
             if (this.random.nextInt(this.hasMultishot ? 2 : 3) == 0) {
                KeresShadow shadow = new KeresShadow((EntityType<? extends ThrowableProjectile>)CSEntityTypes.KERES_SHADOW.get(), player, this.level());
-               shadow.moveTo(player.getX(), shadow.getY() - 1.0, player.getZ());
+               shadow.snapTo(player.getX(), shadow.getY() - 1.0, player.getZ());
                shadow.shootFromRotation(
                   player, (float)(this.level().random.nextGaussian() * 180.0), -15.0F - (float)(this.level().random.nextDouble() * 75.0), 0.0F, 1.0F, 0.0F
                );

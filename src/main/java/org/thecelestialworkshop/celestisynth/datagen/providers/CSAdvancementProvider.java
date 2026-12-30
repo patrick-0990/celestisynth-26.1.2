@@ -8,16 +8,16 @@ import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementType;
 import net.minecraft.advancements.Criterion;
 import net.minecraft.advancements.Advancement.Builder;
-import net.minecraft.advancements.critereon.InventoryChangeTrigger.TriggerInstance;
+import net.minecraft.advancements.criterion.InventoryChangeTrigger.TriggerInstance;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
-import net.neoforged.neoforge.common.data.AdvancementProvider;
+import net.minecraft.data.advancements.AdvancementProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
-import net.neoforged.neoforge.common.data.AdvancementProvider.AdvancementGenerator;
+import net.minecraft.data.advancements.AdvancementProvider.AdvancementGenerator;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import org.thecelestialworkshop.celestisynth.Celestisynth;
 import org.thecelestialworkshop.celestisynth.api.item.CSWeapon;
@@ -113,7 +113,7 @@ public class CSAdvancementProvider extends AdvancementProvider {
          ToCheck toCheck,
          Function<ToCheck, Criterion<?>> triggerFactory
       ) {
-         ResourceLocation fileName = Celestisynth.prefix(saveName);
+         Identifier fileName = Celestisynth.prefix(saveName);
          String languageKey = fileName.toLanguageKey("advancement");
          return Builder.advancement()
             .parent(parent)

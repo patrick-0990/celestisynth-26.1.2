@@ -91,7 +91,7 @@ public class PoltergeistCosmicSteelAttack extends WeaponAttackInstance {
             if (!this.level.isClientSide()) {
                SkillCastPoltergeistWard projectile = (SkillCastPoltergeistWard)((EntityType)CSEntityTypes.POLTERGEIST_WARD.get()).create(this.level);
                projectile.setOwnerUUID(this.player.getUUID());
-               projectile.moveTo(this.player.getX() + xx, this.player.getY(), this.player.getZ() + zz);
+               projectile.snapTo(this.player.getX() + xx, this.player.getY(), this.player.getZ() + zz);
                this.level.addFreshEntity(projectile);
             }
 

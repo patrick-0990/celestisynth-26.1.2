@@ -4,11 +4,11 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import org.jetbrains.annotations.NotNull;
 import org.thecelestialworkshop.celestisynth.Celestisynth;
@@ -35,7 +35,7 @@ public class FrostboundShardRenderer extends EntityRenderer<FrostboundShard> {
    }
 
    @NotNull
-   public ResourceLocation getTextureLocation(@NotNull FrostboundShard pEntity) {
+   public Identifier getTextureLocation(@NotNull FrostboundShard pEntity) {
       return Celestisynth.prefix("textures/entity/projectile/frostbound_shard.png");
    }
 }

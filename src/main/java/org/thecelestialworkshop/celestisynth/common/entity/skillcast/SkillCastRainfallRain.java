@@ -13,7 +13,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Entity.RemovalReason;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.AbstractArrow.Pickup;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow.Pickup;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.AABB;
@@ -76,10 +76,10 @@ public class SkillCastRainfallRain extends EffectControllerEntity {
             double finalDistX = floor.getX() - this.getX();
             double finalDistZ = floor.getZ() - this.getZ();
             double finalDistY = floor.getY() - this.getY();
-            if (!this.level().isClientSide) {
+            if (!this.level().isClientSide()) {
                RainfallArrow rainfallArrow = new RainfallArrow(this.level(), ownerPlayer);
                rainfallArrow.setOwner(ownerPlayer);
-               rainfallArrow.moveTo(this.position());
+               rainfallArrow.snapTo(this.position());
                rainfallArrow.pickup = Pickup.CREATIVE_ONLY;
                rainfallArrow.setOrigin(this.position().add(0.0, 1.75, 0.0));
                rainfallArrow.setPierceLevel((byte)3);

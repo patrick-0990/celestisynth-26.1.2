@@ -6,27 +6,27 @@ import java.util.function.Consumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import org.thecelestialworkshop.celestisynth.Celestisynth;
-import software.bernie.geckolib.animatable.GeoAnimatable;
-import software.bernie.geckolib.animatable.SingletonGeoAnimatable;
-import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.instance.SingletonAnimatableInstanceCache;
-import software.bernie.geckolib.animation.AnimationController;
-import software.bernie.geckolib.animation.AnimationState;
-import software.bernie.geckolib.animation.PlayState;
-import software.bernie.geckolib.animation.AnimatableManager.ControllerRegistrar;
-import software.bernie.geckolib.cache.object.GeoBone;
-import software.bernie.geckolib.model.GeoModel;
-import software.bernie.geckolib.renderer.GeoItemRenderer;
-import software.bernie.geckolib.util.Color;
-import software.bernie.geckolib.util.RenderUtil;
+import com.geckolib.animatable.GeoAnimatable;
+import com.geckolib.animatable.SingletonGeoAnimatable;
+import com.geckolib.animatable.instance.AnimatableInstanceCache;
+import com.geckolib.animatable.instance.SingletonAnimatableInstanceCache;
+import com.geckolib.animation.AnimationController;
+import com.geckolib.animation.AnimationState;
+import com.geckolib.animation.object.PlayState;
+import com.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
+import com.geckolib.cache.model.GeoBone;
+import com.geckolib.model.GeoModel;
+import com.geckolib.renderer.GeoItemRenderer;
+import com.geckolib.util.Color;
+import com.geckolib.util.RenderUtil;
 
 public class StarlitFactoryBlockItem extends BlockItem implements GeoAnimatable {
    private AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache(this);
@@ -67,21 +67,21 @@ public class StarlitFactoryBlockItem extends BlockItem implements GeoAnimatable 
    }
 
    public static class StarlitFactoryBlockItemModel extends GeoModel<StarlitFactoryBlockItem> {
-      public ResourceLocation getAnimationResource(StarlitFactoryBlockItem animatable) {
+      public Identifier getAnimationResource(StarlitFactoryBlockItem animatable) {
          return Celestisynth.prefix("animations/starlit_factory.animation.json");
       }
 
-      public ResourceLocation getModelResource(StarlitFactoryBlockItem animatable) {
+      public Identifier getModelResource(StarlitFactoryBlockItem animatable) {
          return Celestisynth.prefix("geo/starlit_factory.geo.json");
       }
 
-      public ResourceLocation getTextureResource(StarlitFactoryBlockItem entity) {
+      public Identifier getTextureResource(StarlitFactoryBlockItem entity) {
          return Celestisynth.prefix("textures/block/starlit_factory.png");
       }
    }
 
    public static class StarlitFactoryBlockItemRenderer extends GeoItemRenderer<StarlitFactoryBlockItem> {
-      private static final ResourceLocation GLOW_LAYER = Celestisynth.prefix("textures/block/starlit_factory_glow.png");
+      private static final Identifier GLOW_LAYER = Celestisynth.prefix("textures/block/starlit_factory_glow.png");
 
       public StarlitFactoryBlockItemRenderer() {
          super(new StarlitFactoryBlockItem.StarlitFactoryBlockItemModel());
